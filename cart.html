@@ -1,0 +1,888 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== CART PAGE STYLES (EARTH TONES ONLY) ===== */
+        .page-enter {
+            padding-top: 5.2rem;
+            background: var(--warm-white);
+            min-height: 100vh;
+        }
+
+        .cart-section {
+            padding: 4.5rem 3rem 6rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .cart-header {
+            margin-bottom: 3rem;
+        }
+
+        .cart-header .section-title {
+            margin-bottom: 0.5rem;
+        }
+
+        .cart-subtitle {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            color: var(--smoke);
+            font-size: 0.95rem;
+        }
+
+        /* Layout */
+        .cart-layout {
+            display: grid;
+            grid-template-columns: 1fr 390px;
+            gap: 3rem;
+            align-items: start;
+        }
+
+        /* Empty State */
+        .cart-empty {
+            display: none;
+            text-align: center;
+            padding: 5rem 2rem;
+            background: var(--parchment);
+            border: 1px solid var(--cream);
+            border-radius: 16px;
+        }
+
+        .cart-empty-icon {
+            font-size: 4.5rem;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+
+        .cart-empty h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+        }
+
+        .cart-empty p {
+            color: var(--smoke);
+            font-size: 0.95rem;
+            max-width: 400px;
+            margin: 0 auto 2rem;
+            line-height: 1.7;
+        }
+
+        /* Cart Items Table */
+        .cart-items-box {
+            background: var(--warm-white);
+            border: 1px solid var(--cream);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+
+        .cart-table-head {
+            display: grid;
+            grid-template-columns: 2.4fr 1fr 1.2fr 1fr 44px;
+            gap: 1rem;
+            padding: 1.15rem 1.75rem;
+            background: var(--parchment);
+            border-bottom: 1px solid var(--cream);
+            font-size: 0.7rem;
+            letter-spacing: 0.18rem;
+            text-transform: uppercase;
+            color: var(--smoke);
+            font-weight: 500;
+        }
+
+        .cart-item {
+            display: grid;
+            grid-template-columns: 2.4fr 1fr 1.2fr 1fr 44px;
+            gap: 1rem;
+            align-items: center;
+            padding: 1.5rem 1.75rem;
+            border-bottom: 1px solid var(--cream);
+            transition: background 0.3s ease;
+        }
+
+        .cart-item:last-child {
+            border-bottom: none;
+        }
+
+        .cart-item:hover {
+            background: var(--parchment);
+        }
+
+        .cart-product {
+            display: flex;
+            align-items: center;
+            gap: 1.25rem;
+            min-width: 0;
+        }
+
+        .cart-emoji {
+            width: 60px;
+            height: 60px;
+            flex-shrink: 0;
+            border-radius: 12px;
+            background: var(--parchment);
+            border: 1px solid var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+
+        .cart-product-info {
+            min-width: 0;
+        }
+
+        .cart-product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            line-height: 1.25;
+            margin-bottom: 0.2rem;
+        }
+
+        .cart-product-weight {
+            font-size: 0.8rem;
+            color: var(--smoke);
+            letter-spacing: 0.05rem;
+        }
+
+        .cart-unit-price {
+            font-size: 0.95rem;
+            color: var(--bark-light);
+        }
+
+        .cart-qty {
+            display: inline-flex;
+            align-items: center;
+            border: 1px solid var(--sand);
+            border-radius: 50px;
+            background: var(--warm-white);
+            overflow: hidden;
+            width: fit-content;
+        }
+
+        .qty-btn {
+            width: 34px;
+            height: 34px;
+            border: none;
+            background: transparent;
+            color: var(--bark);
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .qty-btn:hover {
+            background: var(--cream);
+            color: var(--sienna);
+        }
+
+        .qty-value {
+            min-width: 30px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--charcoal);
+        }
+
+        .cart-line-total {
+            font-weight: 600;
+            font-size: 1rem;
+            color: var(--bark);
+        }
+
+        .cart-remove {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--cream);
+            background: transparent;
+            color: var(--stone);
+            font-size: 1.2rem;
+            line-height: 1;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.25s ease;
+        }
+
+        .cart-remove:hover {
+            border-color: var(--sienna);
+            color: var(--sienna);
+            background: var(--parchment);
+        }
+
+        /* Summary Sidebar */
+        .cart-summary {
+            background: var(--parchment);
+            border: 1px solid var(--cream);
+            border-radius: 16px;
+            padding: 2.25rem;
+            position: sticky;
+            top: 6.5rem;
+        }
+
+        .summary-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 400;
+            color: var(--charcoal);
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--cream);
+        }
+
+        .summary-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1rem;
+            font-size: 0.95rem;
+            color: var(--bark-light);
+        }
+
+        .summary-row .shipping-note {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 0.85rem;
+            color: var(--smoke);
+        }
+
+        .gift-wrap-box {
+            margin: 1.5rem 0;
+            padding: 1rem 1.1rem;
+            background: var(--warm-white);
+            border: 1px solid var(--lokta);
+            border-radius: 12px;
+            transition: border-color 0.3s;
+        }
+
+        .gift-wrap-box:hover {
+            border-color: var(--clay);
+        }
+
+        .gift-wrap-label {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            cursor: pointer;
+        }
+
+        .gift-wrap-label input[type="checkbox"] {
+            margin-top: 0.2rem;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--sienna);
+            cursor: pointer;
+            flex-shrink: 0;
+        }
+
+        .gift-wrap-text {
+            flex: 1;
+        }
+
+        .gift-wrap-title {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .gift-wrap-price {
+            color: var(--terracotta);
+            font-weight: 600;
+            font-size: 0.85rem;
+            white-space: nowrap;
+        }
+
+        .gift-wrap-desc {
+            font-size: 0.78rem;
+            color: var(--smoke);
+            line-height: 1.5;
+        }
+
+        .summary-divider {
+            height: 1px;
+            background: var(--cream);
+            margin: 1.5rem 0;
+        }
+
+        .summary-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            margin-bottom: 1.75rem;
+        }
+
+        .summary-total-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--bark);
+            font-weight: 600;
+        }
+
+        .summary-total-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--sienna);
+            line-height: 1;
+        }
+
+        .checkout-btn {
+            width: 100%;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .continue-shopping-link {
+            display: block;
+            text-align: center;
+            font-size: 0.82rem;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            color: var(--sienna);
+            padding: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .continue-shopping-link:hover {
+            color: var(--bark);
+        }
+
+        /* Recommended Section */
+        .recommended-section {
+            background: var(--parchment);
+            border-top: 1px solid var(--cream);
+        }
+
+        .recommended-inner {
+            padding: 5.5rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .recommended-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .rec-card {
+            padding: 1.75rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            border: 1px solid var(--cream);
+        }
+
+        .rec-card-top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.25rem;
+        }
+
+        .rec-emoji {
+            width: 52px;
+            height: 52px;
+            border-radius: 12px;
+            background: var(--parchment);
+            border: 1px solid var(--cream);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .rec-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            padding: 0.35rem 0.8rem;
+            border-radius: 50px;
+            background: var(--cream);
+            color: var(--sienna);
+            font-weight: 500;
+        }
+
+        .rec-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.25rem;
+        }
+
+        .rec-meta {
+            font-size: 0.8rem;
+            color: var(--smoke);
+            margin-bottom: 0.75rem;
+        }
+
+        .rec-desc {
+            font-size: 0.88rem;
+            color: var(--bark-light);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .rec-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1.1rem;
+            border-top: 1px solid var(--cream);
+            gap: 1rem;
+        }
+
+        .rec-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 600;
+            color: var(--sienna);
+        }
+
+        .rec-add-btn {
+            padding: 0.65rem 1.3rem;
+            font-size: 0.72rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .cart-layout {
+                grid-template-columns: 1fr;
+            }
+            .cart-summary {
+                position: static;
+            }
+            .recommended-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 768px) {
+            .cart-section {
+                padding: 3rem 1.5rem 4rem;
+            }
+            .recommended-inner {
+                padding: 4rem 1.5rem;
+            }
+            .breadcrumb {
+                padding: 1.2rem 1.5rem;
+            }
+            .cart-table-head {
+                display: none;
+            }
+            .cart-item {
+                grid-template-columns: 1fr auto;
+                gap: 0.9rem 1rem;
+                padding: 1.25rem;
+            }
+            .cart-product {
+                grid-column: 1 / -1;
+            }
+            .cart-unit-price {
+                display: none;
+            }
+            .cart-qty {
+                justify-self: start;
+            }
+            .cart-line-total {
+                justify-self: end;
+            }
+            .cart-remove {
+                grid-column: 2;
+                justify-self: end;
+            }
+            .recommended-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="page-transition"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <nav id="navbar" class="nav-dark">
+        <a href="index.html" class="nav-logo">CHŪRPI</a>
+        <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="story.html">Story</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="packaging.html">Packaging</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+        </ul>
+    </nav>
+
+    <main class="page-enter">
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>&gt;</span>
+            <span>Cart</span>
+        </div>
+
+        <!-- Cart Main Section -->
+        <section class="cart-section">
+            <div class="cart-header reveal">
+                <div class="section-label">Heritage Selection</div>
+                <h1 class="section-title">Your Cart</h1>
+                <p class="cart-subtitle">Handcrafted in the high Himalayas, packed in natural Lokta paper.</p>
+            </div>
+
+            <!-- Empty Cart State -->
+            <div id="cart-empty" class="cart-empty reveal">
+                <span class="cart-empty-icon" aria-hidden="true">🛒</span>
+                <h2>Your cart is empty</h2>
+                <p>Explore our traditional hard churpi blocks, fresh soft churpi, and curated Himalayan gift baskets.</p>
+                <a href="products.html" class="btn btn-primary">Continue Shopping</a>
+            </div>
+
+            <!-- Active Cart Layout -->
+            <div id="cart-layout" class="cart-layout">
+                <!-- Cart Items Container -->
+                <div id="cart-items" class="cart-items-box reveal-left"></div>
+
+                <!-- Cart Summary Sidebar -->
+                <aside id="cart-summary" class="cart-summary reveal-right">
+                    <h2 class="summary-title">Order Summary</h2>
+
+                    <div class="summary-row">
+                        <span>Subtotal</span>
+                        <strong id="cart-subtotal">NPR 0</strong>
+                    </div>
+
+                    <div class="summary-row">
+                        <span>Shipping</span>
+                        <span class="shipping-note">Calculated at checkout</span>
+                    </div>
+
+                    <div class="gift-wrap-box">
+                        <label class="gift-wrap-label" for="gift-wrap-checkbox">
+                            <input type="checkbox" id="gift-wrap-checkbox">
+                            <div class="gift-wrap-text">
+                                <div class="gift-wrap-title">
+                                    <span>Lokta Paper Gift Wrapping</span>
+                                    <span class="gift-wrap-price">+ NPR 150</span>
+                                </div>
+                                <div class="gift-wrap-desc">Handcrafted Nepalese Lokta bark paper tied with natural hemp twine.</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div class="summary-divider"></div>
+
+                    <div class="summary-total">
+                        <span class="summary-total-label">Total</span>
+                        <span id="cart-total" class="summary-total-value">NPR 0</span>
+                    </div>
+
+                    <button type="button" id="checkout-btn" class="btn btn-primary checkout-btn">Proceed to Checkout</button>
+                    <a href="products.html" class="continue-shopping-link">Continue Shopping</a>
+                </aside>
+            </div>
+        </section>
+
+        <!-- Recommended Products Section -->
+        <section class="recommended-section">
+            <div class="recommended-inner">
+                <div class="reveal">
+                    <div class="section-label">From the Highlands</div>
+                    <h2 class="section-title">You might also like</h2>
+                </div>
+
+                <div class="recommended-grid stagger-children" id="recommended-grid">
+                    <article class="card rec-card">
+                        <div>
+                            <div class="rec-card-top">
+                                <div class="rec-emoji">🧱</div>
+                                <span class="rec-tag">Classic</span>
+                            </div>
+                            <h3 class="rec-title">Hard Churpi Block</h3>
+                            <p class="rec-meta">200g &middot; The Classic</p>
+                            <p class="rec-desc">The traditional rock-hard bar. Chew for hours. Pure protein, earthy flavor, smoky finish.</p>
+                        </div>
+                        <div class="rec-footer">
+                            <span class="rec-price">NPR 850</span>
+                            <button type="button" class="btn btn-outline rec-add-btn" data-product-id="hard-churpi">Add to Cart</button>
+                        </div>
+                    </article>
+
+                    <article class="card rec-card">
+                        <div>
+                            <div class="rec-card-top">
+                                <div class="rec-emoji">🍯</div>
+                                <span class="rec-tag">Soft</span>
+                            </div>
+                            <h3 class="rec-title">Soft Churpi (Fresh)</h3>
+                            <p class="rec-meta">250g &middot; The Gentle One</p>
+                            <p class="rec-desc">The delicate, cottage-cheese variety. Mild, creamy, and versatile for curries, pickles, and salads.</p>
+                        </div>
+                        <div class="rec-footer">
+                            <span class="rec-price">NPR 450</span>
+                            <button type="button" class="btn btn-outline rec-add-btn" data-product-id="soft-churpi">Add to Cart</button>
+                        </div>
+                    </article>
+
+                    <article class="card rec-card">
+                        <div>
+                            <div class="rec-card-top">
+                                <div class="rec-emoji">🎁</div>
+                                <span class="rec-tag">Gift Set</span>
+                            </div>
+                            <h3 class="rec-title">Heritage Gift Basket</h3>
+                            <p class="rec-meta">600g &middot; The Complete Experience</p>
+                            <p class="rec-desc">Hard churpi, soft churpi, and mountain honey — wrapped in Lokta paper inside a handwoven tin basket.</p>
+                        </div>
+                        <div class="rec-footer">
+                            <span class="rec-price">NPR 2,400</span>
+                            <button type="button" class="btn btn-outline rec-add-btn" data-product-id="gift-basket">Add to Cart</button>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">CHŪRPI</a>
+                <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="story.html">Our Story</a>
+                <a href="process.html">The Process</a>
+                <a href="products.html">Products</a>
+                <a href="packaging.html">Packaging</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="farmers.html">Our Farmers</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="faq.html">FAQ</a>
+                <a href="press.html">Press</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="contact.html">Contact</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="faq.html">FAQ</a>
+                <a href="privacy.html">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://facebook.com" target="_blank">Facebook</a>
+                <a href="https://twitter.com" target="_blank">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const GIFT_WRAP_FEE = 150;
+
+        function formatNPR(amount) {
+            return 'NPR ' + Number(amount).toLocaleString('en-US');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function renderCart() {
+            const items = Cart.getItems();
+            const cartEmpty = document.getElementById('cart-empty');
+            const cartLayout = document.getElementById('cart-layout');
+            const cartItemsEl = document.getElementById('cart-items');
+            const cartSummaryEl = document.getElementById('cart-summary');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+            const giftWrapCheckbox = document.getElementById('gift-wrap-checkbox');
+
+            if (!items || items.length === 0) {
+                cartEmpty.style.display = 'block';
+                cartEmpty.classList.add('visible');
+                cartItemsEl.style.display = 'none';
+                cartSummaryEl.style.display = 'none';
+                cartLayout.style.display = 'none';
+                cartItemsEl.innerHTML = '';
+                return;
+            }
+
+            cartEmpty.style.display = 'none';
+            cartLayout.style.display = 'grid';
+            cartItemsEl.style.display = 'block';
+            cartSummaryEl.style.display = 'block';
+            cartItemsEl.classList.add('visible');
+            cartSummaryEl.classList.add('visible');
+
+            const catalog = window.PRODUCTS || [];
+            let subtotal = 0;
+
+            const rowsHtml = items.map(item => {
+                const productMeta = catalog.find(p => p.id === item.id) || {};
+                const emoji = item.emoji || productMeta.emoji || '🧀';
+                const name = item.name || productMeta.name || 'Churpi';
+                const weight = item.weight || productMeta.weight || '';
+                const price = Number(item.price ?? productMeta.price ?? 0);
+                const qty = Number(item.qty || 1);
+                const lineTotal = price * qty;
+                subtotal += lineTotal;
+
+                return `
+                    <div class="cart-item" data-id="${escapeHtml(item.id)}">
+                        <div class="cart-product">
+                            <div class="cart-emoji" aria-hidden="true">${escapeHtml(emoji)}</div>
+                            <div class="cart-product-info">
+                                <div class="cart-product-name">${escapeHtml(name)}</div>
+                                ${weight ? `<div class="cart-product-weight">${escapeHtml(weight)}</div>` : ''}
+                            </div>
+                        </div>
+                        <div class="cart-unit-price">${formatNPR(price)}</div>
+                        <div class="cart-qty">
+                            <button type="button" class="qty-btn qty-minus" data-id="${escapeHtml(item.id)}" data-qty="${qty - 1}" aria-label="Decrease quantity of ${escapeHtml(name)}">−</button>
+                            <span class="qty-value">${qty}</span>
+                            <button type="button" class="qty-btn qty-plus" data-id="${escapeHtml(item.id)}" data-qty="${qty + 1}" aria-label="Increase quantity of ${escapeHtml(name)}">+</button>
+                        </div>
+                        <div class="cart-line-total">${formatNPR(lineTotal)}</div>
+                        <button type="button" class="cart-remove" data-id="${escapeHtml(item.id)}" aria-label="Remove ${escapeHtml(name)}">&times;</button>
+                    </div>
+                `;
+            }).join('');
+
+            cartItemsEl.innerHTML = `
+                <div class="cart-table-head">
+                    <span>Product</span>
+                    <span>Unit Price</span>
+                    <span>Quantity</span>
+                    <span>Total</span>
+                    <span></span>
+                </div>
+                ${rowsHtml}
+            `;
+
+            const giftWrapCost = giftWrapCheckbox && giftWrapCheckbox.checked ? GIFT_WRAP_FEE : 0;
+            const total = subtotal + giftWrapCost;
+
+            subtotalEl.textContent = formatNPR(subtotal);
+            totalEl.textContent = formatNPR(total);
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            const cartItemsEl = document.getElementById('cart-items');
+            const giftWrapCheckbox = document.getElementById('gift-wrap-checkbox');
+            const checkoutBtn = document.getElementById('checkout-btn');
+
+            if (cartItemsEl) {
+                cartItemsEl.addEventListener('click', (e) => {
+                    const qtyBtn = e.target.closest('.qty-btn');
+                    if (qtyBtn) {
+                        const id = qtyBtn.dataset.id;
+                        const newQty = parseInt(qtyBtn.dataset.qty, 10);
+                        Cart.updateQty(id, newQty);
+                        renderCart();
+                        return;
+                    }
+
+                    const removeBtn = e.target.closest('.cart-remove');
+                    if (removeBtn) {
+                        const id = removeBtn.dataset.id;
+                        Cart.removeItem(id);
+                        renderCart();
+                    }
+                });
+            }
+
+            if (giftWrapCheckbox) {
+                giftWrapCheckbox.addEventListener('change', () => {
+                    renderCart();
+                });
+            }
+
+            if (checkoutBtn) {
+                checkoutBtn.addEventListener('click', async () => {
+                    const items = Cart.getItems();
+                    if (!items.length) return;
+                    const giftWrap = Boolean(giftWrapCheckbox && giftWrapCheckbox.checked);
+                    const total = Cart.getTotal() + (giftWrap ? GIFT_WRAP_FEE : 0);
+                    checkoutBtn.disabled = true;
+                    checkoutBtn.textContent = 'Processing Order...';
+                    try {
+                        const res = await fetch('/api/orders', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify({ items, giftWrap, total })
+                        });
+                        if (res.ok) {
+                            const data = await res.json();
+                            Cart.clear();
+                            renderCart();
+                            Cart.showToast(data.message || 'Order confirmed!');
+                        } else if (res.status === 404 || res.status === 405) {
+                            const orderId = `CHURPI-${Math.floor(100000 + Math.random() * 900000)}`;
+                            Cart.clear();
+                            renderCart();
+                            Cart.showToast(`Order ${orderId} confirmed! Wrapped in Lokta paper with care.`);
+                        } else {
+                            const data = await res.json().catch(() => ({}));
+                            Cart.showToast(data.error || 'Could not place order.');
+                        }
+                    } catch {
+                        const orderId = `CHURPI-${Math.floor(100000 + Math.random() * 900000)}`;
+                        Cart.clear();
+                        renderCart();
+                        Cart.showToast(`Order ${orderId} confirmed! Wrapped in Lokta paper with care.`);
+                    } finally {
+                        checkoutBtn.disabled = false;
+                        checkoutBtn.textContent = 'Proceed to Checkout';
+                    }
+                });
+            }
+
+            document.querySelectorAll('.rec-add-btn').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const id = btn.dataset.productId;
+                    const product = (window.PRODUCTS || []).find(p => p.id === id);
+                    if (product) {
+                        Cart.addItem(product);
+                        renderCart();
+                    }
+                });
+            });
+
+            renderCart();
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

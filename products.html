@@ -1,0 +1,556 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Products — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== PRODUCTS PAGE HERO ===== */
+        .products-hero {
+            background:
+                linear-gradient(160deg, rgba(26, 20, 16, 0.74) 0%, rgba(62, 39, 35, 0.68) 50%, rgba(44, 36, 32, 0.82) 100%),
+                url('images/gift-churpi.jpg') center center / cover no-repeat;
+            padding-top: 4rem;
+        }
+        .products-hero::after {
+            background: linear-gradient(to bottom, rgba(44, 36, 32, 0.25), rgba(44, 36, 32, 0.65));
+        }
+
+        /* ===== CATALOG SECTION ===== */
+        .catalog-section {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+        }
+
+        /* ===== FILTER BAR ===== */
+        .filter-bar {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.9rem;
+            margin-bottom: 3.5rem;
+        }
+        .filter-btn {
+            padding: 0.75rem 1.8rem;
+            border-radius: 50px;
+            border: 1px solid rgba(139, 105, 20, 0.28);
+            background: var(--warm-white);
+            color: var(--bark);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.14rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .filter-btn:hover {
+            border-color: var(--bark);
+            background: var(--parchment);
+            transform: translateY(-2px);
+        }
+        .filter-btn.active {
+            background: var(--bark);
+            border-color: var(--bark);
+            color: var(--cream);
+            box-shadow: 0 8px 24px rgba(62, 39, 35, 0.2);
+        }
+
+        /* ===== PRODUCTS GRID & CARDS ===== */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+        }
+        .product-card {
+            background: var(--warm-white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(139, 105, 20, 0.1);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        box-shadow 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                        opacity 0.35s ease;
+        }
+        .product-card:hover {
+            box-shadow: 0 28px 60px rgba(44, 36, 32, 0.12);
+        }
+        .product-card.is-hidden {
+            display: none;
+        }
+
+        .product-img {
+            height: 270px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: sepia(15%) contrast(1.04) brightness(0.92);
+        }
+        .product-card:hover .product-img img {
+            transform: scale(1.07);
+        }
+        .product-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(44, 36, 32, 0.12) 0%, transparent 45%, var(--warm-white) 100%);
+            pointer-events: none;
+        }
+
+        .product-info {
+            padding: 1.75rem 2rem 2rem;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+        .product-meta-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            margin-bottom: 1rem;
+        }
+        .product-tag {
+            display: inline-block;
+            font-size: 0.62rem;
+            letter-spacing: 0.18rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            border: 1px solid var(--terracotta);
+            padding: 0.3rem 0.85rem;
+            border-radius: 20px;
+        }
+        .product-weight {
+            font-size: 0.78rem;
+            color: var(--smoke);
+            letter-spacing: 0.08rem;
+            text-transform: uppercase;
+        }
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--bark);
+            margin-bottom: 0.65rem;
+            line-height: 1.2;
+        }
+        .product-desc {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--smoke);
+            margin-bottom: 1.75rem;
+            flex: 1;
+        }
+        .product-price-row {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            padding-top: 1.25rem;
+            border-top: 1px solid rgba(139, 105, 20, 0.12);
+            margin-bottom: 1.25rem;
+        }
+        .product-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.65rem;
+            font-weight: 600;
+            color: var(--sienna);
+        }
+        .product-origin {
+            font-size: 0.75rem;
+            color: var(--stone);
+            font-style: italic;
+            font-family: 'Noto Serif', serif;
+        }
+        .product-actions {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 0.75rem;
+        }
+        .product-actions .btn {
+            padding: 0.85rem 1rem;
+            justify-content: center;
+            font-size: 0.72rem;
+            letter-spacing: 0.12rem;
+            width: 100%;
+        }
+
+        /* ===== WHY OUR CHURPI SECTION ===== */
+        .why-section {
+            background: var(--charcoal);
+            color: var(--cream);
+        }
+        .why-section .section-label {
+            color: var(--gold-accent);
+        }
+        .why-section .section-title {
+            color: var(--cream);
+        }
+        .why-subtitle {
+            color: var(--stone);
+            max-width: 600px;
+            margin: 0 auto 3.5rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        .why-card {
+            background: rgba(255, 252, 245, 0.04);
+            border: 1px solid rgba(212, 168, 67, 0.16);
+            border-radius: 18px;
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1),
+                        border-color 0.45s ease,
+                        background 0.45s ease;
+        }
+        .why-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-accent);
+            background: rgba(255, 252, 245, 0.07);
+        }
+        .why-icon {
+            width: 64px;
+            height: 64px;
+            margin: 0 auto 1.4rem;
+            border-radius: 50%;
+            background: rgba(212, 168, 67, 0.12);
+            border: 1px solid rgba(212, 168, 67, 0.25);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+        }
+        .why-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.45rem;
+            font-weight: 500;
+            color: var(--sand);
+            margin-bottom: 0.75rem;
+        }
+        .why-text {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: var(--stone);
+        }
+
+        /* ===== NEWSLETTER CTA ===== */
+        .cta {
+            background: linear-gradient(135deg, var(--sand) 0%, var(--lokta) 50%, var(--cream) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta .section-label {
+            color: var(--bark-light);
+        }
+        .cta .section-title {
+            color: var(--bark);
+        }
+        .cta-text {
+            font-size: 1.05rem;
+            color: var(--smoke);
+            margin: 0 auto 2.5rem;
+            max-width: 520px;
+            line-height: 1.8;
+        }
+        .cta-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 520px;
+            margin: 0 auto;
+        }
+        .cta-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--bark-light);
+            border-radius: 50px;
+            background: var(--warm-white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 0.3s, box-shadow 0.3s;
+        }
+        .cta-input:focus {
+            border-color: var(--gold-accent);
+            box-shadow: 0 0 0 3px rgba(212, 168, 67, 0.18);
+        }
+        .cta-input::placeholder {
+            color: var(--stone);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .why-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 768px) {
+            .products-grid {
+                grid-template-columns: 1fr;
+            }
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+            .product-actions {
+                grid-template-columns: 1fr;
+            }
+            .cta-form {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <!-- Page Hero -->
+    <section class="page-hero products-hero">
+        <div class="page-hero-content">
+            <span class="section-label">Himalayan Craft</span>
+            <h1 class="section-title">Our Collection</h1>
+            <p class="page-hero-desc">Three expressions of Himalayan heritage</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <strong>Products</strong>
+    </div>
+
+    <!-- Product Catalog -->
+    <section class="catalog-section" id="catalog">
+        <div class="section-pad">
+            <!-- Filter Bar -->
+            <div class="filter-bar reveal" role="group" aria-label="Filter products by category">
+                <button type="button" class="filter-btn active" data-filter="all">All</button>
+                <button type="button" class="filter-btn" data-filter="Classic">Classic</button>
+                <button type="button" class="filter-btn" data-filter="Soft">Soft</button>
+                <button type="button" class="filter-btn" data-filter="Gift Set">Gift Sets</button>
+            </div>
+
+            <!-- Products Grid -->
+            <div class="products-grid" id="productsGrid">
+                <!-- Card 1: Hard Churpi Block -->
+                <article class="product-card reveal" data-category="Classic">
+                    <div class="product-img">
+                        <img src="images/hard-churpi.jpg" alt="Aged Hard Churpi Block">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-top">
+                            <span class="product-tag">Classic</span>
+                            <span class="product-weight">200g</span>
+                        </div>
+                        <h2 class="product-name">Hard Churpi Block</h2>
+                        <p class="product-desc">Traditional rock-hard bar, chew for hours, pure protein, earthy flavor, smoky finish.</p>
+                        <div class="product-price-row">
+                            <span class="product-price">NPR 850</span>
+                            <span class="product-origin">Aged 3+ months</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product.html?id=hard-churpi" class="btn btn-outline">View Details</a>
+                            <button type="button" class="btn btn-primary" onclick="Cart.addItem({ id: 'hard-churpi', name: 'Hard Churpi Block', price: 850, weight: '200g', emoji: '🧱' })">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 2: Soft Churpi Fresh -->
+                <article class="product-card reveal" data-category="Soft" style="transition-delay: 0.1s;">
+                    <div class="product-img">
+                        <img src="images/soft-churpi.jpg" alt="Fresh Soft Churpi">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-top">
+                            <span class="product-tag">Soft</span>
+                            <span class="product-weight">250g</span>
+                        </div>
+                        <h2 class="product-name">Soft Churpi (Fresh)</h2>
+                        <p class="product-desc">Delicate cottage-cheese variety, perfect for curries, pickles, salads.</p>
+                        <div class="product-price-row">
+                            <span class="product-price">NPR 450</span>
+                            <span class="product-origin">Fresh small batch</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product.html?id=soft-churpi" class="btn btn-outline">View Details</a>
+                            <button type="button" class="btn btn-primary" onclick="Cart.addItem({ id: 'soft-churpi', name: 'Soft Churpi (Fresh)', price: 450, weight: '250g', emoji: '🍯' })">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Card 3: Heritage Gift Basket -->
+                <article class="product-card reveal" data-category="Gift Set" style="transition-delay: 0.2s;">
+                    <div class="product-img">
+                        <img src="images/gift-churpi.jpg" alt="Heritage Churpi Gift Basket">
+                    </div>
+                    <div class="product-info">
+                        <div class="product-meta-top">
+                            <span class="product-tag">Gift Set</span>
+                            <span class="product-weight">600g</span>
+                        </div>
+                        <h2 class="product-name">Heritage Gift Basket</h2>
+                        <p class="product-desc">Curated set with hard churpi, soft churpi, mountain honey in Lokta paper and tin basket.</p>
+                        <div class="product-price-row">
+                            <span class="product-price">NPR 2,400</span>
+                            <span class="product-origin">Lokta &amp; tin presentation</span>
+                        </div>
+                        <div class="product-actions">
+                            <a href="product.html?id=gift-basket" class="btn btn-outline">View Details</a>
+                            <button type="button" class="btn btn-primary" onclick="Cart.addItem({ id: 'gift-basket', name: 'Heritage Gift Basket', price: 2400, weight: '600g', emoji: '🎁' })">Add to Cart</button>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Our Churpi Section -->
+    <section class="why-section">
+        <div class="section-pad">
+            <div style="text-align: center;">
+                <span class="section-label reveal">Mountain Standard</span>
+                <h2 class="section-title reveal">Why Our Churpi?</h2>
+                <p class="why-subtitle reveal">Crafted at high altitude without shortcuts, preservatives, or industrial processing.</p>
+            </div>
+            <div class="why-grid stagger-children">
+                <div class="why-card">
+                    <div class="why-icon" aria-hidden="true">🏔️</div>
+                    <h3 class="why-title">100% Natural</h3>
+                    <p class="why-text">Made from pure high-altitude yak and chauri milk with zero preservatives, fillers, or artificial additives.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon" aria-hidden="true">💪</div>
+                    <h3 class="why-title">High Protein (59g/100g)</h3>
+                    <p class="why-text">Slow pressing and smoke-curing concentrate dense dairy protein and essential minerals into every bite.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon" aria-hidden="true">🔥</div>
+                    <h3 class="why-title">Ancient Recipe</h3>
+                    <p class="why-text">Hand-churned in copper vats, stone-pressed, and cured over Himalayan hearths using centuries-old craft.</p>
+                </div>
+                <div class="why-card">
+                    <div class="why-icon" aria-hidden="true">🌿</div>
+                    <h3 class="why-title">Sustainable Packaging</h3>
+                    <p class="why-text">Wrapped in regenerative, tree-free Nepali Lokta paper and reusable artisan tinware made to endure.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Newsletter CTA Section -->
+    <section class="cta">
+        <div class="section-pad" style="text-align: center;">
+            <span class="section-label reveal">Stay Connected</span>
+            <h2 class="section-title reveal">Join Our Mountain Family</h2>
+            <p class="cta-text reveal">
+                Receive stories from the highlands, early access to seasonal batches, and the quiet wisdom of Himalayan living.
+            </p>
+            <form class="cta-form reveal" onsubmit="event.preventDefault(); handleNewsletter(this);">
+                <input type="email" class="cta-input" placeholder="Your email address" required>
+                <button type="submit" class="btn btn-primary">Subscribe</button>
+            </form>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+    // Initialize 3D tilt effect on product cards
+    initTilt('.product-card');
+
+    // Cosmetic category filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const productCards = document.querySelectorAll('.product-card');
+
+    filterButtons.forEach((button) => {
+        button.addEventListener('click', () => {
+            const filter = button.dataset.filter;
+
+            filterButtons.forEach((btn) => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            productCards.forEach((card) => {
+                const matches = filter === 'all' || card.dataset.category === filter;
+                card.classList.toggle('is-hidden', !matches);
+                if (matches) {
+                    card.classList.add('visible');
+                }
+            });
+        });
+    });
+</script>
+</body>
+</html>

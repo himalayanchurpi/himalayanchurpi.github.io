@@ -1,0 +1,338 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Packaging — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .packaging-hero {
+            background:
+                linear-gradient(160deg, rgba(26,20,16,0.68) 0%, rgba(44,36,32,0.58) 50%, rgba(44,36,32,0.78) 100%),
+                url('images/lokta-craft.jpg') center center / cover no-repeat;
+        }
+        .split-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .split-grid.reverse { direction: rtl; }
+        .split-grid.reverse > * { direction: ltr; }
+
+        /* Animated Lokta Paper Sheet */
+        .lokta-canvas {
+            height: 420px;
+            border-radius: 20px;
+            background: linear-gradient(145deg, var(--lokta), var(--sand));
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 25px 60px rgba(62,39,35,0.14);
+        }
+        .lokta-fibers {
+            position: absolute;
+            inset: -20%;
+            background-image:
+                repeating-linear-gradient(25deg, rgba(139,105,20,0.06) 0 2px, transparent 2px 14px),
+                repeating-linear-gradient(-40deg, rgba(160,82,45,0.05) 0 1px, transparent 1px 18px);
+            animation: shiftFibers 18s linear infinite;
+        }
+        @keyframes shiftFibers {
+            0% { transform: translate(0, 0); }
+            50% { transform: translate(20px, -15px); }
+            100% { transform: translate(0, 0); }
+        }
+        .lokta-sheet {
+            width: 250px;
+            height: 320px;
+            background-color: #E6D7BE;
+            background-image:
+                radial-gradient(ellipse at 18% 22%, rgba(139,105,20,0.14) 0%, transparent 45%),
+                radial-gradient(ellipse at 82% 76%, rgba(160,82,45,0.12) 0%, transparent 45%),
+                repeating-linear-gradient(18deg, rgba(109,96,85,0.06) 0 1px, transparent 1px 9px),
+                repeating-linear-gradient(-32deg, rgba(139,105,20,0.05) 0 1px, transparent 1px 11px),
+                radial-gradient(circle at 30% 40%, rgba(93,64,55,0.22) 1px, transparent 1.5px),
+                radial-gradient(circle at 72% 28%, rgba(139,105,20,0.2) 1px, transparent 1.5px),
+                radial-gradient(circle at 60% 82%, rgba(93,64,55,0.18) 1.5px, transparent 2px);
+            background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, 42px 42px, 56px 56px, 64px 64px;
+            border-radius: 3px 8px 4px 7px;
+            box-shadow:
+                inset 0 0 28px rgba(139,105,20,0.18),
+                0 1px 0 #CBB89A,
+                10px 16px 35px rgba(44,36,32,0.22);
+            border: 2px dashed rgba(139,105,20,0.28);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            z-index: 2;
+            padding: 2rem;
+            text-align: center;
+            animation: floatSheet 5s ease-in-out infinite;
+        }
+        @keyframes floatSheet {
+            0%, 100% { transform: rotate(-2deg) translateY(0); }
+            50% { transform: rotate(1deg) translateY(-10px); }
+        }
+        .lokta-seal {
+            width: 68px; height: 68px;
+            border-radius: 50%;
+            border: 2px solid var(--sienna);
+            display: flex; align-items: center; justify-content: center;
+            font-family: 'Cormorant Garamond', serif;
+            color: var(--sienna);
+            font-size: 0.7rem;
+            letter-spacing: 0.1rem;
+            text-transform: uppercase;
+            margin-top: 1.5rem;
+        }
+
+        /* Real Luxury Tin Basket Photo */
+        .basket-stage {
+            height: 420px;
+            border-radius: 20px;
+            background: var(--charcoal);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(44,36,32,0.2);
+        }
+        .basket-stage img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(12%) contrast(1.04) brightness(0.94);
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .basket-stage:hover img {
+            transform: scale(1.05);
+        }
+
+        .prop-list { list-style: none; margin-top: 1.5rem; }
+        .prop-list li {
+            padding: 0.7rem 0;
+            border-bottom: 1px solid rgba(139,105,20,0.12);
+            color: var(--smoke);
+            display: flex;
+            gap: 0.8rem;
+            align-items: center;
+        }
+
+        .lifecycle-strip {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+            background: var(--cream);
+            padding: 2.5rem 3rem;
+            border-radius: 16px;
+            margin-top: 3rem;
+            border: 1px solid rgba(139,105,20,0.12);
+        }
+        .life-step { text-align: center; flex: 1; min-width: 110px; }
+        .life-step span { font-size: 2rem; display: block; margin-bottom: 0.5rem; }
+        .life-step strong { font-family: 'Cormorant Garamond', serif; font-size: 1.2rem; color: var(--bark); }
+        .life-arrow { color: var(--terracotta); font-size: 1.4rem; }
+
+        .zero-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .zero-card {
+            background: var(--warm-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(139,105,20,0.1);
+            transition: transform 0.4s ease;
+        }
+        .zero-card:hover { transform: translateY(-6px); }
+        .zero-card h3 { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--bark); margin: 1rem 0 0.6rem; }
+        .zero-card p { color: var(--smoke); font-size: 0.92rem; line-height: 1.7; }
+
+        @media (max-width: 960px) {
+            .split-grid, .zero-grid { grid-template-columns: 1fr; }
+            .split-grid.reverse { direction: ltr; }
+            .life-arrow { display: none; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <section class="page-hero packaging-hero">
+        <div class="page-hero-content">
+            <p class="section-label">Sustainable Craft</p>
+            <h1 class="section-title">Wrapped in Heritage</h1>
+            <p class="page-hero-desc">Every layer tells a story</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <strong>Packaging</strong>
+    </div>
+
+    <!-- Lokta Paper -->
+    <section class="section-pad">
+        <div class="split-grid">
+            <div class="lokta-canvas reveal-left">
+                <div class="lokta-fibers"></div>
+                <div class="lokta-sheet">
+                    <span style="font-family: 'Cormorant Garamond', serif; font-size: 2rem; letter-spacing: 0.5rem; color: var(--bark);">CHŪRPI</span>
+                    <span style="font-size: 0.65rem; letter-spacing: 0.25rem; text-transform: uppercase; color: var(--sienna); margin-top: 0.4rem;">Handmade Lokta Wrap</span>
+                    <div class="lokta-seal">100%<br>Tree-Free</div>
+                </div>
+            </div>
+            <div class="reveal-right">
+                <span class="section-label">Nepali Kagaj</span>
+                <h2 class="section-title">Handmade Lokta Paper</h2>
+                <p style="color: var(--smoke); line-height: 1.9; margin-bottom: 1.2rem;">
+                    Crafted from the fibrous inner bark of the wild Himalayan <strong>Lokta shrub</strong> (<em>Daphne bholua</em>) growing between 1,600 and 4,000 meters, Lokta paper has preserved Nepal's royal decrees and sacred texts for centuries.
+                </p>
+                <p style="color: var(--smoke); line-height: 1.9;">
+                    Artisans harvest only the outer bark—allowing the root system to regenerate naturally—before boiling it with wood ash, hand-beating the pulp, pouring onto mesh frames, and sun-drying in the mountain air.
+                </p>
+                <ul class="prop-list">
+                    <li><span>🌿</span> 100% Tree-Free &amp; Biodegradable</li>
+                    <li><span>🛡️</span> Naturally Tear, Insect &amp; Humidity Resistant</li>
+                    <li><span>📜</span> Acid-Free Archival Texture</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- Tin Basket -->
+    <section style="background: var(--cream);">
+        <div class="section-pad">
+            <div class="split-grid reverse">
+                <div class="basket-stage reveal-right">
+                    <img src="images/gift-churpi.jpg" alt="Handwoven artisan basket with Lokta-wrapped Churpi">
+                </div>
+                <div class="reveal-left">
+                    <span class="section-label">Artisan Metalwork</span>
+                    <h2 class="section-title">The Handwoven Tin Basket</h2>
+                    <p style="color: var(--smoke); line-height: 1.9; margin-bottom: 1.2rem;">
+                        Inspired by the woven carrying baskets of Himalayan herders, each CHŪRPI gift set arrives nestled inside a small hand-woven tin basket shaped by rural Nepali metalworkers.
+                    </p>
+                    <p style="color: var(--smoke); line-height: 1.9;">
+                        Long after the last piece of churpi is savored, the basket lives on—perfect as a desk organizer, tea caddy, jewelry holder, or keepsake box.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Zero-Waste Philosophy -->
+    <section class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">Zero-Waste Philosophy</span>
+            <h2 class="section-title">Light as Alpine Air</h2>
+        </div>
+        <div class="zero-grid stagger-children">
+            <div class="zero-card">
+                <span style="font-size: 2.2rem;">🍂</span>
+                <h3>Compostable Paper</h3>
+                <p>Our unbleached Lokta wraps return cleanly to the earth with zero synthetic coatings or glues.</p>
+            </div>
+            <div class="zero-card">
+                <span style="font-size: 2.2rem;">🧺</span>
+                <h3>Reusable Basket</h3>
+                <p>Built to be kept for decades, eliminating single-use gift boxes from your home.</p>
+            </div>
+            <div class="zero-card">
+                <span style="font-size: 2.2rem;">🚫</span>
+                <h3>No Plastic Promise</h3>
+                <p>Zero plastic tape, zero foam peanuts, zero synthetic wraps from workshop to doorstep.</p>
+            </div>
+        </div>
+
+        <div class="lifecycle-strip reveal">
+            <div class="life-step"><span>🏔️</span><strong>Mountain</strong></div>
+            <div class="life-arrow">→</div>
+            <div class="life-step"><span>🤲</span><strong>Craft</strong></div>
+            <div class="life-arrow">→</div>
+            <div class="life-step"><span>📦</span><strong>Package</strong></div>
+            <div class="life-arrow">→</div>
+            <div class="life-step"><span>🍽️</span><strong>Table</strong></div>
+            <div class="life-arrow">→</div>
+            <div class="life-step"><span>🌱</span><strong>Earth</strong></div>
+        </div>
+    </section>
+
+    <section style="background: linear-gradient(135deg, var(--sand), var(--lokta)); text-align: center;">
+        <div class="section-pad">
+            <span class="section-label">Behind the Craft</span>
+            <h2 class="section-title reveal">Supporting Rural Cooperatives</h2>
+            <p style="color: var(--smoke); max-width: 600px; margin: 0 auto 2.5rem; line-height: 1.8;">
+                Every Lokta sheet and tin basket provides fair-trade livelihoods for women-led paper cooperatives and village artisans across Nepal.
+            </p>
+            <a href="products.html" class="btn btn-primary reveal">See Our Products →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

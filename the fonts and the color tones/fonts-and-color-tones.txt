@@ -1,0 +1,87 @@
+============================================================
+CHŪRPI — HIMALAYAN HERITAGE CHEESE
+FONTS & EARTH-TONE COLOR PALETTE REFERENCE
+============================================================
+
+------------------------------------------------------------
+1. TEXT FONTS USED
+------------------------------------------------------------
+Google Fonts Import URL:
+https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap
+
+Primary Display / Headings Font:
+- Font Family: 'Cormorant Garamond', serif
+- Weights Used: 300 (Light), 400 (Regular), 500 (Medium), 600 (SemiBold), 700 (Bold)
+- Styles: Normal & Italic (300, 400)
+- Usage: Brand logo (CHŪRPI), hero titles, section titles, product names, nutrition values, timeline headings, footer column headings
+
+Body / UI / Navigation Font:
+- Font Family: 'DM Sans', sans-serif
+- Weights Used: 300 (Light), 400 (Regular), 500 (Medium), 600 (SemiBold)
+- Usage: Body text, navigation links, buttons, badges, labels, form inputs, breadcrumbs, descriptions
+
+Editorial / Proverb / Tagline Accent Font:
+- Font Family: 'Noto Serif', serif
+- Weights Used: 400 (Regular), 700 (Bold)
+- Styles: Italic (400), Normal (400, 700)
+- Usage: Hero subtitles, page-hero descriptions, highlighted heritage terms, tasting/origin notes, serving ritual quotes
+
+------------------------------------------------------------
+2. CORE EARTH-TONE COLOR PALETTE (:root CSS VARIABLES)
+------------------------------------------------------------
+--clay          : #8B6914   (Warm Golden Clay / Ochre Gold)
+--clay-dark     : #6B4F10   (Deep Aged Clay)
+--terracotta    : #C4713B   (Warm Terracotta / Earthenware)
+--sienna        : #A0522D   (Burnt Sienna / Earthy Rust)
+--ochre         : #CC7722   (Golden Ochre)
+--sand          : #E8D5B7   (Warm Himalayan Sand)
+--cream         : #F5EDE0   (Soft Parchment Cream)
+--parchment     : #FAF4EB   (Light Natural Parchment)
+--bark          : #3E2723   (Deep Bark Brown)
+--bark-light    : #5D4037   (Warm Walnut / Light Bark)
+--forest        : #2E4A3A   (Deep Alpine Forest Green)
+--forest-light  : #4A6B5A   (Sage Mountain Forest Green)
+--smoke         : #6D6055   (Hearth Smoke Taupe)
+--stone         : #9E9589   (Warm Mountain Stone Grey)
+--warm-white    : #FFFCF5   (Warm Ivory White)
+--charcoal      : #2C2420   (Deep Hearth Charcoal Brown)
+--gold-accent   : #D4A843   (Muted Antique Gold)
+--lokta         : #D2C4A8   (Natural Handmade Lokta Paper)
+
+------------------------------------------------------------
+3. ADDITIONAL SHADES & ACCENTS USED IN GRADIENTS / ARTWORK
+------------------------------------------------------------
+Hero & Dark Gradient Stops:
+- #1A1410   (Deep Night Espresso / Hero & Preloader Backdrop)
+- #241C18   (Dark Hearth Espresso / Preloader Radial)
+- #352A24   (Warm Espresso Center / Preloader Radial)
+- #2E1F1A   (Warm Umber Shadow)
+- #1A2E22   (Deep Pine Shadow)
+- #4A3F35   (Dusk Taupe)
+- #6B3A1F   (Roasted Chestnut)
+
+Lokta Paper & Packaging Shades:
+- #E6D7BE   (Unbleached Handmade Lokta Sheet Base)
+- #E7DAC2   (Lokta Paper Warm Variant)
+- #CBB89A   (Lokta Deckle Edge Shadow)
+- #C4B599   (Aged Lokta Side Tone)
+- #B8A98C   (Folded Lokta Edge)
+- #A69578   (Shadowed Lokta Fold)
+
+Process Canvas & Sketch Illustration Shades:
+- #B87333   (Copper Vat)
+- #8B5E3C   (Aged Copper Rim / Timber)
+- #CD853F   (Polished Copper Highlight)
+- #8B7355   (Earthen Curd Bowl)
+- #6B5B45   (Bowl Interior Shadow)
+- #8D6E63   (Hanging Twine)
+- #4E342E   (Hearth Wood Log)
+- #757575   (Pressing River Stone)
+- #616161   (Pressing Stone Edge)
+- #E8711A   (Wood Fire Ember)
+- #FF9800   (Hearth Flame)
+- #FFC107   (Warm Flame Core)
+- #F4D03F   (Citrus Coagulant Drop)
+- #F0E060   (Citrus Highlight)
+- #C5A028   (Citrus Outline)
+============================================================

@@ -1,0 +1,612 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FAQ — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== FAQ PAGE STYLES (Earth Tone Palette) ===== */
+        .faq-hero {
+            background: linear-gradient(135deg, var(--charcoal) 0%, var(--bark) 55%, var(--clay-dark) 100%);
+        }
+
+        .faq-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: radial-gradient(circle at 25% 30%, color-mix(in srgb, var(--gold-accent) 14%, transparent) 0%, transparent 55%),
+                        radial-gradient(circle at 80% 75%, color-mix(in srgb, var(--terracotta) 16%, transparent) 0%, transparent 50%);
+            pointer-events: none;
+        }
+
+        .faq-section {
+            background: var(--warm-white);
+            padding: 6rem 3rem;
+        }
+
+        .faq-container {
+            max-width: 920px;
+            margin: 0 auto;
+        }
+
+        /* Category filter bar */
+        .faq-filters {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-bottom: 4rem;
+        }
+
+        .faq-filter-btn {
+            padding: 0.7rem 1.5rem;
+            border-radius: 50px;
+            border: 1px solid var(--lokta);
+            background: var(--parchment);
+            color: var(--bark);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.78rem;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq-filter-btn:hover {
+            border-color: var(--clay);
+            background: var(--cream);
+            transform: translateY(-2px);
+        }
+
+        .faq-filter-btn.active {
+            background: var(--bark);
+            color: var(--cream);
+            border-color: var(--bark);
+        }
+
+        /* Category groups */
+        .faq-category {
+            margin-bottom: 4rem;
+        }
+
+        .faq-category:last-child {
+            margin-bottom: 0;
+        }
+
+        .faq-category.hidden {
+            display: none;
+        }
+
+        .faq-category-header {
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            margin-bottom: 1.5rem;
+            border-bottom: 1px solid var(--lokta);
+        }
+
+        .faq-category-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.75rem, 3vw, 2.3rem);
+            font-weight: 400;
+            color: var(--bark);
+        }
+
+        .faq-category-tag {
+            font-size: 0.7rem;
+            letter-spacing: 0.25rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            white-space: nowrap;
+        }
+
+        /* Accordion list & items */
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .faq-item {
+            background: var(--parchment);
+            border: 1px solid var(--lokta);
+            border-radius: 16px;
+            overflow: hidden;
+            transition: border-color 0.35s ease, background-color 0.35s ease, box-shadow 0.35s ease, transform 0.35s ease;
+        }
+
+        .faq-item:hover {
+            border-color: var(--clay);
+            box-shadow: 0 12px 30px color-mix(in srgb, var(--bark) 8%, transparent);
+        }
+
+        .faq-item.active {
+            background: var(--cream);
+            border-color: var(--gold-accent);
+            box-shadow: 0 16px 36px color-mix(in srgb, var(--bark) 10%, transparent);
+        }
+
+        .faq-question {
+            width: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1.5rem;
+            padding: 1.5rem 1.75rem;
+            background: transparent;
+            border: none;
+            text-align: left;
+            cursor: pointer;
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            line-height: 1.35;
+            color: var(--charcoal);
+            transition: color 0.3s ease;
+        }
+
+        .faq-item.active .faq-question {
+            color: var(--bark);
+        }
+
+        .faq-icon {
+            flex-shrink: 0;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid var(--lokta);
+            background: var(--warm-white);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: background-color 0.35s ease, border-color 0.35s ease, transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq-icon::before,
+        .faq-icon::after {
+            content: '';
+            position: absolute;
+            background: var(--bark);
+            border-radius: 2px;
+            transition: background-color 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+        }
+
+        .faq-icon::before {
+            width: 12px;
+            height: 1.5px;
+        }
+
+        .faq-icon::after {
+            width: 1.5px;
+            height: 12px;
+        }
+
+        .faq-item.active .faq-icon {
+            background: var(--bark);
+            border-color: var(--bark);
+            transform: rotate(45deg);
+        }
+
+        .faq-item.active .faq-icon::before,
+        .faq-item.active .faq-icon::after {
+            background: var(--cream);
+        }
+
+        .faq-answer {
+            display: grid;
+            grid-template-rows: 0fr;
+            transition: grid-template-rows 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .faq-item.active .faq-answer {
+            grid-template-rows: 1fr;
+        }
+
+        .faq-answer-inner {
+            overflow: hidden;
+        }
+
+        .faq-answer-content {
+            padding: 0 1.75rem 1.6rem;
+            font-size: 0.98rem;
+            line-height: 1.8;
+            color: var(--smoke);
+            border-top: 1px solid color-mix(in srgb, var(--lokta) 60%, transparent);
+            padding-top: 1.15rem;
+            margin: 0 1.75rem;
+            padding-left: 0;
+            padding-right: 0;
+            opacity: 0;
+            transform: translateY(-6px);
+            transition: opacity 0.35s ease 0.08s, transform 0.35s ease 0.08s;
+        }
+
+        .faq-item.active .faq-answer-content {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Bottom CTA */
+        .faq-cta {
+            background: linear-gradient(135deg, var(--cream) 0%, var(--sand) 100%);
+            padding: 6rem 3rem;
+            text-align: center;
+            border-top: 1px solid var(--lokta);
+        }
+
+        .faq-cta-inner {
+            max-width: 680px;
+            margin: 0 auto;
+        }
+
+        .faq-cta .section-title {
+            margin-bottom: 1rem;
+        }
+
+        .faq-cta p {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--bark-light);
+            margin-bottom: 2.25rem;
+        }
+
+        .faq-cta-actions {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        @media (max-width: 768px) {
+            .faq-section {
+                padding: 4rem 1.5rem;
+            }
+
+            .faq-question {
+                padding: 1.25rem;
+                font-size: 1.25rem;
+                gap: 1rem;
+            }
+
+            .faq-answer-content {
+                margin: 0 1.25rem;
+                padding-bottom: 1.35rem;
+                font-size: 0.94rem;
+            }
+
+            .faq-cta {
+                padding: 4.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-transition"></div>
+    <div class="cursor-glow" id="cursorGlow"></div>
+    <nav id="navbar" class="nav-dark">
+        <a href="index.html" class="nav-logo">CHŪRPI</a>
+        <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+            <span></span><span></span><span></span>
+        </div>
+        <ul class="nav-links">
+            <li><a href="story.html">Story</a></li>
+            <li><a href="process.html">Process</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="packaging.html">Packaging</a></li>
+            <li><a href="sustainability.html">Sustainability</a></li>
+            <li><a href="contact.html">Contact</a></li>
+            <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+        </ul>
+    </nav>
+
+    <main class="page-enter">
+        <!-- Page Hero -->
+        <section class="page-hero faq-hero">
+            <div class="page-hero-content">
+                <p class="section-label">Knowledge &amp; Heritage</p>
+                <h1 class="section-title">Frequently Asked Questions</h1>
+                <p class="page-hero-desc">Everything you need to know about Chūrpi</p>
+            </div>
+        </section>
+
+        <!-- Breadcrumb -->
+        <div class="breadcrumb">
+            <a href="index.html">Home</a>
+            <span>/</span>
+            <strong>FAQ</strong>
+        </div>
+
+        <!-- FAQ Accordion Section -->
+        <section class="faq-section">
+            <div class="faq-container">
+
+                <div class="faq-filters reveal" role="tablist" aria-label="Filter FAQ categories">
+                    <button type="button" class="faq-filter-btn active" data-filter="all">All Questions</button>
+                    <button type="button" class="faq-filter-btn" data-filter="about-churpi">About Chūrpi</button>
+                    <button type="button" class="faq-filter-btn" data-filter="ordering-shipping">Ordering &amp; Shipping</button>
+                    <button type="button" class="faq-filter-btn" data-filter="about-brand">About Our Brand</button>
+                </div>
+
+                <!-- Category 1: ABOUT CHURPI -->
+                <div class="faq-category reveal" data-category="about-churpi">
+                    <div class="faq-category-header">
+                        <h2 class="faq-category-title">About Chūrpi</h2>
+                        <span class="faq-category-tag">05 Questions</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item active">
+                            <button type="button" class="faq-question" aria-expanded="true">
+                                <span>What is churpi?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Chūrpi is a traditional Himalayan hardened cheese from Nepal, crafted from yak and chauri (yak-cow hybrid) milk. Smoke-cured and dried over months, it is celebrated as one of the hardest cheeses in the world.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How do you eat hard churpi?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Place a small piece in your mouth and let it soften slowly with saliva rather than biting directly into it. As it softens, the flavor unfolds gradually over hours, releasing a rich, nutty, earthy taste.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>What does churpi taste like?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Hard chūrpi has a deep, earthy, and slightly smoky profile with warm nutty undertones. Because it softens slowly, the flavor evolves gently the longer you chew.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How long does churpi last?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Because nearly all moisture is pressed and smoked out during preparation, hard chūrpi can last for years—or even decades—without refrigeration when stored properly in a cool, dry place.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Is churpi the same as &ldquo;Himalayan Dog Chew&rdquo;?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        While hard chūrpi has become popular globally as a dog chew, our products are crafted specifically for human consumption using premium-quality ingredients, hygienic handling, and time-honored traditional methods.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 2: ORDERING & SHIPPING -->
+                <div class="faq-category reveal" data-category="ordering-shipping">
+                    <div class="faq-category-header">
+                        <h2 class="faq-category-title">Ordering &amp; Shipping</h2>
+                        <span class="faq-category-tag">03 Questions</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Do you ship internationally?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Yes, we ship worldwide so you can enjoy authentic Himalayan chūrpi wherever you are. Shipping times and rates vary by destination and are calculated at checkout.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>How should I store churpi?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Keep hard chūrpi in a cool, dry place away from direct moisture, where it will last from months to years. Fresh soft chūrpi should be refrigerated and consumed within 1&ndash;2 weeks.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>What is your return policy?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        We accept returns within 14 days of delivery provided the product remains unopened and in its original Lokta paper packaging. Reach out to our support team to initiate a return.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Category 3: ABOUT OUR BRAND -->
+                <div class="faq-category reveal" data-category="about-brand">
+                    <div class="faq-category-header">
+                        <h2 class="faq-category-title">About Our Brand</h2>
+                        <span class="faq-category-tag">03 Questions</span>
+                    </div>
+                    <div class="faq-list">
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Where is your churpi made?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Every batch is handcrafted in the highlands of Nepal by traditional herding families living and grazing herds at altitudes above 10,000 feet.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>What is Lokta paper packaging?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Lokta is handmade Nepali paper crafted from the sustainable inner bark of high-altitude Daphne shrubs. It is naturally acid-free, remarkably tear-resistant, and 100% biodegradable.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="faq-item">
+                            <button type="button" class="faq-question" aria-expanded="false">
+                                <span>Are your products organic?</span>
+                                <span class="faq-icon" aria-hidden="true"></span>
+                            </button>
+                            <div class="faq-answer">
+                                <div class="faq-answer-inner">
+                                    <div class="faq-answer-content">
+                                        Our chūrpi is made from the milk of free-range yaks that graze naturally on wild alpine herbs in pristine mountain pastures. While we do not carry formal organic certification, our sourcing and crafting practices are entirely natural and preservative-free.
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Bottom CTA -->
+        <section class="faq-cta">
+            <div class="faq-cta-inner reveal">
+                <p class="section-label">We&rsquo;re Here to Help</p>
+                <h2 class="section-title">Still have questions?</h2>
+                <p>Whether you&rsquo;re curious about wholesale inquiries, international delivery, or traditional recipes, our team in the Himalayas is always happy to talk.</p>
+                <div class="faq-cta-actions">
+                    <a href="contact.html" class="btn btn-primary">Contact Us</a>
+                    <a href="products.html" class="btn btn-outline">Explore Products</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="nav-logo">CHŪRPI</a>
+                <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+            </div>
+            <div class="footer-col">
+                <h4>Explore</h4>
+                <a href="story.html">Our Story</a>
+                <a href="process.html">The Process</a>
+                <a href="products.html">Products</a>
+                <a href="packaging.html">Packaging</a>
+            </div>
+            <div class="footer-col">
+                <h4>Company</h4>
+                <a href="farmers.html">Our Farmers</a>
+                <a href="sustainability.html">Sustainability</a>
+                <a href="faq.html">FAQ</a>
+                <a href="press.html">Press</a>
+            </div>
+            <div class="footer-col">
+                <h4>Support</h4>
+                <a href="contact.html">Contact</a>
+                <a href="shipping.html">Shipping</a>
+                <a href="faq.html">FAQ</a>
+                <a href="privacy.html">Privacy</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+            <div class="footer-social">
+                <a href="https://instagram.com" target="_blank">Instagram</a>
+                <a href="https://facebook.com" target="_blank">Facebook</a>
+                <a href="https://twitter.com" target="_blank">Twitter</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // ===== FAQ ACCORDION TOGGLE =====
+        document.addEventListener('DOMContentLoaded', () => {
+            const faqItems = document.querySelectorAll('.faq-item');
+
+            faqItems.forEach((item) => {
+                const button = item.querySelector('.faq-question');
+                if (!button) return;
+
+                button.addEventListener('click', () => {
+                    const isOpen = item.classList.contains('active');
+                    item.classList.toggle('active', !isOpen);
+                    button.setAttribute('aria-expanded', String(!isOpen));
+                });
+            });
+
+            // Category filter tabs
+            const filterButtons = document.querySelectorAll('.faq-filter-btn');
+            const categories = document.querySelectorAll('.faq-category');
+
+            filterButtons.forEach((btn) => {
+                btn.addEventListener('click', () => {
+                    const target = btn.dataset.filter;
+
+                    filterButtons.forEach((b) => b.classList.toggle('active', b === btn));
+
+                    categories.forEach((cat) => {
+                        const match = target === 'all' || cat.dataset.category === target;
+                        cat.classList.toggle('hidden', !match);
+                        if (match) {
+                            cat.classList.add('visible');
+                        }
+                    });
+                });
+            });
+        });
+    </script>
+    <script src="main.js"></script>
+</body>
+</html>

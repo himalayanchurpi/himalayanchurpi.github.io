@@ -1,0 +1,2623 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CHŪRPI — Himalayan Heritage Cheese</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=DM+Sans:wght@300;400;500;600&family=Noto+Serif:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ===== CSS RESET & BASE ===== */
+        *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        :root {
+            /* Earth-tone palette */
+            --clay:        #8B6914;
+            --clay-dark:   #6B4F10;
+            --terracotta:  #C4713B;
+            --sienna:      #A0522D;
+            --ochre:       #CC7722;
+            --sand:        #E8D5B7;
+            --cream:       #F5EDE0;
+            --parchment:   #FAF4EB;
+            --bark:        #3E2723;
+            --bark-light:  #5D4037;
+            --forest:      #2E4A3A;
+            --forest-light:#4A6B5A;
+            --smoke:       #6D6055;
+            --stone:       #9E9589;
+            --warm-white:  #FFFCF5;
+            --charcoal:    #2C2420;
+            --gold-accent: #D4A843;
+            --lokta:       #D2C4A8;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+            scrollbar-width: thin;
+            scrollbar-color: var(--clay) var(--cream);
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--warm-white);
+            color: var(--charcoal);
+            overflow-x: hidden;
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M7 11 C4 7 5 3 9 2 C7 5 8 8 11 10' fill='none' stroke='%232C2420' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M25 11 C28 7 27 3 23 2 C25 5 24 8 21 10' fill='none' stroke='%232C2420' stroke-width='1.5' stroke-linecap='round'/%3E%3Cpath d='M8 12 C6 15 6 19 8 22 C10 26 13 29 16 29 C19 29 22 26 24 22 C26 19 26 15 24 12 C22 9 19 8 16 8 C13 8 10 9 8 12 Z' fill='%23FAF4EB' fill-opacity='0.92' stroke='%232C2420' stroke-width='1.4' stroke-linejoin='round'/%3E%3Cpath d='M10 11 L12 13 L14 10 L16 13 L18 10 L20 13 L22 11' fill='none' stroke='%235D4037' stroke-width='1.1' stroke-linecap='round'/%3E%3Cpath d='M7 15 L5 14 M25 15 L27 14 M7 19 L5 20 M25 19 L27 20' fill='none' stroke='%232C2420' stroke-width='1' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16' r='1.3' fill='%232C2420'/%3E%3Ccircle cx='20' cy='16' r='1.3' fill='%232C2420'/%3E%3Cellipse cx='16' cy='23' rx='4.5' ry='3' fill='%23E8D5B7' stroke='%232C2420' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='22.5' r='0.9' fill='%232C2420'/%3E%3Ccircle cx='18' cy='22.5' r='0.9' fill='%232C2420'/%3E%3Cpath d='M14 25.2 Q16 26.5 18 25.2' fill='none' stroke='%232C2420' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, auto;
+        }
+        a, button, .btn, .hero-dot, .hero-arrow, .product-card, .product-btn, .gallery-item, .cta-btn, .explore-btn, .clickable-card, [role="button"], input[type="submit"] {
+            cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='32' height='32' viewBox='0 0 32 32'%3E%3Cpath d='M7 11 C4 7 5 3 9 2 C7 5 8 8 11 10' fill='none' stroke='%238B6914' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M25 11 C28 7 27 3 23 2 C25 5 24 8 21 10' fill='none' stroke='%238B6914' stroke-width='1.6' stroke-linecap='round'/%3E%3Cpath d='M8 12 C6 15 6 19 8 22 C10 26 13 29 16 29 C19 29 22 26 24 22 C26 19 26 15 24 12 C22 9 19 8 16 8 C13 8 10 9 8 12 Z' fill='%23E8D5B7' stroke='%232C2420' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M10 11 L12 13 L14 10 L16 13 L18 10 L20 13 L22 11' fill='none' stroke='%23A0522D' stroke-width='1.2' stroke-linecap='round'/%3E%3Ccircle cx='12' cy='16' r='1.3' fill='%232C2420'/%3E%3Ccircle cx='20' cy='16' r='1.3' fill='%232C2420'/%3E%3Cellipse cx='16' cy='23' rx='4.5' ry='3' fill='%23FAF4EB' stroke='%232C2420' stroke-width='1.1'/%3E%3Ccircle cx='14' cy='22.5' r='0.9' fill='%232C2420'/%3E%3Ccircle cx='18' cy='22.5' r='0.9' fill='%232C2420'/%3E%3Cpath d='M14 25.2 Q16 26.5 18 25.2' fill='none' stroke='%232C2420' stroke-width='0.9' stroke-linecap='round'/%3E%3C/svg%3E") 16 16, pointer !important;
+        }
+
+        /* ===== CUSTOM SCROLLBAR ===== */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--cream); }
+        ::-webkit-scrollbar-thumb { background: var(--clay); border-radius: 4px; }
+
+        /* ===== PRELOADER ===== */
+        #preloader {
+            position: fixed;
+            inset: 0;
+            z-index: 10000;
+            background: var(--charcoal);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: opacity 0.8s ease, visibility 0.8s ease;
+        }
+        #preloader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+        
+        .preloader-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 4rem;
+            font-weight: 300;
+            color: var(--sand);
+            letter-spacing: 1.2rem;
+            animation: breathe 2s ease-in-out infinite;
+        }
+        .preloader-sub {
+            color: var(--stone);
+            font-size: 0.75rem;
+            letter-spacing: 0.5rem;
+            margin-top: 1rem;
+            text-transform: uppercase;
+        }
+        .preloader-bar {
+            width: 200px; height: 2px;
+            background: var(--bark-light);
+            margin-top: 2rem;
+            border-radius: 2px;
+            overflow: hidden;
+        }
+        .preloader-bar::after {
+            content: '';
+            display: block;
+            width: 0%;
+            height: 100%;
+            background: var(--gold-accent);
+            animation: loadBar 2.5s ease-out forwards;
+        }
+        @keyframes loadBar { to { width: 100%; } }
+        @keyframes breathe { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
+
+        /* ===== NAVIGATION ===== */
+        nav {
+            position: fixed;
+            top: 0; left: 0; right: 0;
+            z-index: 1000;
+            padding: 1.5rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            isolation: isolate;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        nav::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 90' preserveAspectRatio='none'%3E%3Cpath d='M0,84 L55,64 L95,72 L150,42 L205,62 L255,34 L315,58 L370,22 L425,52 L485,38 L545,60 L615,18 L665,44 L720,10 L775,42 L830,26 L890,56 L955,20 L1015,48 L1075,30 L1135,58 L1200,24 L1265,54 L1325,36 L1385,62 L1440,48' fill='none' stroke='%23D4A843' stroke-width='1.5' stroke-linejoin='round'/%3E%3Cpath d='M0,88 L75,70 L135,78 L195,54 L265,74 L330,48 L395,68 L465,44 L530,72 L595,46 L655,66 L720,34 L785,64 L855,48 L920,70 L990,42 L1055,66 L1120,50 L1190,72 L1260,46 L1335,68 L1400,56 L1440,70' fill='none' stroke='%23E8D5B7' stroke-width='1' stroke-linejoin='round'/%3E%3Cpath d='M720,10 L705,36 M720,10 L738,32 M615,18 L603,40 M955,20 L942,44 M370,22 L358,45 M1200,24 L1188,46' fill='none' stroke='%23D4A843' stroke-width='0.9'/%3E%3C/svg%3E") center bottom / 100% 100% no-repeat;
+            opacity: 0.20;
+            pointer-events: none;
+            z-index: -1;
+        }
+        nav.scrolled {
+            background: rgba(44, 36, 32, 0.92);
+            backdrop-filter: blur(20px);
+            padding: 1rem 3rem;
+            box-shadow: 0 4px 30px rgba(0,0,0,0.15);
+        }
+        .nav-logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            font-weight: 300;
+            color: var(--cream);
+            letter-spacing: 0.8rem;
+            text-decoration: none;
+            white-space: nowrap;
+        }
+        .nav-links { display: flex; gap: 1.8rem; list-style: none; align-items: center; }
+        .nav-links a {
+            color: var(--sand);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            position: relative;
+            transition: color 0.3s;
+        }
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px; left: 0;
+            width: 0; height: 1px;
+            background: var(--gold-accent);
+            transition: width 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .nav-links a:hover { color: var(--gold-accent); }
+        .nav-links a:hover::after { width: 100%; }
+
+        /* ===== HERO SECTION ===== */
+        .hero {
+            height: 100vh;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+        .hero-slider {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+        .hero-slide {
+            position: absolute;
+            inset: 0;
+            background-size: cover;
+            background-position: center;
+            opacity: 0;
+            transform: scale(1.06);
+            transition: opacity 1.4s ease-in-out, transform 7s ease-out;
+            filter: sepia(18%) contrast(1.04) brightness(0.88);
+        }
+        .hero-slide.active {
+            opacity: 1;
+            transform: scale(1);
+        }
+        .hero-slide::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(160deg, rgba(26,20,16,0.72) 0%, rgba(44,36,32,0.62) 35%, rgba(62,39,35,0.58) 65%, rgba(46,31,26,0.75) 100%);
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(26,20,16,0.3) 0%, transparent 30%, transparent 60%, rgba(26,20,16,0.7) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        .hero-slider-controls {
+            position: absolute;
+            bottom: 2.5rem;
+            right: 3rem;
+            z-index: 25;
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+        .hero-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            border: 1px solid var(--gold-accent);
+            background: transparent;
+            cursor: pointer;
+            padding: 0;
+            transition: all 0.35s ease;
+        }
+        .hero-dot.active {
+            background: var(--gold-accent);
+            width: 28px;
+            border-radius: 10px;
+        }
+        .hero-arrow {
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            border: 1px solid rgba(232,213,183,0.35);
+            background: rgba(44,36,32,0.55);
+            color: var(--sand);
+            font-size: 0.9rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(8px);
+        }
+        .hero-arrow:hover {
+            border-color: var(--gold-accent);
+            color: var(--gold-accent);
+            background: rgba(44,36,32,0.85);
+        }
+        
+        /* Mountain silhouette SVG background */
+        .hero-mountains {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 60%;
+            opacity: 0.08;
+            z-index: 2;
+        }
+        
+        /* Floating particles */
+        .particle {
+            position: absolute;
+            width: 3px; height: 3px;
+            background: var(--gold-accent);
+            border-radius: 50%;
+            opacity: 0;
+            animation: floatUp 8s ease-in-out infinite;
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) scale(0); opacity: 0; }
+            20% { opacity: 0.6; }
+            80% { opacity: 0.3; }
+            100% { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 10;
+            padding: 2rem;
+            text-shadow: 0 2px 20px rgba(0,0,0,0.4);
+        }
+        .hero-eyebrow {
+            font-size: 0.7rem;
+            letter-spacing: 0.6rem;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 2.8s ease-out forwards;
+        }
+        .hero-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(4rem, 12vw, 10rem);
+            font-weight: 300;
+            color: var(--cream);
+            letter-spacing: 1.5rem;
+            line-height: 1;
+            margin-bottom: 1.5rem;
+            opacity: 0;
+            transform: translateY(50px);
+            animation: fadeUp 1.2s 3s ease-out forwards;
+        }
+        .hero-subtitle {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: clamp(1rem, 2.5vw, 1.4rem);
+            color: var(--stone);
+            font-weight: 300;
+            letter-spacing: 0.1rem;
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s 3.3s ease-out forwards;
+        }
+        .hero-scroll-cue {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.8rem;
+            opacity: 0;
+            animation: fadeUp 1s 3.8s ease-out forwards;
+            z-index: 10;
+        }
+        .hero-scroll-cue span {
+            font-size: 0.65rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            color: var(--stone);
+        }
+        .scroll-line {
+            width: 1px; height: 60px;
+            background: linear-gradient(to bottom, var(--gold-accent), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%,100% { transform: scaleY(1); opacity: 0.5; }
+            50% { transform: scaleY(1.3); opacity: 1; }
+        }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ===== SECTION STYLING ===== */
+        section {
+            position: relative;
+            overflow: hidden;
+        }
+        .section-pad {
+            padding: 8rem 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-label {
+            font-size: 0.65rem;
+            letter-spacing: 0.5rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 1rem;
+        }
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 300;
+            line-height: 1.2;
+            margin-bottom: 2rem;
+            color: var(--charcoal);
+        }
+
+        /* ===== INTRO / STORY SECTION ===== */
+        .intro {
+            background: var(--warm-white);
+        }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .intro-text p {
+            font-size: 1.1rem;
+            line-height: 2;
+            color: var(--smoke);
+            margin-bottom: 1.5rem;
+        }
+        .intro-text .highlight {
+            color: var(--sienna);
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+        }
+        .intro-visual {
+            position: relative;
+            height: 600px;
+        }
+        .intro-card {
+            position: absolute;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.12);
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .intro-card:hover { transform: scale(1.03) !important; }
+        .intro-card-1 {
+            width: 320px; height: 400px;
+            top: 0; left: 0;
+            background:
+                linear-gradient(180deg, rgba(232,213,183,0.12) 0%, rgba(44,36,32,0.72) 100%),
+                url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?fm=jpg&q=80&w=1000&auto=format&fit=crop') center/cover no-repeat;
+            border: 1px solid rgba(212,168,67,0.22);
+            filter: sepia(16%) contrast(1.02);
+        }
+        .intro-card-2 {
+            width: 260px; height: 320px;
+            bottom: 20px; right: 0;
+            background:
+                linear-gradient(180deg, rgba(44,36,32,0.14) 0%, rgba(26,20,16,0.78) 100%),
+                url('images/hard-churpi.jpg') center/cover no-repeat;
+            border: 1px solid rgba(212,168,67,0.28);
+            filter: sepia(14%) contrast(1.03);
+        }
+        .card-label {
+            position: absolute;
+            bottom: 1.5rem;
+            left: 1.5rem;
+            color: var(--cream);
+            font-size: 0.75rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+        }
+
+        /* ===== MAKING PROCESS / SCROLL ANIMATION ===== */
+        .process {
+            background: var(--charcoal);
+            color: var(--cream);
+            min-height: 100vh;
+            position: relative;
+        }
+        .process .section-title { color: var(--cream); }
+        .process .section-label { color: var(--gold-accent); }
+
+        .process-timeline {
+            position: relative;
+            padding: 4rem 0;
+        }
+        .process-timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, transparent, var(--gold-accent), transparent);
+            transform: translateX(-50%);
+        }
+
+        .process-step {
+            display: flex;
+            align-items: center;
+            gap: 4rem;
+            margin-bottom: 6rem;
+            opacity: 0;
+            transform: translateY(80px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .process-step.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .process-step:nth-child(even) { flex-direction: row-reverse; }
+        .process-step:nth-child(even) .step-content { text-align: right; }
+
+        .step-visual {
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .step-icon-container {
+            width: 200px;
+            height: 200px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .step-icon-container::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 50%;
+            border: 1px solid var(--gold-accent);
+            opacity: 0.3;
+            animation: iconPulse 3s ease-in-out infinite;
+        }
+        @keyframes iconPulse {
+            0%,100% { transform: scale(1); opacity: 0.3; }
+            50% { transform: scale(1.1); opacity: 0.6; }
+        }
+
+        .step-animation {
+            width: 160px;
+            height: 160px;
+            position: relative;
+        }
+
+        .step-content {
+            flex: 1;
+        }
+        .step-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 5rem;
+            font-weight: 300;
+            color: var(--gold-accent);
+            opacity: 0.3;
+            line-height: 1;
+            margin-bottom: 0.5rem;
+        }
+        .step-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            font-weight: 400;
+            margin-bottom: 1rem;
+            color: var(--sand);
+        }
+        .step-desc {
+            font-size: 0.95rem;
+            line-height: 1.8;
+            color: var(--stone);
+            max-width: 400px;
+        }
+        .process-step:nth-child(even) .step-desc {
+            margin-left: auto;
+        }
+
+        /* Step Animation Canvases */
+        .anim-canvas {
+            width: 160px;
+            height: 160px;
+        }
+
+        /* ===== PARALLAX QUOTE SECTION ===== */
+        .quote-section {
+            height: 70vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+            overflow: hidden;
+        }
+        .quote-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='m36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+        }
+        .quote-content {
+            text-align: center;
+            padding: 3rem;
+            z-index: 1;
+        }
+        .quote-mark {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 8rem;
+            color: var(--gold-accent);
+            opacity: 0.4;
+            line-height: 0.5;
+        }
+        .quote-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.8rem, 4vw, 3rem);
+            font-weight: 300;
+            font-style: italic;
+            color: var(--cream);
+            max-width: 800px;
+            line-height: 1.6;
+            margin: 2rem auto;
+        }
+        .quote-attr {
+            font-size: 0.75rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            color: var(--sand);
+            opacity: 0.7;
+        }
+
+        /* ===== PACKAGING SECTION ===== */
+        .packaging {
+            background: var(--cream);
+        }
+        .packaging-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6rem;
+            align-items: center;
+        }
+        .packaging-visual {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 500px;
+        }
+        
+        /* 3D Package Illustration */
+        .package-3d {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            perspective: 800px;
+            transform-style: preserve-3d;
+        }
+        .package-box {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            animation: gentleFloat 6s ease-in-out infinite;
+        }
+        @keyframes gentleFloat {
+            0%,100% { transform: rotateY(-15deg) rotateX(5deg) translateY(0); }
+            50% { transform: rotateY(-10deg) rotateX(3deg) translateY(-15px); }
+        }
+        .package-face {
+            position: absolute;
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        .package-front {
+            width: 220px;
+            height: 320px;
+            background: linear-gradient(170deg, var(--lokta) 0%, var(--sand) 40%, #C4B599 100%);
+            left: 40px;
+            top: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            box-shadow: 12px 12px 40px rgba(0,0,0,0.2);
+            border: 1px solid rgba(139,105,20,0.2);
+        }
+        .package-texture {
+            position: absolute;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(139,105,20,0.05) 1px, transparent 1px),
+                radial-gradient(circle at 60% 70%, rgba(139,105,20,0.04) 1px, transparent 1px),
+                radial-gradient(circle at 80% 20%, rgba(139,105,20,0.03) 1px, transparent 1px);
+            background-size: 8px 8px, 12px 12px, 6px 6px;
+            pointer-events: none;
+        }
+        .package-brand {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            font-weight: 300;
+            color: var(--bark);
+            letter-spacing: 0.8rem;
+            z-index: 1;
+            text-align: center;
+        }
+        .package-type {
+            font-size: 0.6rem;
+            letter-spacing: 0.4rem;
+            text-transform: uppercase;
+            color: var(--sienna);
+            margin-top: 0.5rem;
+            z-index: 1;
+        }
+        .package-stamp {
+            width: 60px;
+            height: 60px;
+            border: 2px solid var(--sienna);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-top: 2rem;
+            z-index: 1;
+        }
+        .package-stamp-inner {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 0.55rem;
+            text-align: center;
+            color: var(--sienna);
+            letter-spacing: 0.1rem;
+            line-height: 1.3;
+        }
+
+        .package-side {
+            width: 70px;
+            height: 320px;
+            background: linear-gradient(170deg, #B8A98C, #A69578);
+            position: absolute;
+            right: 0;
+            top: 40px;
+            transform: skewY(-10deg);
+            transform-origin: top right;
+            border-radius: 0 8px 8px 0;
+            box-shadow: 8px 8px 30px rgba(0,0,0,0.15);
+        }
+
+        /* Tin Basket */
+        .tin-basket {
+            position: absolute;
+            bottom: 0;
+            right: -20px;
+            width: 140px;
+            height: 100px;
+        }
+        .basket-body {
+            width: 120px;
+            height: 70px;
+            border: 2px solid var(--sienna);
+            border-radius: 0 0 20px 20px;
+            border-top: none;
+            position: absolute;
+            bottom: 0;
+            left: 10px;
+            background: repeating-linear-gradient(
+                90deg,
+                transparent,
+                transparent 8px,
+                rgba(160,82,45,0.15) 8px,
+                rgba(160,82,45,0.15) 10px
+            );
+        }
+        .basket-body::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px;
+            height: 2px;
+            background: var(--sienna);
+        }
+        .basket-handle {
+            width: 100px;
+            height: 50px;
+            border: 2px solid var(--sienna);
+            border-radius: 50px 50px 0 0;
+            border-bottom: none;
+            position: absolute;
+            top: 0;
+            left: 20px;
+        }
+        .basket-weave {
+            position: absolute;
+            inset: 5px;
+            background: repeating-linear-gradient(
+                0deg,
+                transparent,
+                transparent 6px,
+                rgba(160,82,45,0.1) 6px,
+                rgba(160,82,45,0.1) 8px
+            );
+            border-radius: 0 0 16px 16px;
+        }
+
+        .packaging-info .detail-item {
+            display: flex;
+            gap: 1.5rem;
+            margin-bottom: 2.5rem;
+            align-items: flex-start;
+        }
+        .detail-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--sand);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .detail-text h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.3rem;
+            margin-bottom: 0.3rem;
+            color: var(--bark);
+        }
+        .detail-text p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--smoke);
+        }
+
+        /* ===== NUTRITION SECTION ===== */
+        .nutrition {
+            background: var(--warm-white);
+        }
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 4rem;
+        }
+        .nutrition-card {
+            background: var(--cream);
+            border-radius: 16px;
+            padding: 2.5rem 2rem;
+            text-align: center;
+            border: 1px solid rgba(139,105,20,0.1);
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+        .nutrition-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold-accent));
+            transform: scaleX(0);
+            transition: transform 0.5s ease;
+        }
+        .nutrition-card:hover::before { transform: scaleX(1); }
+        .nutrition-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.08);
+        }
+        .nutrition-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 600;
+            color: var(--terracotta);
+            line-height: 1;
+        }
+        .nutrition-unit {
+            font-family: 'DM Sans', sans-serif;
+            font-size: 1rem;
+            font-weight: 300;
+        }
+        .nutrition-label {
+            font-size: 0.8rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--smoke);
+            margin-top: 0.8rem;
+        }
+
+        /* ===== PRODUCT CARDS SECTION ===== */
+        .products {
+            background: linear-gradient(180deg, var(--cream) 0%, var(--warm-white) 100%);
+        }
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 4rem;
+        }
+        .product-card {
+            background: var(--warm-white);
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid rgba(139,105,20,0.08);
+            transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .product-card:hover {
+            transform: translateY(-12px);
+            box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+        }
+        .product-img {
+            height: 280px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            background: var(--charcoal);
+        }
+        .product-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            filter: sepia(15%) contrast(1.04) brightness(0.92);
+        }
+        .product-card:hover .product-img img {
+            transform: scale(1.07);
+        }
+        .product-img::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to bottom, rgba(44,36,32,0.12) 0%, transparent 50%, var(--warm-white) 100%);
+            pointer-events: none;
+        }
+        /* Luxury Products Nav Preview */
+        .nav-products-wrap { position: relative; display: flex; align-items: center; }
+        .nav-links a.nav-products-preview {
+            display: block;
+            position: absolute;
+            top: calc(100% + 14px);
+            left: 50%;
+            transform: translateX(-50%) translateY(8px);
+            width: 240px;
+            background: #2C2420;
+            border: 1px solid rgba(212,168,67,0.35);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+            opacity: 0;
+            pointer-events: none;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 1200;
+        }
+        .nav-links a.nav-products-preview::after { display: none; }
+        .nav-products-wrap:hover a.nav-products-preview {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+            pointer-events: auto;
+        }
+        @media (max-width: 1160px) {
+            nav { padding: 1.2rem 1.8rem; }
+            .nav-links { gap: 1.15rem; }
+            .nav-links a { font-size: 0.72rem; letter-spacing: 0.1rem; }
+        }
+        .nav-products-preview img {
+            width: 100%; height: 125px; object-fit: cover; display: block;
+            filter: sepia(15%) brightness(0.9);
+        }
+        .nav-products-preview-caption {
+            padding: 0.75rem 1rem;
+            font-size: 0.72rem;
+            color: var(--sand);
+            letter-spacing: 0.08rem;
+            text-align: center;
+        }
+        .product-card:nth-child(1) .product-img { background: linear-gradient(135deg, #E8D5B7, #D2C4A8); }
+        .product-card:nth-child(2) .product-img { background: linear-gradient(135deg, #C4713B22, #CC772222); }
+        .product-card:nth-child(3) .product-img { background: linear-gradient(135deg, #2E4A3A22, #4A6B5A22); }
+
+        .product-info {
+            padding: 2rem;
+        }
+        .product-tag {
+            display: inline-block;
+            font-size: 0.6rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            border: 1px solid var(--terracotta);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            margin-bottom: 1rem;
+        }
+        .product-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 400;
+            color: var(--bark);
+            margin-bottom: 0.5rem;
+        }
+        .product-desc {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--smoke);
+            margin-bottom: 1.5rem;
+        }
+        .product-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: var(--sienna);
+        }
+        .product-btn {
+            display: inline-block;
+            padding: 0.8rem 2rem;
+            background: transparent;
+            border: 1px solid var(--bark);
+            border-radius: 30px;
+            color: var(--bark);
+            font-size: 0.75rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s;
+            margin-top: 1rem;
+        }
+        .product-btn:hover {
+            background: var(--bark);
+            color: var(--cream);
+        }
+
+        /* ===== HORIZONTAL SCROLL GALLERY ===== */
+        .gallery {
+            background: var(--charcoal);
+            padding: 6rem 0;
+            overflow: hidden;
+        }
+        .gallery .section-label { color: var(--gold-accent); padding-left: 3rem; }
+        .gallery .section-title { color: var(--cream); padding-left: 3rem; }
+        
+        .gallery-track {
+            display: flex;
+            gap: 1.5rem;
+            padding: 3rem;
+            animation: scrollGallery 30s linear infinite;
+            width: max-content;
+        }
+        @keyframes scrollGallery {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+        .gallery-track:hover { animation-play-state: paused; }
+        .gallery-item {
+            width: 350px;
+            height: 250px;
+            border-radius: 14px;
+            overflow: hidden;
+            flex-shrink: 0;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            border: 1px solid rgba(212,168,67,0.22);
+            background: var(--charcoal);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.5s;
+        }
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(18%) contrast(1.04) brightness(0.9);
+            transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .gallery-item:hover { transform: scale(1.04); box-shadow: 0 18px 40px rgba(0,0,0,0.45); }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-item-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(44,36,32,0.88) 0%, rgba(44,36,32,0.2) 45%, transparent 100%);
+            display: flex;
+            align-items: flex-end;
+            padding: 1.5rem;
+            opacity: 0.92;
+            transition: opacity 0.4s;
+        }
+        .gallery-item:hover .gallery-item-overlay { opacity: 1; }
+        .gallery-item-text {
+            color: var(--sand);
+            font-size: 0.85rem;
+            letter-spacing: 0.1rem;
+        }
+
+        /* ===== SUSTAINABILITY SECTION ===== */
+        .sustainability {
+            background: var(--forest);
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+        }
+        .sustainability .section-label { color: var(--gold-accent); }
+        .sustainability .section-title { color: var(--cream); }
+        .sustainability-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 3rem;
+            margin-top: 4rem;
+        }
+        .sustain-card {
+            padding: 2.5rem;
+            border-radius: 16px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.08);
+            backdrop-filter: blur(10px);
+            transition: all 0.5s;
+        }
+        .sustain-card:hover {
+            background: rgba(255,255,255,0.1);
+            transform: translateY(-5px);
+        }
+        .sustain-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .sustain-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+            color: var(--sand);
+        }
+        .sustain-text {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            color: var(--stone);
+        }
+
+        /* ===== NEWSLETTER / CTA ===== */
+        .cta {
+            background: linear-gradient(135deg, var(--sand) 0%, var(--lokta) 50%, var(--cream) 100%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .cta::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%238B6914' fill-opacity='0.04'%3E%3Cpath d='m20 20.5c0-.28.22-.5.5-.5s.5.22.5.5-.22.5-.5.5-.5-.22-.5-.5'/%3E%3C/g%3E%3C/svg%3E");
+        }
+        .cta .section-title { color: var(--bark); }
+        .cta-text {
+            font-size: 1.1rem;
+            color: var(--smoke);
+            margin-bottom: 3rem;
+            max-width: 500px;
+            margin-left: auto;
+            margin-right: auto;
+            line-height: 1.8;
+            position: relative;
+        }
+        .cta-form {
+            display: flex;
+            gap: 1rem;
+            max-width: 500px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .cta-input {
+            flex: 1;
+            padding: 1rem 1.5rem;
+            border: 1px solid var(--bark-light);
+            border-radius: 50px;
+            background: var(--warm-white);
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.9rem;
+            color: var(--charcoal);
+            outline: none;
+            transition: border-color 0.3s;
+        }
+        .cta-input:focus { border-color: var(--gold-accent); }
+        .cta-input::placeholder { color: var(--stone); }
+        .cta-btn {
+            padding: 1rem 2.5rem;
+            background: var(--bark);
+            color: var(--cream);
+            border: none;
+            border-radius: 50px;
+            font-family: 'DM Sans', sans-serif;
+            font-size: 0.8rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+        .cta-btn:hover {
+            background: var(--charcoal);
+            transform: scale(1.05);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--charcoal);
+            color: var(--stone);
+            padding: 4rem 3rem 2rem;
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320' preserveAspectRatio='xMidYMax meet'%3E%3Cg fill='none' stroke='%23E8D5B7' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M0,230 L120,125 L235,195 L380,82 L525,180 L670,68 L830,170 L980,90 L1145,185 L1295,105 L1440,195' stroke-width='1.6'/%3E%3Cpath d='M0,265 Q240,210 520,248 T1080,235 T1440,255' stroke-width='1.4'/%3E%3Cpath d='M160,245 L168,210 L176,245 M164,225 L158,236 M172,225 L178,236 M1240,238 L1250,198 L1260,238 M1244,215 L1236,228 M1256,215 L1264,228' stroke-width='1.2'/%3E%3Cpath d='M1040,210 C1058,196 1095,196 1116,208 C1126,214 1134,226 1130,238 L1120,238 L1116,256 M1102,238 L1100,256 M1064,238 L1062,256 M1046,236 L1042,256 M1040,210 C1026,214 1016,226 1012,240 C1008,250 1018,254 1026,248 C1032,244 1038,236 1046,236' stroke='%23D4A843' stroke-width='2'/%3E%3Cpath d='M1018,224 C1008,216 1004,206 1010,200 M1026,222 C1022,212 1022,204 1028,199 M1038,236 C1046,246 1068,248 1092,246 C1110,244 1122,242 1130,238 M1004,254 L1008,246 M1010,255 L1012,247 M1016,254 L1020,246' stroke='%23D4A843' stroke-width='1.5'/%3E%3C/g%3E%3C/svg%3E") center bottom / 100% auto no-repeat;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: -1;
+        }
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr 1fr;
+            gap: 3rem;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-bottom: 3rem;
+            border-bottom: 1px solid rgba(255,255,255,0.06);
+        }
+        .footer-brand .nav-logo {
+            font-size: 1.5rem;
+            display: block;
+            margin-bottom: 1rem;
+        }
+        .footer-brand p {
+            font-size: 0.85rem;
+            line-height: 1.8;
+            max-width: 300px;
+        }
+        .footer-col h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.1rem;
+            color: var(--sand);
+            margin-bottom: 1.5rem;
+        }
+        .footer-col a {
+            display: block;
+            color: var(--stone);
+            text-decoration: none;
+            font-size: 0.85rem;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s;
+        }
+        .footer-col a:hover { color: var(--gold-accent); }
+        .footer-bottom {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding-top: 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.75rem;
+        }
+        .footer-social { display: flex; gap: 1.5rem; }
+        .footer-social a {
+            color: var(--stone);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-social a:hover { color: var(--gold-accent); }
+
+        /* ===== SCROLL REVEAL UTILITY ===== */
+        .reveal {
+            opacity: 0;
+            transform: translateY(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .reveal-left {
+            opacity: 0;
+            transform: translateX(-60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-left.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+        .reveal-right {
+            opacity: 0;
+            transform: translateX(60px);
+            transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .reveal-right.visible {
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        /* ===== SMOOTH PARALLAX TEXT ===== */
+        .parallax-text {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(5rem, 15vw, 12rem);
+            font-weight: 300;
+            color: rgba(139,105,20,0.06);
+            white-space: nowrap;
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            pointer-events: none;
+            user-select: none;
+        }
+
+        /* ===== PAGE TRANSITION, CART BADGE & EXPLORE LINKS ===== */
+        .page-transition {
+            position: fixed; inset: 0; z-index: 99999;
+            background: var(--charcoal);
+            transform: scaleY(0); transform-origin: bottom;
+            pointer-events: none;
+        }
+        .page-transition.active {
+            animation: pageWipe 0.8s cubic-bezier(0.76, 0, 0.24, 1) forwards;
+        }
+        @keyframes pageWipe {
+            0% { transform: scaleY(0); transform-origin: bottom; }
+            50% { transform: scaleY(1); transform-origin: bottom; }
+            50.1% { transform-origin: top; }
+            100% { transform: scaleY(0); transform-origin: top; }
+        }
+        .cart-link {
+            position: relative;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.42rem 0.85rem;
+            border-radius: 50px;
+            background: rgba(212, 168, 67, 0.14);
+            border: 1px solid rgba(212, 168, 67, 0.5);
+            color: var(--gold-accent) !important;
+            transition: all 0.3s ease;
+        }
+        .nav-links a.cart-link::after { display: none; }
+        .cart-link:hover {
+            background: var(--gold-accent);
+            color: var(--charcoal) !important;
+            border-color: var(--gold-accent);
+            box-shadow: 0 4px 16px rgba(212, 168, 67, 0.3);
+        }
+        .cart-icon-svg { width: 17px; height: 17px; flex-shrink: 0; stroke: currentColor; }
+        .cart-count {
+            background: var(--terracotta); color: var(--warm-white);
+            min-width: 19px; height: 19px; padding: 0 5px; border-radius: 50px;
+            font-size: 0.68rem; display: none; align-items: center; justify-content: center;
+            font-weight: 600; line-height: 1;
+        }
+        .toast {
+            position: fixed; bottom: 2rem; right: 2rem; z-index: 10000;
+            background: var(--bark); color: var(--cream); padding: 1rem 2rem;
+            border-radius: 12px; font-size: 0.85rem; box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+            transform: translateY(120%); transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            display: flex; align-items: center; gap: 0.8rem;
+        }
+        .toast.show { transform: translateY(0); }
+        .explore-btn {
+            display: inline-flex; align-items: center; gap: 0.6rem;
+            padding: 0.9rem 2.2rem; border-radius: 50px;
+            font-size: 0.78rem; letter-spacing: 0.15rem; text-transform: uppercase;
+            text-decoration: none; transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            cursor: pointer;
+        }
+        .explore-btn-dark { background: var(--bark); color: var(--cream); border: 1px solid var(--bark); }
+        .explore-btn-dark:hover { background: var(--charcoal); transform: translateY(-2px); box-shadow: 0 10px 30px rgba(0,0,0,0.15); }
+        .explore-btn-gold { background: var(--gold-accent); color: var(--charcoal); border: 1px solid var(--gold-accent); }
+        .explore-btn-gold:hover { background: var(--ochre); transform: translateY(-2px); }
+        .explore-btn-outline-light { background: transparent; color: var(--sand); border: 1px solid rgba(232,213,183,0.45); }
+        .explore-btn-outline-light:hover { background: var(--sand); color: var(--charcoal); }
+        .hero-actions {
+            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+            opacity: 0; transform: translateY(20px);
+            animation: fadeUp 1s 3.5s ease-out forwards;
+        }
+        .clickable-card { cursor: pointer; }
+
+        /* ===== CURSOR GLOW ===== */
+        .cursor-glow {
+            position: fixed;
+            width: 300px;
+            height: 300px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(212,168,67,0.06) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 9999;
+            transform: translate(-50%, -50%);
+            transition: opacity 0.3s;
+            mix-blend-mode: screen;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 1024px) {
+            .intro-grid, .packaging-grid { grid-template-columns: 1fr; gap: 3rem; }
+            .nutrition-grid { grid-template-columns: repeat(2, 1fr); }
+            .products-grid { grid-template-columns: repeat(2, 1fr); }
+            .sustainability-grid { grid-template-columns: 1fr; }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
+            .process-step { flex-direction: column !important; text-align: center !important; }
+            .process-step .step-desc { margin: 0 auto !important; }
+            .process-step .step-content { text-align: center !important; }
+            .process-timeline::before { left: 2rem; }
+            .intro-visual { height: 400px; }
+        }
+        .nav-mobile-actions { display: none; align-items: center; gap: 1.1rem; z-index: 1002; }
+        .nav-hamburger { display: none; cursor: pointer; flex-direction: column; gap: 5px; padding: 0.35rem; background: none; border: none; }
+        .nav-hamburger span { display: block; width: 24px; height: 2px; background: var(--cream); transition: all 0.3s ease; }
+        .nav-hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+        .nav-hamburger.active span:nth-child(2) { opacity: 0; }
+        .nav-hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+
+        @media (max-width: 768px) {
+            .nav-mobile-actions { display: flex; }
+            .nav-hamburger { display: flex; }
+            .nav-links {
+                display: none;
+                position: fixed;
+                inset: 0;
+                z-index: 999;
+                background: rgba(28, 22, 19, 0.96);
+                backdrop-filter: blur(22px);
+                flex-direction: column;
+                align-items: center;
+                justify-content: center;
+                gap: 1.75rem;
+            }
+            .nav-links.active { display: flex; }
+            .nav-links a { font-size: 1.05rem; letter-spacing: 0.24rem; padding: 0.35rem 1rem; }
+            .nav-products-preview { display: none !important; }
+            nav { padding: 1rem 1.25rem; }
+            .nav-logo { font-size: 1.45rem; letter-spacing: 0.5rem; }
+            .section-pad { padding: 4rem 1.25rem; }
+            .hero-content { padding: 1.5rem; }
+            .hero-title { font-size: clamp(2.7rem, 13vw, 4.4rem); letter-spacing: 0.45rem; }
+            .hero-subtitle { margin-bottom: 2rem; }
+            .hero-actions { gap: 0.75rem; }
+            .explore-btn { padding: 0.85rem 1.6rem; font-size: 0.72rem; }
+            .hero-slider-controls {
+                bottom: 6.2rem;
+                left: 50%;
+                right: auto;
+                transform: translateX(-50%);
+            }
+            .hero-scroll-cue { bottom: 1.4rem; }
+            .scroll-line { height: 34px; }
+            .intro-visual {
+                height: auto;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 1rem;
+            }
+            .intro-card {
+                position: relative;
+                top: auto; left: auto; right: auto; bottom: auto;
+                width: 100%;
+                height: 210px;
+            }
+            .process-timeline { padding: 2rem 0; }
+            .process-timeline::before { display: none; }
+            .process-step {
+                background: rgba(255, 255, 255, 0.03);
+                border: 1px solid rgba(212, 168, 67, 0.18);
+                border-radius: 20px;
+                padding: 2rem 1.25rem;
+                margin-bottom: 2rem;
+                gap: 1.5rem;
+            }
+            .step-icon-container { width: 150px; height: 150px; }
+            .step-number { font-size: 3.5rem; }
+            .packaging-visual { min-height: 360px; }
+            .package-3d { transform: scale(0.84); }
+            .gallery { padding: 4rem 0; }
+            .gallery .section-label, .gallery .section-title { padding-left: 1.25rem; }
+            .gallery-track { padding: 2rem 1.25rem; }
+            .gallery-item { width: 260px; height: 190px; }
+            .nutrition-grid { grid-template-columns: 1fr 1fr; gap: 1rem; }
+            .nutrition-card { padding: 1.75rem 1rem; }
+            .nutrition-value { font-size: 2.6rem; }
+            .products-grid { grid-template-columns: 1fr; gap: 1.75rem; }
+            .footer-grid { grid-template-columns: 1fr; gap: 2rem; }
+            .footer-bottom { flex-direction: column; gap: 1rem; text-align: center; }
+            .cta-form { flex-direction: column; }
+            .toast { left: 1rem; right: 1rem; bottom: 1rem; justify-content: center; }
+            .cursor-glow { display: none; }
+            .product-card:active, .sustain-card:active, .explore-btn:active, .product-btn:active { transform: scale(0.97); }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-transition"></div>
+
+<!-- Preloader -->
+<div id="preloader">
+    <div class="preloader-logo">CHŪRPI</div>
+    <div class="preloader-sub">Himalayan Heritage Cheese</div>
+    <div class="preloader-bar"></div>
+</div>
+
+<!-- Custom Cursor Glow -->
+<div class="cursor-glow" id="cursorGlow"></div>
+
+<!-- Navigation -->
+<nav id="navbar">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-mobile-actions">
+        <a href="cart.html" class="cart-link" aria-label="Shopping Cart"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a>
+        <button type="button" class="nav-hamburger" id="navHamburger" aria-label="Toggle Menu">
+            <span></span><span></span><span></span>
+        </button>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li class="nav-products-wrap">
+            <a href="products.html">Products</a>
+            <a href="products.html" class="nav-products-preview">
+                <img src="images/hard-churpi.jpg" alt="Real Himalayan Churpi">
+                <div class="nav-products-preview-caption">ARTISANAL CHŪRPI COLLECTION →</div>
+            </a>
+        </li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<!-- Hero Section -->
+<section class="hero" id="hero">
+    <!-- 3-Slide Background Slider -->
+    <div class="hero-slider" id="heroSlider">
+        <div class="hero-slide active" style="background-image: url('images/hard-churpi.jpg');" aria-label="Close-up of luxury golden-amber Himalayan Churpi bars"></div>
+        <div class="hero-slide" style="background-image: url('https://images.unsplash.com/photo-1662218762176-dd786e045cc0?fm=jpg&q=80&w=2400&auto=format&fit=crop');" aria-label="White yak roaming in the Himalayan mountains"></div>
+        <div class="hero-slide" style="background-image: url('images/lokta-craft.jpg');" aria-label="Nepali artisans crafting handmade Lokta paper frames"></div>
+    </div>
+
+    <!-- Mountains SVG -->
+    <svg class="hero-mountains" viewBox="0 0 1440 400" preserveAspectRatio="none">
+        <path d="M0,400 L0,280 L120,180 L240,250 L360,120 L480,200 L560,80 L640,160 L720,40 L800,140 L880,60 L960,180 L1040,100 L1120,220 L1200,140 L1320,260 L1440,180 L1440,400 Z" fill="rgba(212,168,67,0.3)"/>
+        <path d="M0,400 L0,320 L160,240 L280,300 L400,180 L520,260 L620,140 L700,220 L780,100 L860,200 L940,120 L1060,240 L1160,160 L1280,280 L1380,200 L1440,240 L1440,400 Z" fill="rgba(212,168,67,0.15)"/>
+    </svg>
+
+    <!-- Floating Particles -->
+    <div id="particles"></div>
+
+    <div class="hero-content" id="heroContent">
+        <p class="hero-eyebrow" id="heroEyebrow">Crafted at 10,000 Feet</p>
+        <h1 class="hero-title" id="heroTitle">CHŪRPI</h1>
+        <p class="hero-subtitle" id="heroSubtitle">Ancient Himalayan Cheese, Hardened by Time & Tradition</p>
+        <div class="hero-actions">
+            <a href="products.html" class="explore-btn explore-btn-gold">Explore Collection →</a>
+            <a href="story.html" class="explore-btn explore-btn-outline-light">Our Story</a>
+        </div>
+    </div>
+
+    <a href="#story" class="hero-scroll-cue" style="text-decoration: none;">
+        <span>Discover</span>
+        <div class="scroll-line"></div>
+    </a>
+
+    <div class="hero-slider-controls" aria-label="Hero background slider controls">
+        <button type="button" class="hero-arrow" id="heroPrev" aria-label="Previous slide">←</button>
+        <button type="button" class="hero-dot active" data-slide="0" aria-label="Slide 1: Churpi"></button>
+        <button type="button" class="hero-dot" data-slide="1" aria-label="Slide 2: Highland Heritage"></button>
+        <button type="button" class="hero-dot" data-slide="2" aria-label="Slide 3: Lokta & Handcraft"></button>
+        <button type="button" class="hero-arrow" id="heroNext" aria-label="Next slide">→</button>
+    </div>
+</section>
+
+<!-- Story / Intro Section -->
+<section class="intro" id="story">
+    <div class="section-pad">
+        <div class="intro-grid">
+            <div class="intro-text reveal-left">
+                <span class="section-label">Our Heritage</span>
+                <h2 class="section-title">Born Above the Clouds</h2>
+                <p>High in the Himalayan pastures, where yaks graze on medicinal alpine herbs and drink from glacial streams, an ancient tradition lives on. <span class="highlight">Churpi</span> — the legendary hardened cheese of Nepal — has sustained mountain communities for centuries.</p>
+                <p>Known as one of the <span class="highlight">hardest cheeses in the world</span>, churpi cannot simply be bitten into. Instead, a small piece is placed in the mouth and slowly savored over hours, releasing a deep, earthy, nutty flavor and a steady stream of pure protein.</p>
+                <p>Our churpi is crafted by herding families using the same methods passed down through generations — no machines, no shortcuts. Just milk, fire, smoke, and time.</p>
+                <a href="story.html" class="explore-btn explore-btn-dark" style="margin-top: 1rem;">Read Full Story →</a>
+            </div>
+            <div class="intro-visual reveal-right">
+                <a href="story.html" class="intro-card intro-card-1 clickable-card">
+                    <span class="card-label">Himalayan Pastures →</span>
+                </a>
+                <a href="process.html" class="intro-card intro-card-2 clickable-card">
+                    <span class="card-label">Aged Churpi →</span>
+                </a>
+            </div>
+        </div>
+    </div>
+    <div class="parallax-text" data-speed="0.1">HIMALAYA • TRADITION • HERITAGE •</div>
+</section>
+
+<!-- Making Process Section -->
+<section class="process" id="process">
+    <div class="section-pad">
+        <div style="text-align: center; margin-bottom: 4rem;">
+            <span class="section-label">The Craft</span>
+            <h2 class="section-title">The Art of Making Churpi</h2>
+            <p style="color: var(--stone); max-width: 600px; margin: 0 auto; line-height: 1.8; font-size: 0.95rem;">
+                A six-step ancient process, unchanged for centuries.<br>Each block takes weeks of patient craftsmanship.
+            </p>
+        </div>
+
+        <div class="process-timeline">
+            <!-- Step 1: Milking -->
+            <div class="process-step">
+                <div class="step-visual">
+                    <div class="step-icon-container">
+                        <canvas class="anim-canvas" id="anim-milk" width="160" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="step-number">01</div>
+                    <h3 class="step-title">High-Altitude Milking</h3>
+                    <p class="step-desc">Fresh milk is collected from yaks and chauris (yak-cow hybrids) grazing above 10,000 feet. The pristine alpine diet of medicinal herbs and glacial water gives the milk its extraordinary richness.</p>
+                </div>
+            </div>
+
+            <!-- Step 2: Boiling -->
+            <div class="process-step">
+                <div class="step-visual">
+                    <div class="step-icon-container">
+                        <canvas class="anim-canvas" id="anim-boil" width="160" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="step-number">02</div>
+                    <h3 class="step-title">Boiling & Skimming</h3>
+                    <p class="step-desc">The milk is poured into large copper vats and boiled over wood fires. The cream is carefully churned and separated to make traditional ghee, while the protein-rich skimmed milk becomes the foundation of churpi.</p>
+                </div>
+            </div>
+
+            <!-- Step 3: Coagulation -->
+            <div class="process-step">
+                <div class="step-visual">
+                    <div class="step-icon-container">
+                        <canvas class="anim-canvas" id="anim-curdle" width="160" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="step-number">03</div>
+                    <h3 class="step-title">Natural Coagulation</h3>
+                    <p class="step-desc">Through natural lactic acid fermentation and traditional acidifiers like citrus juice, the milk transforms. Soft curds separate from the whey — this fresh stage is the delicate Soft Churpi.</p>
+                </div>
+            </div>
+
+            <!-- Step 4: Pressing -->
+            <div class="process-step">
+                <div class="step-visual">
+                    <div class="step-icon-container">
+                        <canvas class="anim-canvas" id="anim-press" width="160" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="step-number">04</div>
+                    <h3 class="step-title">Heavy Stone Pressing</h3>
+                    <p class="step-desc">The curds are gathered in cloth bags and placed under heavy flat stones for days. This intense compression squeezes out every last drop of moisture, creating dense, compact blocks of pure cheese.</p>
+                </div>
+            </div>
+
+            <!-- Step 5: Smoking -->
+            <div class="process-step">
+                <div class="step-visual">
+                    <div class="step-icon-container">
+                        <canvas class="anim-canvas" id="anim-smoke" width="160" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="step-number">05</div>
+                    <h3 class="step-title">Smoke Curing & Drying</h3>
+                    <p class="step-desc">The pressed bars are hung above wood-burning hearths in traditional Himalayan huts. Over weeks, the gentle smoke dries the cheese while infusing it with a distinctive rustic, smoky character and natural preservation.</p>
+                </div>
+            </div>
+
+            <!-- Step 6: Hardening -->
+            <div class="process-step">
+                <div class="step-visual">
+                    <div class="step-icon-container">
+                        <canvas class="anim-canvas" id="anim-harden" width="160" height="160"></canvas>
+                    </div>
+                </div>
+                <div class="step-content">
+                    <div class="step-number">06</div>
+                    <h3 class="step-title">Final Hardening</h3>
+                    <p class="step-desc">After months of patient curing, the moisture drops below 10%. The cheese becomes rock-solid — capable of lasting for years, even decades, without refrigeration. A true survivor food of the Himalayas.</p>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 2rem;">
+            <a href="process.html" class="explore-btn explore-btn-gold">Explore Full 6-Step Craft →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Parallax Quote -->
+<section class="quote-section">
+    <div class="quote-content reveal">
+        <div class="quote-mark">"</div>
+        <p class="quote-text">In the mountains, time is not measured in minutes — it is measured in the patience it takes to soften a piece of churpi on your tongue.</p>
+        <span class="quote-attr">— Himalayan Proverb</span>
+    </div>
+</section>
+
+<!-- Packaging Section -->
+<section class="packaging" id="packaging">
+    <div class="section-pad">
+        <div class="packaging-grid">
+            <div class="packaging-visual reveal-left">
+                <div class="package-3d">
+                    <div class="package-box">
+                        <div class="package-face package-front">
+                            <div class="package-texture"></div>
+                            <div class="package-brand">CHŪRPI</div>
+                            <div class="package-type">Himalayan Heritage Cheese</div>
+                            <div class="package-stamp">
+                                <div class="package-stamp-inner">Hand<br>Crafted</div>
+                            </div>
+                        </div>
+                        <div class="package-face package-side"></div>
+                    </div>
+                    <div class="tin-basket">
+                        <div class="basket-handle"></div>
+                        <div class="basket-body">
+                            <div class="basket-weave"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="packaging-info reveal-right">
+                <span class="section-label">Packaging</span>
+                <h2 class="section-title">Wrapped in Heritage</h2>
+                <div class="detail-item">
+                    <div class="detail-icon">📜</div>
+                    <div class="detail-text">
+                        <h4>Lokta Paper Wrapping</h4>
+                        <p>Each block is lovingly wrapped in handmade Lokta paper — crafted from the bark of Himalayan Daphne shrubs by rural Nepali artisans. Naturally acid-free, tear-resistant, and biodegradable. The paper carries the texture of the mountains themselves.</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">🧺</div>
+                    <div class="detail-text">
+                        <h4>Artisan Tin Basket</h4>
+                        <p>Presented in a small hand-woven tin basket — a nod to the traditional containers used by Himalayan herders. Each basket is unique, crafted by local metalworkers, and designed to be reused and cherished.</p>
+                    </div>
+                </div>
+                <div class="detail-item">
+                    <div class="detail-icon">🌿</div>
+                    <div class="detail-text">
+                        <h4>Zero-Waste Philosophy</h4>
+                        <p>Every element of our packaging is either compostable, recyclable, or reusable. From mountain to table, our footprint remains as light as the alpine air.</p>
+                    </div>
+                </div>
+                <a href="packaging.html" class="explore-btn explore-btn-dark" style="margin-top: 0.5rem;">Discover Lokta &amp; Tin Craft →</a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Nutrition Section -->
+<section class="nutrition">
+    <div class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">Nutrition</span>
+            <h2 class="section-title">Nature's Protein Bar</h2>
+            <p style="color: var(--smoke); max-width: 500px; margin: 0 auto; line-height: 1.8; font-size: 0.95rem;">
+                Pure, nutrient-dense, and incredibly satisfying. No additives. No preservatives. Just ancient Himalayan craftsmanship.
+            </p>
+        </div>
+        <div class="nutrition-grid">
+            <div class="nutrition-card reveal">
+                <div class="nutrition-value">59<span class="nutrition-unit">g</span></div>
+                <div class="nutrition-label">Protein per 100g</div>
+            </div>
+            <div class="nutrition-card reveal" style="transition-delay: 0.1s;">
+                <div class="nutrition-value">5.2<span class="nutrition-unit">g</span></div>
+                <div class="nutrition-label">Fat per 100g</div>
+            </div>
+            <div class="nutrition-card reveal" style="transition-delay: 0.2s;">
+                <div class="nutrition-value">350<span class="nutrition-unit">mg</span></div>
+                <div class="nutrition-label">Calcium per 100g</div>
+            </div>
+            <div class="nutrition-card reveal" style="transition-delay: 0.3s;">
+                <div class="nutrition-value">&lt;10<span class="nutrition-unit">%</span></div>
+                <div class="nutrition-label">Moisture Content</div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Products Section -->
+<section class="products" id="products">
+    <div class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">Products</span>
+            <h2 class="section-title">Our Collection</h2>
+        </div>
+        <div class="products-grid">
+            <div class="product-card reveal" style="transition-delay: 0s;" onclick="navigateTo('product.html?id=hard-churpi')">
+                <div class="product-img"><img src="images/hard-churpi.jpg" alt="Hard Churpi Block"></div>
+                <div class="product-info">
+                    <span class="product-tag">Classic</span>
+                    <h3 class="product-name">Hard Churpi Block</h3>
+                    <p class="product-desc">The traditional rock-hard bar. Chew for hours. Pure protein, earthy flavor, smoky finish. Lasts for months without refrigeration.</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <span class="product-price">NPR 850</span>
+                        <button class="product-btn" onclick="event.stopPropagation(); Cart.addItem({id:'hard-churpi', name:'Hard Churpi Block', price:850, weight:'200g', emoji:'🧱'})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card reveal" style="transition-delay: 0.15s;" onclick="navigateTo('product.html?id=soft-churpi')">
+                <div class="product-img"><img src="images/soft-churpi.jpg" alt="Soft Churpi Fresh"></div>
+                <div class="product-info">
+                    <span class="product-tag">Soft</span>
+                    <h3 class="product-name">Soft Churpi (Fresh)</h3>
+                    <p class="product-desc">The delicate, cottage-cheese variety. Perfect for curries, pickles, and salads. Mild, creamy, and incredibly versatile.</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <span class="product-price">NPR 450</span>
+                        <button class="product-btn" onclick="event.stopPropagation(); Cart.addItem({id:'soft-churpi', name:'Soft Churpi (Fresh)', price:450, weight:'250g', emoji:'🍯'})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+            <div class="product-card reveal" style="transition-delay: 0.3s;" onclick="navigateTo('product.html?id=gift-basket')">
+                <div class="product-img"><img src="images/gift-churpi.jpg" alt="Heritage Gift Basket"></div>
+                <div class="product-info">
+                    <span class="product-tag">Gift Set</span>
+                    <h3 class="product-name">Heritage Gift Basket</h3>
+                    <p class="product-desc">A curated set featuring hard churpi, soft churpi, and mountain honey — wrapped in Lokta paper, nestled in a handwoven tin basket.</p>
+                    <div style="display:flex; align-items:center; justify-content:space-between;">
+                        <span class="product-price">NPR 2,400</span>
+                        <button class="product-btn" onclick="event.stopPropagation(); Cart.addItem({id:'gift-basket', name:'Heritage Gift Basket', price:2400, weight:'600g', emoji:'🎁'})">Add to Cart</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div style="text-align: center; margin-top: 3.5rem;">
+            <a href="products.html" class="explore-btn explore-btn-dark">View Full Collection →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Gallery Section -->
+<section class="gallery">
+    <span class="section-label">Gallery</span>
+    <h2 class="section-title">From Mountain to Table</h2>
+    <div class="gallery-track">
+        <a href="story.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Alpine Pastures, 12,000 ft">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Alpine Pastures, 12,000 ft</span></div>
+        </a>
+        <a href="farmers.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1571330177234-54304dac2beb?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Chauri Grazing at Dawn">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Chauri Grazing at Dawn</span></div>
+        </a>
+        <a href="process.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1662218762176-dd786e045cc0?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Khumbu Yak Heritage">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Khumbu Yak Heritage</span></div>
+        </a>
+        <a href="product.html?id=soft-churpi" class="gallery-item">
+            <img src="images/soft-churpi.jpg" alt="Fresh Soft Churpi Curds">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Fresh Soft Churpi Curds</span></div>
+        </a>
+        <a href="process.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="High Himalayan Peaks">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">High Himalayan Peaks</span></div>
+        </a>
+        <a href="product.html?id=hard-churpi" class="gallery-item">
+            <img src="images/hard-churpi.jpg" alt="Aged Golden Hard Churpi">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Aged Golden Hard Churpi</span></div>
+        </a>
+        <a href="packaging.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Natural Earth Textures">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Natural Lokta Craft</span></div>
+        </a>
+        <a href="product.html?id=gift-basket" class="gallery-item">
+            <img src="images/gift-churpi.jpg" alt="Lokta &amp; Tin Basket">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Lokta &amp; Tin Basket</span></div>
+        </a>
+        <!-- Duplicate for seamless loop -->
+        <a href="story.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1544735716-392fe2489ffa?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Alpine Pastures, 12,000 ft">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Alpine Pastures, 12,000 ft</span></div>
+        </a>
+        <a href="farmers.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1571330177234-54304dac2beb?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Chauri Grazing at Dawn">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Chauri Grazing at Dawn</span></div>
+        </a>
+        <a href="process.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1662218762176-dd786e045cc0?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Khumbu Yak Heritage">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Khumbu Yak Heritage</span></div>
+        </a>
+        <a href="product.html?id=soft-churpi" class="gallery-item">
+            <img src="images/soft-churpi.jpg" alt="Fresh Soft Churpi Curds">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Fresh Soft Churpi Curds</span></div>
+        </a>
+        <a href="process.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="High Himalayan Peaks">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">High Himalayan Peaks</span></div>
+        </a>
+        <a href="product.html?id=hard-churpi" class="gallery-item">
+            <img src="images/hard-churpi.jpg" alt="Aged Golden Hard Churpi">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Aged Golden Hard Churpi</span></div>
+        </a>
+        <a href="packaging.html" class="gallery-item">
+            <img src="https://images.unsplash.com/photo-1605000797499-95a51c5269ae?fm=jpg&q=80&w=1000&auto=format&fit=crop" alt="Natural Earth Textures">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Natural Lokta Craft</span></div>
+        </a>
+        <a href="product.html?id=gift-basket" class="gallery-item">
+            <img src="images/gift-churpi.jpg" alt="Lokta &amp; Tin Basket">
+            <div class="gallery-item-overlay"><span class="gallery-item-text">Lokta &amp; Tin Basket</span></div>
+        </a>
+    </div>
+</section>
+
+<!-- Sustainability Section -->
+<section class="sustainability" id="sustainability">
+    <div class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">Sustainability</span>
+            <h2 class="section-title">Rooted in Respect</h2>
+            <p style="color: var(--stone); max-width: 600px; margin: 0 auto 2rem; line-height: 1.8;">
+                Every piece of Chūrpi supports the ecosystems and communities that created it.
+            </p>
+        </div>
+        <div class="sustainability-grid">
+            <a href="sustainability.html" class="sustain-card reveal clickable-card" style="transition-delay: 0s; text-decoration: none; color: inherit;">
+                <div class="sustain-icon">🐃</div>
+                <h3 class="sustain-title">Free-Range Herding</h3>
+                <p class="sustain-text">Our yaks and chauris roam freely across vast alpine pastures, grazing on wild herbs. No factory farms, no hormones, no antibiotics. Just natural mountain life.</p>
+            </a>
+            <a href="packaging.html" class="sustain-card reveal clickable-card" style="transition-delay: 0.15s; text-decoration: none; color: inherit;">
+                <div class="sustain-icon">🌱</div>
+                <h3 class="sustain-title">Regenerative Lokta</h3>
+                <p class="sustain-text">The Lokta shrubs we source our packaging paper from regenerate naturally after harvesting, promoting forest health rather than depleting it. 100% tree-free paper.</p>
+            </a>
+            <a href="farmers.html" class="sustain-card reveal clickable-card" style="transition-delay: 0.3s; text-decoration: none; color: inherit;">
+                <div class="sustain-icon">👨‍👩‍👧‍👦</div>
+                <h3 class="sustain-title">Fair-Trade Communities</h3>
+                <p class="sustain-text">We partner directly with herding families and women-led cooperatives. Fair wages, equitable trade, and investment back into mountain communities.</p>
+            </a>
+        </div>
+        <div style="text-align: center; margin-top: 3rem;">
+            <a href="sustainability.html" class="explore-btn explore-btn-gold">Explore Our Impact →</a>
+        </div>
+    </div>
+</section>
+
+<!-- Newsletter CTA -->
+<section class="cta">
+    <div class="section-pad" style="text-align: center;">
+        <span class="section-label" style="color: var(--bark-light);">Stay Connected</span>
+        <h2 class="section-title reveal">Join Our Mountain Family</h2>
+        <p class="cta-text reveal" style="transition-delay: 0.1s;">
+            Receive stories from the highlands, early access to seasonal batches, and the quiet wisdom of Himalayan living.
+        </p>
+        <form class="cta-form reveal" style="transition-delay: 0.2s;" onsubmit="event.preventDefault(); handleNewsletter(this);">
+            <input type="email" class="cta-input" placeholder="Your email address" required>
+            <button type="submit" class="cta-btn">Subscribe</button>
+        </form>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="story.html">About Us</a>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>© 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<script>
+// ===== PRELOADER =====
+window.addEventListener('load', () => {
+    setTimeout(() => {
+        document.getElementById('preloader').classList.add('hidden');
+    }, 2800);
+});
+
+// ===== HERO BACKGROUND SLIDER =====
+(function initHeroSlider() {
+    const slides = document.querySelectorAll('.hero-slide');
+    const dots = document.querySelectorAll('.hero-dot');
+    const prevBtn = document.getElementById('heroPrev');
+    const nextBtn = document.getElementById('heroNext');
+    const eyebrowEl = document.getElementById('heroEyebrow');
+    const titleEl = document.getElementById('heroTitle');
+    const subtitleEl = document.getElementById('heroSubtitle');
+    if (!slides.length) return;
+
+    const slideCopy = [
+        {
+            eyebrow: 'Crafted at 10,000 Feet',
+            title: 'CHŪRPI',
+            subtitle: 'Ancient Himalayan Cheese, Hardened by Time & Tradition',
+            titleSize: ''
+        },
+        {
+            eyebrow: 'Above the Clouds',
+            title: 'HIGHLAND HERITAGE',
+            subtitle: 'Free-range yaks grazing on medicinal alpine herbs and glacial streams',
+            titleSize: 'clamp(2.5rem, 6.5vw, 5.5rem)'
+        },
+        {
+            eyebrow: 'Wrapped in Nature',
+            title: 'LOKTA & HANDCRAFT',
+            subtitle: 'Tree-free handmade Nepali paper and artisan tin baskets sustaining mountain communities',
+            titleSize: 'clamp(2.5rem, 6.5vw, 5.5rem)'
+        }
+    ];
+
+    let current = 0;
+    let timer;
+
+    function updateCopy(index) {
+        const copy = slideCopy[index];
+        if (!copy || !eyebrowEl || !titleEl || !subtitleEl) return;
+        [eyebrowEl, titleEl, subtitleEl].forEach(el => {
+            el.style.transition = 'opacity 0.35s ease, transform 0.35s ease';
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(10px)';
+        });
+        setTimeout(() => {
+            eyebrowEl.textContent = copy.eyebrow;
+            titleEl.textContent = copy.title;
+            titleEl.style.fontSize = copy.titleSize;
+            subtitleEl.textContent = copy.subtitle;
+            [eyebrowEl, titleEl, subtitleEl].forEach(el => {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0)';
+            });
+        }, 280);
+    }
+
+    function goToSlide(index) {
+        slides[current].classList.remove('active');
+        dots[current].classList.remove('active');
+        current = (index + slides.length) % slides.length;
+        slides[current].classList.add('active');
+        dots[current].classList.add('active');
+        updateCopy(current);
+    }
+
+    function resetTimer() {
+        clearInterval(timer);
+        timer = setInterval(() => goToSlide(current + 1), 6000);
+    }
+
+    dots.forEach(dot => {
+        dot.addEventListener('click', () => {
+            goToSlide(parseInt(dot.dataset.slide, 10));
+            resetTimer();
+        });
+    });
+    if (prevBtn) prevBtn.addEventListener('click', () => { goToSlide(current - 1); resetTimer(); });
+    if (nextBtn) nextBtn.addEventListener('click', () => { goToSlide(current + 1); resetTimer(); });
+
+    // Touch swipe support on mobile for Hero Slider
+    const heroEl = document.getElementById('hero');
+    let touchStartX = 0;
+    if (heroEl) {
+        heroEl.addEventListener('touchstart', (e) => {
+            touchStartX = e.changedTouches[0].clientX;
+        }, { passive: true });
+        heroEl.addEventListener('touchend', (e) => {
+            const diff = e.changedTouches[0].clientX - touchStartX;
+            if (Math.abs(diff) > 45) {
+                goToSlide(diff < 0 ? current + 1 : current - 1);
+                resetTimer();
+            }
+        }, { passive: true });
+    }
+    resetTimer();
+})();
+
+// ===== FLOATING PARTICLES =====
+const particlesContainer = document.getElementById('particles');
+for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.classList.add('particle');
+    p.style.left = Math.random() * 100 + '%';
+    p.style.animationDelay = Math.random() * 8 + 's';
+    p.style.animationDuration = (6 + Math.random() * 6) + 's';
+    p.style.width = (2 + Math.random() * 3) + 'px';
+    p.style.height = p.style.width;
+    particlesContainer.appendChild(p);
+}
+
+// ===== PROCESS STEP REVEAL =====
+const processObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+        }
+    });
+}, { threshold: 0.15, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.process-step').forEach(el => {
+    processObserver.observe(el);
+});
+
+// ===== PARALLAX TEXT ON SCROLL =====
+const parallaxTexts = document.querySelectorAll('.parallax-text');
+window.addEventListener('scroll', () => {
+    parallaxTexts.forEach(text => {
+        const speed = parseFloat(text.dataset.speed) || 0.1;
+        const rect = text.parentElement.getBoundingClientRect();
+        text.style.transform = `translateX(${-(window.scrollY * speed) % 400}px)`;
+    });
+});
+
+// ===== HERO PARALLAX EFFECT =====
+const heroContent = document.querySelector('.hero-content');
+const heroMountains = document.querySelector('.hero-mountains');
+window.addEventListener('scroll', () => {
+    const scrollY = window.scrollY;
+    if (scrollY < window.innerHeight) {
+        heroContent.style.transform = `translateY(${scrollY * 0.3}px)`;
+        heroContent.style.opacity = 1 - (scrollY / window.innerHeight);
+        heroMountains.style.transform = `translateY(${scrollY * 0.15}px)`;
+    }
+});
+
+// ===== CANVAS ANIMATIONS FOR MAKING PROCESS =====
+
+// Utility
+function getCanvas(id) {
+    const canvas = document.getElementById(id);
+    if (!canvas) return null;
+    return { canvas, ctx: canvas.getContext('2d') };
+}
+
+// Color references
+const gold = '#D4A843';
+const sand = '#E8D5B7';
+const cream = '#F5EDE0';
+const terracotta = '#C4713B';
+const sienna = '#A0522D';
+const bark = '#3E2723';
+const stone = '#9E9589';
+
+// Step 1: Milking - Milk drops falling
+function animMilk(time) {
+    const c = getCanvas('anim-milk');
+    if (!c) return;
+    const { ctx } = c;
+    ctx.clearRect(0, 0, 160, 160);
+    
+    // Bucket
+    ctx.fillStyle = sienna;
+    ctx.beginPath();
+    ctx.moveTo(50, 110);
+    ctx.lineTo(55, 140);
+    ctx.lineTo(105, 140);
+    ctx.lineTo(110, 110);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = bark;
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Milk surface with wave
+    ctx.fillStyle = cream;
+    ctx.beginPath();
+    ctx.moveTo(53, 120);
+    for (let x = 53; x <= 107; x++) {
+        ctx.lineTo(x, 118 + Math.sin((x + time * 0.002) * 0.2) * 2);
+    }
+    ctx.lineTo(107, 140);
+    ctx.lineTo(53, 140);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Falling drops
+    for (let i = 0; i < 3; i++) {
+        const dropY = ((time * 0.05 + i * 40) % 70) + 40;
+        const dropX = 75 + Math.sin(i * 2.1) * 8;
+        ctx.fillStyle = cream;
+        ctx.beginPath();
+        ctx.ellipse(dropX, dropY, 3, 5, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    // Udder hint at top
+    ctx.fillStyle = sand;
+    ctx.beginPath();
+    ctx.ellipse(80, 35, 20, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    requestAnimationFrame(() => animMilk(time + 16));
+}
+
+// Step 2: Boiling - Bubbles rising from vat
+function animBoil(time) {
+    const c = getCanvas('anim-boil');
+    if (!c) return;
+    const { ctx } = c;
+    ctx.clearRect(0, 0, 160, 160);
+    
+    // Fire
+    for (let i = 0; i < 5; i++) {
+        const flameH = 15 + Math.sin(time * 0.004 + i) * 8;
+        const flameX = 55 + i * 13;
+        ctx.fillStyle = i % 2 === 0 ? '#E8711A' : '#FFC107';
+        ctx.beginPath();
+        ctx.moveTo(flameX - 5, 150);
+        ctx.quadraticCurveTo(flameX, 150 - flameH, flameX + 5, 150);
+        ctx.fill();
+    }
+    
+    // Vat
+    ctx.fillStyle = '#B87333';
+    ctx.beginPath();
+    ctx.moveTo(35, 85);
+    ctx.lineTo(40, 140);
+    ctx.lineTo(120, 140);
+    ctx.lineTo(125, 85);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#8B5E3C';
+    ctx.lineWidth = 2;
+    ctx.stroke();
+    
+    // Rim
+    ctx.fillStyle = '#CD853F';
+    ctx.fillRect(32, 82, 96, 6);
+    
+    // Liquid
+    ctx.fillStyle = '#F5EDE0';
+    ctx.fillRect(40, 90, 80, 50);
+    
+    // Bubbles
+    for (let i = 0; i < 8; i++) {
+        const bx = 50 + Math.sin(i * 1.3 + time * 0.001) * 25 + 20;
+        const by = 90 + ((time * 0.03 + i * 12) % 50);
+        const br = 2 + Math.sin(time * 0.003 + i) * 1.5;
+        ctx.strokeStyle = 'rgba(212,168,67,0.4)';
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.arc(bx, 140 - ((time * 0.03 + i * 12) % 50), br, 0, Math.PI * 2);
+        ctx.stroke();
+    }
+    
+    // Steam
+    for (let i = 0; i < 4; i++) {
+        const sx = 60 + i * 15;
+        const sy = 75 - ((time * 0.02 + i * 8) % 40);
+        const opacity = 1 - ((time * 0.02 + i * 8) % 40) / 40;
+        ctx.fillStyle = `rgba(200,200,200,${opacity * 0.3})`;
+        ctx.beginPath();
+        ctx.arc(sx + Math.sin(time * 0.002 + i) * 5, sy, 4 + (1 - opacity) * 6, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    requestAnimationFrame(() => animBoil(time + 16));
+}
+
+// Step 3: Coagulation - Curds separating
+function animCurdle(time) {
+    const c = getCanvas('anim-curdle');
+    if (!c) return;
+    const { ctx } = c;
+    ctx.clearRect(0, 0, 160, 160);
+    
+    // Bowl
+    ctx.fillStyle = '#8B7355';
+    ctx.beginPath();
+    ctx.ellipse(80, 100, 55, 40, 0, 0, Math.PI);
+    ctx.fill();
+    ctx.fillStyle = '#6B5B45';
+    ctx.beginPath();
+    ctx.ellipse(80, 100, 55, 12, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Liquid (whey)
+    ctx.fillStyle = 'rgba(180,210,160,0.4)';
+    ctx.beginPath();
+    ctx.ellipse(80, 100, 48, 10, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Floating curds
+    for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * Math.PI * 2 + time * 0.0005;
+        const r = 20 + Math.sin(time * 0.001 + i) * 10;
+        const cx = 80 + Math.cos(angle) * r;
+        const cy = 97 + Math.sin(angle) * 4;
+        const size = 5 + Math.sin(i * 0.8) * 3;
+        ctx.fillStyle = cream;
+        ctx.beginPath();
+        ctx.ellipse(cx, cy, size, size * 0.6, angle, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(139,105,20,0.2)';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+    }
+    
+    // Drops of lemon juice
+    const dropPhase = (time * 0.03) % 60;
+    if (dropPhase < 30) {
+        ctx.fillStyle = '#F0E060';
+        ctx.beginPath();
+        ctx.ellipse(80, 50 + dropPhase, 2, 4, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    // Lemon at top
+    ctx.fillStyle = '#F4D03F';
+    ctx.beginPath();
+    ctx.ellipse(80, 35, 12, 9, 0.3, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#C5A028';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+    
+    requestAnimationFrame(() => animCurdle(time + 16));
+}
+
+// Step 4: Pressing - Stone pressing down
+function animPress(time) {
+    const c = getCanvas('anim-press');
+    if (!c) return;
+    const { ctx } = c;
+    ctx.clearRect(0, 0, 160, 160);
+    
+    // Base platform
+    ctx.fillStyle = '#5D4037';
+    ctx.fillRect(30, 130, 100, 10);
+    
+    // Cheese block being pressed
+    const pressAmt = 3 + Math.sin(time * 0.002) * 3;
+    const cheeseHeight = 35 + pressAmt;
+    ctx.fillStyle = sand;
+    ctx.fillRect(45, 130 - cheeseHeight, 70, cheeseHeight);
+    ctx.strokeStyle = 'rgba(139,105,20,0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(45, 130 - cheeseHeight, 70, cheeseHeight);
+    
+    // Cloth wrapping lines
+    ctx.strokeStyle = 'rgba(139,105,20,0.15)';
+    for (let y = 130 - cheeseHeight + 5; y < 130; y += 7) {
+        ctx.beginPath();
+        ctx.moveTo(45, y);
+        ctx.lineTo(115, y);
+        ctx.stroke();
+    }
+    
+    // Heavy stone
+    const stoneY = 130 - cheeseHeight - 25 + pressAmt * 0.5;
+    ctx.fillStyle = '#757575';
+    ctx.beginPath();
+    ctx.moveTo(35, stoneY + 25);
+    ctx.lineTo(40, stoneY);
+    ctx.lineTo(120, stoneY);
+    ctx.lineTo(125, stoneY + 25);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = '#616161';
+    ctx.lineWidth = 1.5;
+    ctx.stroke();
+    
+    // Stone texture
+    ctx.fillStyle = 'rgba(100,100,100,0.3)';
+    ctx.beginPath();
+    ctx.arc(70, stoneY + 10, 4, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.arc(95, stoneY + 15, 3, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Moisture drops
+    for (let i = 0; i < 3; i++) {
+        const dx = 50 + i * 20;
+        const dy = 130 + ((time * 0.02 + i * 7) % 15);
+        const opacity = 1 - ((time * 0.02 + i * 7) % 15) / 15;
+        ctx.fillStyle = `rgba(180,210,160,${opacity * 0.6})`;
+        ctx.beginPath();
+        ctx.ellipse(dx, dy, 1.5, 2.5, 0, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    // Arrow pushing down
+    ctx.strokeStyle = gold;
+    ctx.lineWidth = 1.5;
+    ctx.setLineDash([4, 4]);
+    ctx.beginPath();
+    ctx.moveTo(80, stoneY - 20);
+    ctx.lineTo(80, stoneY - 5);
+    ctx.stroke();
+    ctx.setLineDash([]);
+    // Arrowhead
+    ctx.fillStyle = gold;
+    ctx.beginPath();
+    ctx.moveTo(76, stoneY - 8);
+    ctx.lineTo(80, stoneY - 2);
+    ctx.lineTo(84, stoneY - 8);
+    ctx.closePath();
+    ctx.fill();
+    
+    requestAnimationFrame(() => animPress(time + 16));
+}
+
+// Step 5: Smoking - Smoke rising around hanging cheese
+function animSmoke(time) {
+    const c = getCanvas('anim-smoke');
+    if (!c) return;
+    const { ctx } = c;
+    ctx.clearRect(0, 0, 160, 160);
+    
+    // Ceiling beam
+    ctx.fillStyle = '#5D4037';
+    ctx.fillRect(20, 15, 120, 8);
+    
+    // Hanging strings
+    ctx.strokeStyle = '#8D6E63';
+    ctx.lineWidth = 1;
+    [50, 80, 110].forEach(x => {
+        ctx.beginPath();
+        ctx.moveTo(x, 23);
+        ctx.lineTo(x, 45);
+        ctx.stroke();
+    });
+    
+    // Cheese blocks hanging
+    [40, 70, 100].forEach((x, i) => {
+        const sway = Math.sin(time * 0.001 + i) * 2;
+        ctx.fillStyle = sand;
+        ctx.fillRect(x + sway, 45, 20, 30);
+        ctx.strokeStyle = 'rgba(139,105,20,0.3)';
+        ctx.lineWidth = 0.5;
+        ctx.strokeRect(x + sway, 45, 20, 30);
+    });
+    
+    // Fire at bottom
+    for (let i = 0; i < 7; i++) {
+        const flameH = 10 + Math.sin(time * 0.005 + i * 0.7) * 7;
+        const flameX = 45 + i * 12;
+        ctx.fillStyle = i % 2 === 0 ? '#E8711A' : '#FF9800';
+        ctx.globalAlpha = 0.8;
+        ctx.beginPath();
+        ctx.moveTo(flameX - 4, 150);
+        ctx.quadraticCurveTo(flameX + Math.sin(time * 0.003 + i) * 3, 150 - flameH, flameX + 4, 150);
+        ctx.fill();
+    }
+    ctx.globalAlpha = 1;
+    
+    // Wood logs
+    ctx.fillStyle = '#4E342E';
+    ctx.fillRect(40, 148, 80, 6);
+    ctx.fillStyle = '#3E2723';
+    ctx.fillRect(45, 152, 70, 5);
+    
+    // Rising smoke particles
+    for (let i = 0; i < 15; i++) {
+        const sx = 50 + Math.sin(time * 0.0008 + i * 1.5) * 30 + 20;
+        const phase = (time * 0.015 + i * 8) % 100;
+        const sy = 145 - phase;
+        const opacity = (1 - phase / 100) * 0.25;
+        const radius = 3 + (phase / 100) * 10;
+        ctx.fillStyle = `rgba(180,170,160,${opacity})`;
+        ctx.beginPath();
+        ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+        ctx.fill();
+    }
+    
+    requestAnimationFrame(() => animSmoke(time + 16));
+}
+
+// Step 6: Hardening - Crystallizing / solidifying effect
+function animHarden(time) {
+    const c = getCanvas('anim-harden');
+    if (!c) return;
+    const { ctx } = c;
+    ctx.clearRect(0, 0, 160, 160);
+    
+    // Final churpi block
+    const glow = Math.sin(time * 0.002) * 0.15 + 0.85;
+    
+    // Shadow
+    ctx.fillStyle = 'rgba(0,0,0,0.1)';
+    ctx.beginPath();
+    ctx.ellipse(80, 135, 35, 8, 0, 0, Math.PI * 2);
+    ctx.fill();
+    
+    // Block
+    ctx.fillStyle = `rgba(${Math.round(196 * glow)},${Math.round(165 * glow)},${Math.round(100 * glow)},1)`;
+    ctx.fillRect(50, 70, 60, 55);
+    
+    // Top face (3D effect)
+    ctx.fillStyle = `rgba(${Math.round(220 * glow)},${Math.round(190 * glow)},${Math.round(130 * glow)},1)`;
+    ctx.beginPath();
+    ctx.moveTo(50, 70);
+    ctx.lineTo(65, 55);
+    ctx.lineTo(125, 55);
+    ctx.lineTo(110, 70);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Right face
+    ctx.fillStyle = `rgba(${Math.round(170 * glow)},${Math.round(140 * glow)},${Math.round(80 * glow)},1)`;
+    ctx.beginPath();
+    ctx.moveTo(110, 70);
+    ctx.lineTo(125, 55);
+    ctx.lineTo(125, 110);
+    ctx.lineTo(110, 125);
+    ctx.closePath();
+    ctx.fill();
+    
+    // Edge lines
+    ctx.strokeStyle = 'rgba(139,105,20,0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(50, 70, 60, 55);
+    
+    // Sparkle/crystallize particles
+    for (let i = 0; i < 8; i++) {
+        const angle = (i / 8) * Math.PI * 2 + time * 0.001;
+        const dist = 45 + Math.sin(time * 0.002 + i * 0.5) * 10;
+        const sx = 80 + Math.cos(angle) * dist;
+        const sy = 90 + Math.sin(angle) * dist * 0.6;
+        const sparkleSize = 1.5 + Math.sin(time * 0.004 + i) * 1;
+        const sparkleOpacity = 0.3 + Math.sin(time * 0.003 + i * 2) * 0.3;
+        
+        ctx.fillStyle = `rgba(212,168,67,${sparkleOpacity})`;
+        // Star shape
+        ctx.beginPath();
+        ctx.moveTo(sx, sy - sparkleSize);
+        ctx.lineTo(sx + sparkleSize * 0.3, sy - sparkleSize * 0.3);
+        ctx.lineTo(sx + sparkleSize, sy);
+        ctx.lineTo(sx + sparkleSize * 0.3, sy + sparkleSize * 0.3);
+        ctx.lineTo(sx, sy + sparkleSize);
+        ctx.lineTo(sx - sparkleSize * 0.3, sy + sparkleSize * 0.3);
+        ctx.lineTo(sx - sparkleSize, sy);
+        ctx.lineTo(sx - sparkleSize * 0.3, sy - sparkleSize * 0.3);
+        ctx.closePath();
+        ctx.fill();
+    }
+    
+    // "ROCK SOLID" radial lines
+    ctx.strokeStyle = `rgba(212,168,67,${0.1 + Math.sin(time * 0.002) * 0.05})`;
+    ctx.lineWidth = 0.5;
+    for (let i = 0; i < 12; i++) {
+        const angle = (i / 12) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.moveTo(80 + Math.cos(angle) * 40, 90 + Math.sin(angle) * 25);
+        ctx.lineTo(80 + Math.cos(angle) * 55, 90 + Math.sin(angle) * 35);
+        ctx.stroke();
+    }
+    
+    requestAnimationFrame(() => animHarden(time + 16));
+}
+
+// Start all canvas animations when visible
+const animObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const id = entry.target.id;
+            switch(id) {
+                case 'anim-milk': animMilk(0); break;
+                case 'anim-boil': animBoil(0); break;
+                case 'anim-curdle': animCurdle(0); break;
+                case 'anim-press': animPress(0); break;
+                case 'anim-smoke': animSmoke(0); break;
+                case 'anim-harden': animHarden(0); break;
+            }
+            animObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.3 });
+
+document.querySelectorAll('.anim-canvas').forEach(canvas => {
+    animObserver.observe(canvas);
+});
+
+// ===== TILT EFFECT ON PRODUCT CARDS =====
+document.querySelectorAll('.product-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `translateY(-12px) perspective(600px) rotateX(${-y * 5}deg) rotateY(${x * 5}deg)`;
+    });
+    card.addEventListener('mouseleave', () => {
+        card.style.transform = 'translateY(0) perspective(600px) rotateX(0) rotateY(0)';
+    });
+});
+
+// ===== COUNTER ANIMATION FOR NUTRITION =====
+const counterObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+        if (entry.isIntersecting) {
+            const valueEl = entry.target.querySelector('.nutrition-value');
+            if (!valueEl || valueEl.dataset.animated) return;
+            valueEl.dataset.animated = 'true';
+            const text = valueEl.textContent;
+            const match = text.match(/([\d.]+)/);
+            if (!match) return;
+            const target = parseFloat(match[1]);
+            const prefix = text.substring(0, text.indexOf(match[1]));
+            const unitEl = valueEl.querySelector('.nutrition-unit');
+            const unitText = unitEl ? unitEl.textContent : '';
+            const isFloat = text.includes('.');
+            let current = 0;
+            const duration = 1500;
+            const startTime = performance.now();
+            
+            function updateCounter(now) {
+                const elapsed = now - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                const eased = 1 - Math.pow(1 - progress, 3);
+                current = target * eased;
+                const display = isFloat ? current.toFixed(1) : Math.round(current);
+                valueEl.innerHTML = `${prefix}${display}<span class="nutrition-unit">${unitText}</span>`;
+                if (progress < 1) requestAnimationFrame(updateCounter);
+            }
+            requestAnimationFrame(updateCounter);
+            counterObserver.unobserve(entry.target);
+        }
+    });
+}, { threshold: 0.5 });
+
+document.querySelectorAll('.nutrition-card').forEach(card => {
+    counterObserver.observe(card);
+});
+
+</script>
+<script src="main.js"></script>
+</body>
+</html>

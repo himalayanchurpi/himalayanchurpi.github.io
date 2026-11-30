@@ -1,0 +1,942 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .product-main {
+            padding-top: 82px;
+            background: var(--warm-white);
+            min-height: 100vh;
+        }
+
+        /* Not Found State */
+        .not-found-section {
+            display: none;
+            text-align: center;
+            padding: 8rem 2rem;
+            max-width: 680px;
+            margin: 0 auto;
+        }
+        .not-found-section.active {
+            display: block;
+        }
+        .not-found-emoji {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+            display: block;
+        }
+        .not-found-section p {
+            color: var(--smoke);
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 2.5rem;
+        }
+
+        /* Product Hero Split Layout */
+        .product-hero {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4.5rem 3rem 6rem;
+            display: grid;
+            grid-template-columns: 1fr 1.1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+
+        .product-gallery {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .product-visual {
+            position: relative;
+            aspect-ratio: 4 / 3.6;
+            border-radius: 24px;
+            background: var(--charcoal);
+            border: 1px solid rgba(212, 168, 67, 0.25);
+            overflow: hidden;
+            box-shadow: 0 24px 60px color-mix(in srgb, var(--bark) 14%, transparent);
+        }
+        .product-slide {
+            position: absolute;
+            inset: 0;
+            opacity: 0;
+            transform: scale(1.04);
+            transition: opacity 0.65s ease, transform 0.8s cubic-bezier(0.16, 1, 0.3, 1);
+            pointer-events: none;
+        }
+        .product-slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+        .product-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(12%) contrast(1.04) brightness(0.94);
+            display: block;
+        }
+        .product-slide::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(44, 36, 32, 0.72) 0%, transparent 45%);
+            pointer-events: none;
+        }
+        .product-slide-caption {
+            position: absolute;
+            bottom: 1.25rem;
+            left: 1.5rem;
+            z-index: 2;
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 0.9rem;
+            color: var(--sand);
+        }
+        .product-slide-counter {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            z-index: 3;
+            padding: 0.35rem 0.85rem;
+            border-radius: 50px;
+            background: rgba(44, 36, 32, 0.72);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(212, 168, 67, 0.3);
+            color: var(--sand);
+            font-size: 0.72rem;
+            letter-spacing: 0.12rem;
+        }
+        .product-slider-nav {
+            position: absolute;
+            bottom: 1.1rem;
+            right: 1.25rem;
+            z-index: 3;
+            display: flex;
+            gap: 0.5rem;
+        }
+        .product-nav-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 1px solid rgba(232, 213, 183, 0.4);
+            background: rgba(44, 36, 32, 0.72);
+            color: var(--sand);
+            font-size: 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            backdrop-filter: blur(8px);
+            transition: all 0.3s ease;
+        }
+        .product-nav-btn:hover {
+            border-color: var(--gold-accent);
+            color: var(--gold-accent);
+            background: var(--charcoal);
+        }
+        .product-thumbs {
+            display: grid;
+            grid-template-columns: repeat(5, 1fr);
+            gap: 0.75rem;
+        }
+        .product-thumb {
+            aspect-ratio: 1 / 1;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 2px solid transparent;
+            opacity: 0.62;
+            transition: all 0.3s ease;
+            padding: 0;
+            background: var(--charcoal);
+        }
+        .product-thumb.active, .product-thumb:hover {
+            opacity: 1;
+            border-color: var(--gold-accent);
+            transform: translateY(-2px);
+        }
+        .product-thumb img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(14%) contrast(1.03);
+            display: block;
+        }
+
+        /* Product Details */
+        .product-tag {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.25rem;
+            text-transform: uppercase;
+            color: var(--cream);
+            background: var(--forest);
+            padding: 0.4rem 1.1rem;
+            border-radius: 50px;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        .product-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 4.8vw, 4.2rem);
+            font-weight: 400;
+            line-height: 1.1;
+            color: var(--charcoal);
+            margin-bottom: 1.25rem;
+        }
+
+        .product-meta {
+            display: flex;
+            align-items: baseline;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .product-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: var(--sienna);
+        }
+
+        .product-weight {
+            font-size: 0.85rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--smoke);
+            background: var(--cream);
+            padding: 0.35rem 0.9rem;
+            border-radius: 50px;
+        }
+
+        .product-description {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 2.25rem;
+        }
+
+        .product-description p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: var(--smoke);
+        }
+
+        /* Purchase Controls */
+        .purchase-controls {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 1.25rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .qty-selector {
+            display: inline-flex;
+            align-items: center;
+            background: var(--parchment);
+            border: 1px solid var(--lokta);
+            border-radius: 50px;
+            padding: 0.3rem;
+        }
+
+        .qty-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: none;
+            background: transparent;
+            color: var(--bark);
+            font-size: 1.2rem;
+            font-weight: 500;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: background 0.25s, color 0.25s;
+        }
+
+        .qty-btn:hover {
+            background: var(--sand);
+            color: var(--charcoal);
+        }
+
+        .qty-value {
+            min-width: 44px;
+            text-align: center;
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--charcoal);
+            user-select: none;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.82rem;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            color: var(--sienna);
+            transition: color 0.3s, transform 0.3s;
+        }
+
+        .back-link:hover {
+            color: var(--bark);
+            transform: translateX(-4px);
+        }
+
+        /* Features Section */
+        .features-section {
+            background: var(--parchment);
+            border-top: 1px solid var(--sand);
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.75rem;
+        }
+
+        .feature-card {
+            background: var(--warm-white);
+            border: 1px solid var(--sand);
+            border-radius: 16px;
+            padding: 2.25rem 1.75rem;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 18px 40px color-mix(in srgb, var(--bark) 10%, transparent);
+        }
+
+        .feature-icon {
+            width: 56px;
+            height: 56px;
+            margin: 0 auto 1.25rem;
+            border-radius: 50%;
+            background: var(--cream);
+            color: var(--terracotta);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+        }
+
+        .feature-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-card p {
+            font-size: 0.85rem;
+            line-height: 1.6;
+            color: var(--smoke);
+        }
+
+        /* Nutrition Section */
+        .nutrition-section {
+            background: var(--warm-white);
+        }
+
+        .nutrition-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1.75rem;
+        }
+
+        .nutrition-card {
+            background: var(--cream);
+            border: 1px solid var(--lokta);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+
+        .nutrition-value {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.4rem, 4vw, 3.2rem);
+            font-weight: 600;
+            color: var(--sienna);
+            line-height: 1.1;
+            margin-bottom: 0.65rem;
+        }
+
+        .nutrition-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.25rem;
+            text-transform: uppercase;
+            color: var(--bark);
+            font-weight: 500;
+        }
+
+        .nutrition-note {
+            margin-top: 2rem;
+            font-size: 0.85rem;
+            color: var(--smoke);
+            font-style: italic;
+            font-family: 'Noto Serif', serif;
+        }
+
+        /* How to Enjoy Section */
+        .enjoy-section {
+            background: var(--charcoal);
+            color: var(--cream);
+            text-align: center;
+        }
+
+        .enjoy-section .section-label {
+            color: var(--gold-accent);
+        }
+
+        .enjoy-section .section-title {
+            color: var(--cream);
+            margin-bottom: 1.5rem;
+        }
+
+        .enjoy-box {
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 3.5rem 3rem;
+            border-radius: 20px;
+            background: var(--bark);
+            border: 1px solid var(--bark-light);
+        }
+
+        .enjoy-quote {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: clamp(1.2rem, 2.2vw, 1.55rem);
+            line-height: 1.85;
+            color: var(--sand);
+        }
+
+        /* Related Products Section */
+        .related-section {
+            background: var(--parchment);
+            border-top: 1px solid var(--sand);
+        }
+
+        .related-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.5rem;
+        }
+
+        .related-card {
+            display: grid;
+            grid-template-columns: 180px 1fr;
+            background: var(--warm-white);
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--sand);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .related-card:hover {
+            box-shadow: 0 20px 50px color-mix(in srgb, var(--bark) 12%, transparent);
+        }
+
+        .related-visual {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            min-height: 200px;
+        }
+
+        .related-body {
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .related-tag {
+            font-size: 0.65rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 0.4rem;
+            display: block;
+        }
+
+        .related-body h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.5rem;
+        }
+
+        .related-body p {
+            font-size: 0.9rem;
+            line-height: 1.6;
+            color: var(--smoke);
+            margin-bottom: 1.25rem;
+        }
+
+        .related-footer {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .related-price {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.35rem;
+            font-weight: 600;
+            color: var(--sienna);
+        }
+
+        .related-link {
+            font-size: 0.78rem;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            color: var(--bark);
+            font-weight: 600;
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: var(--cream);
+            text-align: center;
+            border-top: 1px solid var(--sand);
+        }
+
+        .cta-section p {
+            color: var(--smoke);
+            max-width: 540px;
+            margin: 0 auto 2.25rem;
+            line-height: 1.8;
+        }
+
+        @media (max-width: 1024px) {
+            .product-hero {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+                padding: 3rem 2rem 4.5rem;
+            }
+            .product-visual {
+                max-width: 520px;
+                margin: 0 auto;
+                width: 100%;
+            }
+            .features-grid,
+            .nutrition-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .related-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .product-main {
+                padding-top: 64px;
+            }
+            .breadcrumb {
+                padding: 1.25rem 1.5rem;
+            }
+            .product-hero {
+                padding: 2.5rem 1.5rem 4rem;
+            }
+            .features-grid,
+            .nutrition-grid {
+                grid-template-columns: 1fr;
+            }
+            .related-card {
+                grid-template-columns: 1fr;
+            }
+            .related-visual {
+                min-height: 140px;
+            }
+            .enjoy-box {
+                padding: 2.5rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter product-main">
+    <!-- 1. Breadcrumb -->
+    <div class="breadcrumb" aria-label="Breadcrumb">
+        <a href="index.html">Home</a>
+        <span>&gt;</span>
+        <a href="products.html">Products</a>
+        <span>&gt;</span>
+        <strong id="breadcrumbProduct">Loading...</strong>
+    </div>
+
+    <!-- Product Not Found Fallback -->
+    <section id="notFoundSection" class="not-found-section">
+        <span class="not-found-emoji" aria-hidden="true">🏔️</span>
+        <p class="section-label">CHŪRPI Collection</p>
+        <h1 class="section-title">Product not found</h1>
+        <p>We couldn't find the Himalayan craft you're looking for. Explore our full collection of aged hard churpi, fresh soft churpi, and heritage gift baskets.</p>
+        <a href="products.html" class="btn btn-primary">Browse All Products</a>
+    </section>
+
+    <div id="productContent">
+        <!-- 2. Product Hero Section -->
+        <section class="product-hero">
+            <div class="product-gallery reveal-left">
+                <div class="product-visual" id="productVisual">
+                    <div id="productSlidesContainer"></div>
+                    <span class="product-slide-counter" id="slideCounter">1 / 5</span>
+                    <div class="product-slider-nav">
+                        <button type="button" class="product-nav-btn" id="slidePrev" aria-label="Previous product image">←</button>
+                        <button type="button" class="product-nav-btn" id="slideNext" aria-label="Next product image">→</button>
+                    </div>
+                </div>
+                <div class="product-thumbs" id="productThumbs" aria-label="Product image thumbnails"></div>
+            </div>
+
+            <div class="product-details reveal-right">
+                <span class="product-tag" id="productTag">Classic</span>
+                <h1 class="product-title" id="productName">Product Name</h1>
+                <div class="product-meta">
+                    <span class="product-price" id="productPrice">NPR 0</span>
+                    <span class="product-weight" id="productWeight">0g</span>
+                </div>
+                <div class="product-description" id="productDescription"></div>
+
+                <div class="purchase-controls">
+                    <div class="qty-selector" aria-label="Quantity selector">
+                        <button type="button" class="qty-btn" id="qtyDecrease" aria-label="Decrease quantity">−</button>
+                        <span class="qty-value" id="qtyValue">1</span>
+                        <button type="button" class="qty-btn" id="qtyIncrease" aria-label="Increase quantity">+</button>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="addToCartBtn">Add to Cart</button>
+                </div>
+
+                <a href="products.html" class="back-link">&larr; Back to Products</a>
+            </div>
+        </section>
+
+        <!-- 3. Features Section -->
+        <section class="features-section">
+            <div class="section-pad">
+                <p class="section-label reveal">Craft &amp; Provenance</p>
+                <h2 class="section-title reveal">What Makes It Special</h2>
+                <div class="features-grid stagger-children" id="featuresGrid"></div>
+            </div>
+        </section>
+
+        <!-- 4. Nutrition Section -->
+        <section class="nutrition-section">
+            <div class="section-pad">
+                <p class="section-label reveal">Pure Mountain Nourishment</p>
+                <h2 class="section-title reveal">Nutritional Profile</h2>
+                <div class="nutrition-grid stagger-children" id="nutritionGrid"></div>
+                <p class="nutrition-note reveal">Values reflect natural artisanal batches per 100g serving unless otherwise noted.</p>
+            </div>
+        </section>
+
+        <!-- 5. How to Enjoy Section -->
+        <section class="enjoy-section">
+            <div class="section-pad">
+                <p class="section-label reveal">Serving Ritual</p>
+                <h2 class="section-title reveal">How to Enjoy</h2>
+                <div class="enjoy-box reveal-scale">
+                    <p class="enjoy-quote" id="howToEnjoyText"></p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Related Products Section -->
+        <section class="related-section">
+            <div class="section-pad">
+                <p class="section-label reveal">More from the Highlands</p>
+                <h2 class="section-title reveal">You May Also Love</h2>
+                <div class="related-grid stagger-children" id="relatedGrid"></div>
+            </div>
+        </section>
+
+        <!-- 7. CTA Section -->
+        <section class="cta-section">
+            <div class="section-pad">
+                <p class="section-label reveal">Here to Help</p>
+                <h2 class="section-title reveal">Questions? Contact Us</h2>
+                <p class="reveal">Curious about bulk orders, mountain sourcing, or pairing notes? Our team in Kathmandu is always glad to help.</p>
+                <a href="contact.html" class="btn btn-outline reveal">Questions? Contact Us</a>
+            </div>
+        </section>
+    </div>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+(function () {
+    const urlParams = new URLSearchParams(window.location.search);
+    const productId = urlParams.get('id');
+    const product = PRODUCTS.find(p => p.id === productId);
+
+    const breadcrumbProduct = document.getElementById('breadcrumbProduct');
+    const notFoundSection = document.getElementById('notFoundSection');
+    const productContent = document.getElementById('productContent');
+
+    if (!product) {
+        document.title = 'Product not found — CHŪRPI';
+        breadcrumbProduct.textContent = 'Product not found';
+        productContent.style.display = 'none';
+        notFoundSection.classList.add('active');
+        return;
+    }
+
+    document.title = product.name + ' — CHŪRPI';
+    breadcrumbProduct.textContent = product.name;
+
+    // Product 5-Image Gallery Slider
+    const galleryImages = (product.images && product.images.length)
+        ? product.images
+        : [{ src: product.image, caption: product.tagline || product.name }];
+    const slidesContainer = document.getElementById('productSlidesContainer');
+    const thumbsContainer = document.getElementById('productThumbs');
+    const slideCounter = document.getElementById('slideCounter');
+    const productVisual = document.getElementById('productVisual');
+
+    slidesContainer.innerHTML = galleryImages.map((img, idx) => `
+        <div class="product-slide ${idx === 0 ? 'active' : ''}">
+            <img src="${img.src}" alt="${product.name} — ${img.caption}">
+            <span class="product-slide-caption">${img.caption}</span>
+        </div>
+    `).join('');
+
+    thumbsContainer.innerHTML = galleryImages.map((img, idx) => `
+        <button type="button" class="product-thumb ${idx === 0 ? 'active' : ''}" data-idx="${idx}" aria-label="View image ${idx + 1}: ${img.caption}">
+            <img src="${img.src}" alt="${img.caption}">
+        </button>
+    `).join('');
+
+    let currentSlide = 0;
+    const slideEls = slidesContainer.querySelectorAll('.product-slide');
+    const thumbEls = thumbsContainer.querySelectorAll('.product-thumb');
+
+    function showSlide(index) {
+        slideEls[currentSlide].classList.remove('active');
+        thumbEls[currentSlide].classList.remove('active');
+        currentSlide = (index + slideEls.length) % slideEls.length;
+        slideEls[currentSlide].classList.add('active');
+        thumbEls[currentSlide].classList.add('active');
+        slideCounter.textContent = `${currentSlide + 1} / ${slideEls.length}`;
+    }
+    slideCounter.textContent = `1 / ${slideEls.length}`;
+
+    thumbEls.forEach(btn => {
+        btn.addEventListener('click', () => showSlide(parseInt(btn.dataset.idx, 10)));
+    });
+    document.getElementById('slidePrev').addEventListener('click', () => showSlide(currentSlide - 1));
+    document.getElementById('slideNext').addEventListener('click', () => showSlide(currentSlide + 1));
+
+    // Touch swipe on product gallery
+    let touchStartX = 0;
+    productVisual.addEventListener('touchstart', (e) => { touchStartX = e.changedTouches[0].clientX; }, { passive: true });
+    productVisual.addEventListener('touchend', (e) => {
+        const diff = e.changedTouches[0].clientX - touchStartX;
+        if (Math.abs(diff) > 40) showSlide(diff < 0 ? currentSlide + 1 : currentSlide - 1);
+    }, { passive: true });
+
+    document.getElementById('productTag').textContent = product.tag;
+    document.getElementById('productName').textContent = product.name;
+    document.getElementById('productPrice').textContent = `NPR ${product.price}`;
+    document.getElementById('productWeight').textContent = product.weight;
+
+    // Long description (2-3 paragraphs)
+    const extraParagraphs = {
+        'hard-churpi': 'Wrapped in handmade Nepali Lokta paper and cured in high-altitude mountain air, every block carries the quiet patience of herders across Solukhumbu and Ilam. Whether carried on long alpine trails or savored slowly at home, it delivers pure, lasting sustenance.',
+        'soft-churpi': 'Prepared in small daily batches from fresh pasture milk, Soft Churpi brings gentle tang and wholesome warmth to traditional Himalayan dishes. Keep it chilled and enjoy it crumbled over roasted spices, simmered into broths, or paired with fermented greens.',
+        'gift-basket': 'Every component in the Heritage Gift Basket honors rural Nepali craft — supporting pastoral families, local beekeepers, and paper-making artisans. Ready to gift with zero plastic, each basket arrives with tasting notes from our highland cooperatives.'
+    };
+
+    const descContainer = document.getElementById('productDescription');
+    const paragraphs = [
+        product.longDesc,
+        product.description,
+        extraParagraphs[product.id]
+    ].filter(Boolean);
+
+    descContainer.innerHTML = paragraphs
+        .map(text => `<p>${text}</p>`)
+        .join('');
+
+    // Quantity selector
+    let qty = 1;
+    const qtyValueEl = document.getElementById('qtyValue');
+    document.getElementById('qtyDecrease').addEventListener('click', () => {
+        if (qty > 1) {
+            qty -= 1;
+            qtyValueEl.textContent = qty;
+        }
+    });
+    document.getElementById('qtyIncrease').addEventListener('click', () => {
+        qty += 1;
+        qtyValueEl.textContent = qty;
+    });
+
+    // Add to Cart
+    document.getElementById('addToCartBtn').addEventListener('click', () => {
+        for (let i = 0; i < qty; i++) {
+            Cart.addItem(product);
+        }
+        if (qty > 1) {
+            Cart.showToast(`${qty} × ${product.name} added to cart`);
+        }
+    });
+
+    // Features grid (4 feature cards with icons)
+    const featureIcons = ['🏔️', '🔥', '🌿', '📜'];
+    const featureDescs = [
+        'Sourced directly from high-altitude Himalayan pastures.',
+        'Crafted following time-honored mountain traditions.',
+        'Pure ingredients with uncompromised natural integrity.',
+        'Packaged thoughtfully to preserve freshness and heritage.'
+    ];
+    const featuresGrid = document.getElementById('featuresGrid');
+    featuresGrid.innerHTML = (product.features || []).map((feat, idx) => `
+        <div class="feature-card">
+            <div class="feature-icon" aria-hidden="true">${featureIcons[idx % featureIcons.length]}</div>
+            <h3>${feat}</h3>
+            <p>${featureDescs[idx % featureDescs.length]}</p>
+        </div>
+    `).join('');
+
+    // Nutrition grid (4 nutrition stat cards with animated counters)
+    const nutritionLabels = {
+        protein: 'Protein',
+        fat: 'Healthy Fat',
+        calcium: 'Calcium',
+        moisture: 'Moisture'
+    };
+    const nutritionGrid = document.getElementById('nutritionGrid');
+    const nutritionEntries = Object.entries(product.nutrition || {});
+
+    nutritionGrid.innerHTML = nutritionEntries.map(([key, rawVal]) => {
+        const strVal = String(rawVal).trim();
+        const match = strVal.match(/^([^0-9.-]*)(\d+(?:\.\d+)?)(.*)$/);
+        if (match) {
+            const [, prefix, num, suffix] = match;
+            return `
+                <div class="nutrition-card">
+                    <div class="nutrition-value counter" data-prefix="${prefix}" data-target="${num}" data-suffix="${suffix}">${prefix}0${suffix}</div>
+                    <div class="nutrition-label">${nutritionLabels[key] || key}</div>
+                </div>
+            `;
+        }
+        return `
+            <div class="nutrition-card">
+                <div class="nutrition-value">${strVal}</div>
+                <div class="nutrition-label">${nutritionLabels[key] || key}</div>
+            </div>
+        `;
+    }).join('');
+
+    initCounters('.counter');
+
+    // How to Enjoy
+    const enjoyCopy = {
+        'hard-churpi': 'Place a small piece in your mouth and let it soften slowly. The flavor unfolds over hours.',
+        'soft-churpi': 'Add to curries, soups, or enjoy fresh with pickles and rice.',
+        'gift-basket': 'The perfect gift for food lovers and adventurers.'
+    };
+    document.getElementById('howToEnjoyText').textContent =
+        enjoyCopy[product.id] || 'Savor slowly as part of your daily Himalayan ritual.';
+
+    // Related Products (other 2 products)
+    const relatedProducts = PRODUCTS.filter(p => p.id !== product.id).slice(0, 2);
+    const relatedGrid = document.getElementById('relatedGrid');
+    relatedGrid.innerHTML = relatedProducts.map(item => `
+        <a href="product.html?id=${item.id}" class="related-card">
+            <div class="related-visual" style="overflow:hidden; background: var(--charcoal);">
+                <img src="${item.image}" alt="${item.name}" style="width:100%; height:100%; object-fit:cover; filter:sepia(14%) contrast(1.03); display:block;">
+            </div>
+            <div class="related-body">
+                <div>
+                    <span class="related-tag">${item.tag} &middot; ${item.weight}</span>
+                    <h3>${item.name}</h3>
+                    <p>${item.description}</p>
+                </div>
+                <div class="related-footer">
+                    <span class="related-price">NPR ${item.price}</span>
+                    <span class="related-link">View Product &rarr;</span>
+                </div>
+            </div>
+        </a>
+    `).join('');
+
+    if (typeof initTilt === 'function') {
+        initTilt('.related-card');
+    }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,407 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Privacy Policy — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== PRIVACY POLICY PAGE STYLES ===== */
+        .privacy-hero {
+            padding-top: 4rem;
+            background: var(--charcoal);
+        }
+
+        .privacy-section {
+            background: var(--warm-white);
+            padding: 5rem 2rem 6rem;
+        }
+
+        .privacy-container {
+            max-width: 820px;
+            margin: 0 auto;
+        }
+
+        .privacy-intro {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.1rem;
+            line-height: 1.85;
+            color: var(--bark-light);
+            padding: 2rem 2.25rem;
+            background: var(--parchment);
+            border-left: 3px solid var(--clay);
+            border-radius: 0 12px 12px 0;
+            margin-bottom: 3.5rem;
+        }
+
+        .privacy-toc {
+            background: var(--cream);
+            border: 1px solid var(--sand);
+            border-radius: 14px;
+            padding: 1.75rem 2rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .privacy-toc-title {
+            font-size: 0.7rem;
+            letter-spacing: 0.25rem;
+            text-transform: uppercase;
+            color: var(--sienna);
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .privacy-toc-list {
+            list-style: none;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 0.65rem 1.5rem;
+        }
+
+        .privacy-toc-list a {
+            font-size: 0.9rem;
+            color: var(--bark);
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .privacy-toc-list a:hover {
+            color: var(--terracotta);
+        }
+
+        .privacy-toc-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1rem;
+            color: var(--clay);
+            font-weight: 600;
+        }
+
+        .policy-block {
+            padding: 2.5rem 0;
+            border-bottom: 1px solid var(--sand);
+        }
+
+        .policy-block:last-of-type {
+            border-bottom: none;
+        }
+
+        .policy-header {
+            display: flex;
+            align-items: baseline;
+            gap: 1rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .policy-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--terracotta);
+            line-height: 1;
+        }
+
+        .policy-block h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(1.65rem, 3vw, 2.15rem);
+            font-weight: 500;
+            color: var(--bark);
+            line-height: 1.25;
+        }
+
+        .policy-block p {
+            font-size: 0.98rem;
+            line-height: 1.85;
+            color: var(--smoke);
+            margin-bottom: 1rem;
+        }
+
+        .policy-block p:last-child {
+            margin-bottom: 0;
+        }
+
+        .policy-list {
+            list-style: none;
+            margin: 1rem 0 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .policy-list li {
+            position: relative;
+            padding-left: 1.5rem;
+            font-size: 0.96rem;
+            line-height: 1.75;
+            color: var(--smoke);
+        }
+
+        .policy-list li::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0.65rem;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--clay);
+        }
+
+        .policy-list strong {
+            color: var(--bark);
+            font-weight: 500;
+        }
+
+        .policy-contact-card {
+            margin-top: 2.5rem;
+            padding: 2.5rem;
+            background: var(--parchment);
+            border: 1px solid var(--lokta);
+            border-radius: 16px;
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .policy-contact-info h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: var(--bark);
+            margin-bottom: 0.4rem;
+        }
+
+        .policy-contact-info p {
+            font-size: 0.92rem;
+            color: var(--smoke);
+            line-height: 1.65;
+            max-width: 460px;
+        }
+
+        .policy-email-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.9rem 1.85rem;
+            background: var(--bark);
+            color: var(--cream);
+            border-radius: 50px;
+            font-size: 0.85rem;
+            letter-spacing: 0.08rem;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .policy-email-link:hover {
+            background: var(--clay-dark);
+            transform: translateY(-2px);
+        }
+
+        @media (max-width: 768px) {
+            .privacy-section {
+                padding: 3.5rem 1.5rem 4.5rem;
+            }
+            .privacy-intro {
+                padding: 1.5rem;
+            }
+            .policy-block {
+                padding: 2rem 0;
+            }
+            .policy-contact-card {
+                padding: 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <header class="page-hero privacy-hero">
+        <div class="page-hero-content">
+            <p class="section-label">Transparency &amp; Trust</p>
+            <h1 class="section-title">Privacy Policy</h1>
+            <p class="page-hero-desc">Last updated: November 2026</p>
+        </div>
+    </header>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Privacy Policy</span>
+    </div>
+
+    <section class="privacy-section">
+        <div class="privacy-container">
+
+            <div class="privacy-intro reveal">
+                At CHŪRPI, we believe heritage craftsmanship begins with respect—for the Himalayan communities who make our cheese, the land that sustains them, and the privacy of every person who visits our store. This policy explains clearly what information we collect, why we need it, and how we protect it.
+            </div>
+
+            <div class="privacy-toc reveal">
+                <p class="privacy-toc-title">Contents</p>
+                <ul class="privacy-toc-list">
+                    <li><a href="#information-we-collect"><span class="privacy-toc-num">01</span> Information We Collect</a></li>
+                    <li><a href="#how-we-use"><span class="privacy-toc-num">02</span> How We Use Your Information</a></li>
+                    <li><a href="#cookies"><span class="privacy-toc-num">03</span> Cookies</a></li>
+                    <li><a href="#third-party"><span class="privacy-toc-num">04</span> Third-Party Services</a></li>
+                    <li><a href="#data-security"><span class="privacy-toc-num">05</span> Data Security</a></li>
+                    <li><a href="#your-rights"><span class="privacy-toc-num">06</span> Your Rights</a></li>
+                    <li><a href="#contact-privacy"><span class="privacy-toc-num">07</span> Contact Us</a></li>
+                </ul>
+            </div>
+
+            <article id="information-we-collect" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">01</span>
+                    <h2>Information We Collect</h2>
+                </div>
+                <p>We collect only the personal details necessary to fulfill your orders and respond to your inquiries. When you place an order or reach out to us, you may provide:</p>
+                <ul class="policy-list">
+                    <li><strong>Full Name:</strong> To address your order, personalize customer support, and ensure accurate delivery.</li>
+                    <li><strong>Email Address:</strong> To send order confirmations, shipping updates, responses to your messages, and—only if you opt in—occasional harvest or product newsletters.</li>
+                    <li><strong>Shipping Address:</strong> To pack and dispatch your Chūrpi order directly to your door.</li>
+                </ul>
+                <p>We do not sell, rent, or trade your personal information to marketers or data brokers.</p>
+            </article>
+
+            <article id="how-we-use" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">02</span>
+                    <h2>How We Use Your Information</h2>
+                </div>
+                <p>Every piece of information you share with CHŪRPI serves a clear, direct purpose:</p>
+                <ul class="policy-list">
+                    <li><strong>Order Processing:</strong> Confirming your purchase, verifying payment status, and preparing your items for dispatch.</li>
+                    <li><strong>Shipping &amp; Delivery:</strong> Coordinating with our shipping partners and providing you with tracking updates until your parcel arrives.</li>
+                    <li><strong>Customer Support:</strong> Answering questions about our products, wholesale inquiries, or existing orders.</li>
+                    <li><strong>Newsletters with Consent:</strong> Sending stories from our Himalayan dairy cooperatives and new batch announcements only when you have explicitly chosen to subscribe. You may unsubscribe at any time with a single click.</li>
+                </ul>
+            </article>
+
+            <article id="cookies" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">03</span>
+                    <h2>Cookies</h2>
+                </div>
+                <p>We keep our website intentionally minimal and respectful of your browsing privacy. CHŪRPI uses only essential, functional storage and cookies required for the storefront to work properly—such as remembering the items you place in your shopping cart and preserving basic session preferences.</p>
+                <p>We do not use invasive cross-site advertising trackers, behavioral profiling cookies, or third-party ad networks.</p>
+            </article>
+
+            <article id="third-party" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">04</span>
+                    <h2>Third-Party Services</h2>
+                </div>
+                <p>To deliver your order reliably and securely, we share only the minimum required information with trusted service providers:</p>
+                <ul class="policy-list">
+                    <li><strong>Payment Processors:</strong> All card and digital payments are handled by PCI-compliant payment processors using encrypted connections. CHŪRPI never stores your full payment card number on our servers.</li>
+                    <li><strong>Shipping Carriers:</strong> Your name, shipping address, and contact email are shared with our fulfillment and courier partners solely to transport and deliver your package.</li>
+                </ul>
+                <p>These partners are authorized to use your information only as needed to provide these essential services on our behalf.</p>
+            </article>
+
+            <article id="data-security" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">05</span>
+                    <h2>Data Security</h2>
+                </div>
+                <p>We take the protection of your personal information seriously. Our website uses encrypted HTTPS connections to safeguard data in transit, and access to customer records is strictly limited to authorized personnel who require it to fulfill orders or provide support.</p>
+                <p>We retain your order records only as long as necessary to provide our services, resolve disputes, and meet legal or accounting obligations.</p>
+            </article>
+
+            <article id="your-rights" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">06</span>
+                    <h2>Your Rights</h2>
+                </div>
+                <p>You remain in control of your personal data. Regardless of where you reside, you have the right to:</p>
+                <ul class="policy-list">
+                    <li><strong>Access:</strong> Request a copy of the personal information we hold about you.</li>
+                    <li><strong>Correction:</strong> Ask us to update or correct any inaccurate or incomplete details.</li>
+                    <li><strong>Deletion:</strong> Request that we delete your personal data from our records, subject to any legal obligations requiring brief retention of transaction receipts.</li>
+                    <li><strong>Withdraw Consent:</strong> Opt out of newsletter communications at any time without affecting your ability to shop with us.</li>
+                </ul>
+                <p>To exercise any of these rights, simply write to us and we will respond promptly.</p>
+            </article>
+
+            <article id="contact-privacy" class="policy-block reveal">
+                <div class="policy-header">
+                    <span class="policy-num">07</span>
+                    <h2>Contact</h2>
+                </div>
+                <p>If you have questions about this Privacy Policy, how your data is handled, or wish to make a request regarding your personal information, please reach out directly to our privacy team.</p>
+
+                <div class="policy-contact-card">
+                    <div class="policy-contact-info">
+                        <h3>Privacy Inquiries</h3>
+                        <p>Reach our team directly for data access, correction, or deletion requests.</p>
+                    </div>
+                    <a href="mailto:privacy@churpi.com" class="policy-email-link">privacy@churpi.com</a>
+                </div>
+            </article>
+
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

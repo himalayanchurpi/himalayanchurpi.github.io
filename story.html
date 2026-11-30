@@ -1,0 +1,416 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Story — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .story-hero {
+            background: url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?w=2400&auto=format&fit=crop') center/cover no-repeat;
+        }
+        .origin-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 0.9fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .origin-text p {
+            font-size: 1.05rem;
+            line-height: 2;
+            color: var(--smoke);
+            margin-bottom: 1.5rem;
+        }
+        .origin-highlight {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            color: var(--sienna);
+        }
+        .origin-cards {
+            position: relative;
+            height: 460px;
+        }
+        .origin-card {
+            position: absolute;
+            border-radius: 16px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 50px rgba(44,36,32,0.12);
+            transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        .origin-card:hover { transform: translateY(-8px) scale(1.02); }
+        .origin-card-1 {
+            width: 300px; height: 340px; top: 0; left: 0;
+            background:
+                linear-gradient(180deg, rgba(44,36,32,0.22) 0%, rgba(44,36,32,0.78) 100%),
+                url('https://images.unsplash.com/photo-1544735716-392fe2489ffa?fm=jpg&q=80&w=1200&auto=format&fit=crop') center/cover no-repeat;
+            color: var(--cream);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            border: 1px solid rgba(212,168,67,0.28);
+        }
+        .origin-card-2 {
+            width: 270px; height: 300px; bottom: 0; right: 0;
+            background:
+                linear-gradient(180deg, rgba(44,36,32,0.2) 0%, rgba(26,20,16,0.84) 100%),
+                url('images/hard-churpi.jpg') center/cover no-repeat;
+            color: var(--cream);
+            display: flex; flex-direction: column; justify-content: flex-end;
+            border: 1px solid rgba(212,168,67,0.28);
+        }
+        .origin-card-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            line-height: 1;
+        }
+        .origin-card-label {
+            font-size: 0.75rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            opacity: 0.8;
+        }
+
+        /* Timeline */
+        .timeline-section {
+            background: var(--charcoal);
+            color: var(--cream);
+            position: relative;
+            isolation: isolate;
+            overflow: hidden;
+        }
+        .timeline-section::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 1000' preserveAspectRatio='xMidYMid slice'%3E%3Cg fill='none' stroke='%23E8D5B7' stroke-linecap='round' stroke-linejoin='round'%3E%3C!-- Ancient Times: Peaks & Yak --%3E%3Cpath d='M780,180 L850,95 L915,155 L990,72 L1075,165 L1150,110' stroke-width='1.5'/%3E%3Cpath d='M860,230 C878,215 918,215 938,228 C948,236 954,250 950,262 L938,262 L934,282 M920,262 L918,282 M882,262 L880,282 M866,260 L862,282 M860,230 C845,235 836,248 832,262 C828,272 838,276 846,270 M838,246 C828,238 824,226 832,220' stroke='%23D4A843' stroke-width='1.8'/%3E%3C!-- 15th Century: Caravan Passes & Churpi Bars --%3E%3Cpath d='M40,410 Q140,360 240,420 T440,390' stroke-width='1.3' stroke-dasharray='6 6'/%3E%3Cpath d='M80,385 L125,335 L175,385 M145,385 L195,320 L250,385' stroke-width='1.4'/%3E%3Crect x='920' y='370' width='48' height='22' rx='3' stroke='%23D4A843' stroke-width='1.5'/%3E%3Crect x='932' y='344' width='48' height='22' rx='3' stroke='%23D4A843' stroke-width='1.5'/%3E%3C!-- 19th Century: Explorer Journal, Quill & Compass --%3E%3Cpath d='M840,580 L920,570 L920,660 L840,670 Z M920,570 L1000,580 L1000,670 L920,660' stroke-width='1.5'/%3E%3Cpath d='M856,596 L904,590 M856,614 L904,608 M856,632 L904,626 M936,592 L984,598 M936,610 L984,616' stroke-width='1.1'/%3E%3Ccircle cx='170' cy='615' r='34' stroke='%23D4A843' stroke-width='1.4'/%3E%3Cpath d='M170,575 L176,609 L210,615 L176,621 L170,655 L164,621 L130,615 L164,609 Z' stroke='%23D4A843' stroke-width='1.2'/%3E%3C!-- Modern Day: Lokta Wrap & Tin Basket --%3E%3Cpath d='M870,835 C870,805 940,805 940,835' stroke='%23D4A843' stroke-width='1.6'/%3E%3Crect x='855' y='835' width='100' height='62' rx='8' stroke='%23D4A843' stroke-width='1.6'/%3E%3Cpath d='M875,835 V897 M895,835 V897 M915,835 V897 M935,835 V897 M855,855 H955 M855,876 H955' stroke-width='1'/%3E%3Crect x='115' y='820' width='88' height='68' rx='4' stroke-width='1.4'/%3E%3Ccircle cx='159' cy='854' r='14' stroke='%23D4A843' stroke-width='1.2'/%3E%3C/g%3E%3C/svg%3E") center center / cover no-repeat;
+            opacity: 0.10;
+            pointer-events: none;
+            z-index: 0;
+        }
+        .timeline-section .section-pad { position: relative; z-index: 1; }
+        .timeline-section .section-title { color: var(--cream); }
+        .timeline-section .section-label { color: var(--gold-accent); }
+        .heritage-timeline {
+            position: relative;
+            max-width: 900px;
+            margin: 4rem auto 0;
+            padding-left: 3rem;
+            border-left: 2px solid rgba(212, 168, 67, 0.3);
+        }
+        .timeline-node {
+            position: relative;
+            margin-bottom: 4rem;
+            padding: 2rem 2.5rem;
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(212, 168, 67, 0.15);
+            border-radius: 16px;
+            transition: all 0.4s ease;
+        }
+        .timeline-node:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: var(--gold-accent);
+            transform: translateX(8px);
+        }
+        .timeline-node::before {
+            content: '';
+            position: absolute;
+            left: -3.55rem;
+            top: 2.4rem;
+            width: 14px;
+            height: 14px;
+            border-radius: 50%;
+            background: var(--gold-accent);
+            box-shadow: 0 0 0 6px rgba(212, 168, 67, 0.15);
+        }
+        .timeline-era {
+            font-size: 0.7rem;
+            letter-spacing: 0.3rem;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+            margin-bottom: 0.6rem;
+        }
+        .timeline-node h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.9rem;
+            font-weight: 400;
+            color: var(--sand);
+            margin-bottom: 0.8rem;
+        }
+        .timeline-node p {
+            color: var(--stone);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+
+        /* Promise & Founders */
+        .promise-section { background: var(--cream); }
+        .promise-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .promise-card {
+            background: var(--warm-white);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(139, 105, 20, 0.1);
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+        .promise-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 45px rgba(44,36,32,0.08);
+        }
+        .promise-icon { font-size: 2.5rem; margin-bottom: 1.2rem; }
+        .promise-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--bark);
+            margin-bottom: 0.8rem;
+        }
+        .promise-card p { color: var(--smoke); line-height: 1.7; font-size: 0.92rem; }
+
+        .founders-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        .founder-card {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            background: var(--cream);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(139, 105, 20, 0.1);
+        }
+        .founder-avatar {
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--bark), var(--sienna));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            flex-shrink: 0;
+        }
+        .founder-card h4 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.6rem;
+            color: var(--bark);
+        }
+        .founder-role {
+            font-size: 0.75rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            margin-bottom: 0.8rem;
+        }
+        .founder-card p { color: var(--smoke); font-size: 0.9rem; line-height: 1.7; }
+
+        .story-cta {
+            background: linear-gradient(135deg, var(--sand) 0%, var(--lokta) 100%);
+            text-align: center;
+        }
+
+        @media (max-width: 1024px) {
+            .origin-grid, .promise-grid, .founders-grid { grid-template-columns: 1fr; }
+            .origin-cards { height: 380px; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <section class="page-hero story-hero">
+        <div class="page-hero-content">
+            <p class="section-label">Our Heritage</p>
+            <h1 class="section-title">Our Story</h1>
+            <p class="page-hero-desc">A Heritage Carved in Stone &amp; Smoke</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <strong>Our Story</strong>
+    </div>
+
+    <section class="section-pad">
+        <div class="origin-grid">
+            <div class="origin-text reveal-left">
+                <span class="section-label">Highland Origins</span>
+                <h2 class="section-title">Born in the Himalayas</h2>
+                <p>Above the tree line, where the air thins and the wind carries the scent of juniper and snow, <span class="origin-highlight">Chūrpi</span> was born out of necessity and reverence. For generations, yak and chauri herders in Solukhumbu, Ilam, and Mustang needed a food that could survive brutal winters without spoiling.</p>
+                <p>By skimming fresh high-altitude milk, pressing the curds beneath river stones, and hanging the bars over wood-burning kitchen hearths for months, mountain families created one of the <span class="origin-highlight">hardest, most nutrient-dense cheeses on Earth</span>.</p>
+                <p>A single piece slips into a trekker's pocket and slowly softens over hours on the tongue, releasing roasted, earthy notes and enduring mountain energy.</p>
+            </div>
+            <div class="origin-cards reveal-right">
+                <div class="origin-card origin-card-1">
+                    <div>
+                        <div class="origin-card-num">10,000+</div>
+                        <div class="origin-card-label">Feet Grazing Altitude</div>
+                    </div>
+                </div>
+                <div class="origin-card origin-card-2">
+                    <div>
+                        <div class="origin-card-num">90+</div>
+                        <div class="origin-card-label">Days of Hearth Curing</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="timeline-section">
+        <div class="section-pad">
+            <div style="text-align: center;">
+                <span class="section-label">Through the Centuries</span>
+                <h2 class="section-title">A Living Timeline</h2>
+            </div>
+            <div class="heritage-timeline stagger-children">
+                <div class="timeline-node">
+                    <div class="timeline-era">Ancient Times</div>
+                    <h3>Born in Highland Pastures</h3>
+                    <p>Tibetan and Nepali nomadic herders discover that slow-dried, smoke-cured yak curds can be preserved for years without salt or refrigeration, becoming a sacred staple for high-pass journeys.</p>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-era">15th Century</div>
+                    <h3>Caravans Across the Passes</h3>
+                    <p>Salt and wool caravans carry bars of hardened churpi along ancient trans-Himalayan trade routes from Mustang and Khumbu into the Kathmandu Valley, Sikkim, and Bhutan.</p>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-era">19th Century</div>
+                    <h3>The World Takes Notice</h3>
+                    <p>Early Himalayan explorers and botanists document churpi in travel journals as "the hardest cheese in the world," marveling at its stone-like endurance and pure protein strength.</p>
+                </div>
+                <div class="timeline-node">
+                    <div class="timeline-era">Modern Day</div>
+                    <h3>CHŪRPI Brings Heritage Home</h3>
+                    <p>Partnering directly with over 50 Nepali herding families and Lokta paper cooperatives, CHŪRPI shares authentic, human-grade artisanal churpi wrapped in handmade Lokta paper and tin baskets.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="promise-section">
+        <div class="section-pad">
+            <div style="text-align: center;">
+                <span class="section-label">Our Philosophy</span>
+                <h2 class="section-title">Our Promise</h2>
+            </div>
+            <div class="promise-grid stagger-children">
+                <div class="promise-card">
+                    <div class="promise-icon">🕰️</div>
+                    <h3>Unrushed Tradition</h3>
+                    <p>We never force-dry with industrial ovens. Every block rests above natural hardwood embers until moisture drops below 10%.</p>
+                </div>
+                <div class="promise-card">
+                    <div class="promise-icon">🌿</div>
+                    <h3>Pure &amp; Unadulterated</h3>
+                    <p>Only free-range yak and chauri milk, natural whey or citrus acidifier, and mountain hearth smoke. Zero additives.</p>
+                </div>
+                <div class="promise-card">
+                    <div class="promise-icon">🤝</div>
+                    <h3>Mountain Solidarity</h3>
+                    <p>Every purchase pays above-market direct-trade prices to rural herding households and women-led Lokta paper artisans.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">The Keepers</span>
+            <h2 class="section-title">Rooted in the Highlands</h2>
+        </div>
+        <div class="founders-grid stagger-children">
+            <div class="founder-card">
+                <div class="founder-avatar" style="overflow:hidden; padding:0;">
+                    <img src="images/dawa.jpeg" alt="Ang Dawa Sherpa" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;">
+                </div>
+                <div>
+                    <h4>Ang Dawa Sherpa</h4>
+                    <div class="founder-role">Co-Founder &amp; Highland Liaison</div>
+                    <p>Raised in the foothills of Solukhumbu, Ang Dawa spent summers with herding uncles learning how wood smoke and patience turn fresh curd into stone-hard sustenance.</p>
+                </div>
+            </div>
+            <div class="founder-card">
+                <div class="founder-avatar" style="overflow:hidden; padding:0;">
+                    <img src="images/sonu.jpg" alt="Sonu Thapa" style="width:100%; height:100%; object-fit:cover; object-position:center top; display:block;">
+                </div>
+                <div>
+                    <h4>Sonu Thapa</h4>
+                    <div class="founder-role">Co-Founder &amp; Craft Director</div>
+                    <p>A lifelong advocate for Nepali artisan cooperatives, Sonu designed our signature Lokta paper wrap and hand-woven tin basket presentation.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="story-cta">
+        <div class="section-pad">
+            <span class="section-label">Experience the Craft</span>
+            <h2 class="section-title reveal">Taste the Heritage</h2>
+            <p style="color: var(--smoke); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.8;">Explore our classic Hard Churpi blocks, fresh Soft Churpi, and Lokta-wrapped Heritage Gift Baskets.</p>
+            <a href="products.html" class="btn btn-primary reveal">Explore Collection →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

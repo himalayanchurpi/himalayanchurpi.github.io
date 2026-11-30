@@ -1,0 +1,682 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Farmers — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== FARMERS PAGE STYLES (Earth-tone palette only) ===== */
+
+        .farmers-hero {
+            background-image: url('https://images.unsplash.com/photo-1570459027562-4a916cc6113f?w=2400&auto=format&fit=crop');
+            background-size: cover;
+            background-position: center;
+            background-color: var(--charcoal);
+            padding-top: 5rem;
+        }
+
+        /* Intro Section */
+        .intro-section {
+            background: var(--warm-white);
+        }
+        .intro-grid {
+            display: grid;
+            grid-template-columns: 1.15fr 1fr;
+            gap: 4.5rem;
+            align-items: center;
+        }
+        .intro-lead {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.18rem;
+            line-height: 1.9;
+            color: var(--bark);
+            margin-bottom: 1.5rem;
+        }
+        .intro-body {
+            font-size: 0.98rem;
+            line-height: 1.85;
+            color: var(--smoke);
+            margin-bottom: 1.25rem;
+        }
+        .pillars-stack {
+            display: grid;
+            gap: 1.25rem;
+        }
+        .pillar-box {
+            background: var(--parchment);
+            border: 1px solid var(--sand);
+            border-left: 3px solid var(--terracotta);
+            border-radius: 14px;
+            padding: 1.5rem 1.75rem;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.4s ease;
+        }
+        .pillar-box:hover {
+            transform: translateX(6px);
+            box-shadow: 0 12px 30px color-mix(in srgb, var(--bark) 10%, transparent);
+        }
+        .pillar-box h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--bark);
+            margin-bottom: 0.4rem;
+        }
+        .pillar-box p {
+            font-size: 0.9rem;
+            line-height: 1.7;
+            color: var(--smoke);
+        }
+
+        /* Farmer Profiles Section */
+        .profiles-section {
+            background: var(--cream);
+        }
+        .section-header-center {
+            text-align: center;
+            max-width: 720px;
+            margin: 0 auto 4rem;
+        }
+        .section-header-center p {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.02rem;
+            line-height: 1.8;
+            color: var(--smoke);
+        }
+        .farmers-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 2.25rem;
+        }
+        .farmer-card {
+            background: var(--warm-white);
+            border: 1px solid var(--sand);
+            border-radius: 20px;
+            padding: 2.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+            transition: all 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+        .farmer-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 2.5rem;
+            right: 2.5rem;
+            height: 3px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold-accent), var(--clay));
+            border-radius: 0 0 4px 4px;
+        }
+        .farmer-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 22px 48px color-mix(in srgb, var(--bark) 12%, transparent);
+        }
+        .farmer-top {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+        .farmer-avatar {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            flex-shrink: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 3px solid var(--warm-white);
+            box-shadow: 0 8px 24px color-mix(in srgb, var(--bark) 16%, transparent);
+        }
+        .avatar-clay {
+            background: linear-gradient(135deg, var(--clay) 0%, var(--terracotta) 100%);
+        }
+        .avatar-forest {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--forest-light) 100%);
+        }
+        .avatar-sienna {
+            background: linear-gradient(135deg, var(--sienna) 0%, var(--ochre) 100%);
+        }
+        .avatar-bark {
+            background: linear-gradient(135deg, var(--bark) 0%, var(--gold-accent) 100%);
+        }
+        .farmer-meta h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.85rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            line-height: 1.15;
+            margin-bottom: 0.35rem;
+        }
+        .farmer-region {
+            font-size: 0.8rem;
+            letter-spacing: 0.14rem;
+            text-transform: uppercase;
+            color: var(--sienna);
+            font-weight: 500;
+            margin-bottom: 0.45rem;
+        }
+        .farmer-exp {
+            display: inline-block;
+            font-size: 0.75rem;
+            color: var(--bark);
+            background: var(--parchment);
+            border: 1px solid var(--lokta);
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+        }
+        .farmer-quote {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            color: var(--bark);
+            padding: 1.25rem 1.5rem;
+            background: var(--parchment);
+            border-left: 3px solid var(--gold-accent);
+            border-radius: 0 12px 12px 0;
+        }
+        .farmer-note {
+            font-size: 0.88rem;
+            line-height: 1.7;
+            color: var(--smoke);
+        }
+
+        /* Day in the Life Timeline Section */
+        .timeline-section {
+            background: var(--parchment);
+        }
+        .day-timeline {
+            position: relative;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .day-timeline::before {
+            content: '';
+            position: absolute;
+            top: 44px;
+            left: 10%;
+            right: 10%;
+            height: 2px;
+            background: linear-gradient(90deg, var(--terracotta), var(--gold-accent), var(--forest));
+            z-index: 0;
+        }
+        .timeline-step {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .timeline-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: var(--warm-white);
+            border: 2px solid var(--clay);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.1rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 10px 28px color-mix(in srgb, var(--bark) 10%, transparent);
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s;
+        }
+        .timeline-step:hover .timeline-icon {
+            transform: scale(1.08);
+            border-color: var(--terracotta);
+        }
+        .timeline-card {
+            background: var(--warm-white);
+            border: 1px solid var(--sand);
+            border-radius: 16px;
+            padding: 1.75rem 1.4rem;
+            width: 100%;
+            flex: 1;
+        }
+        .timeline-time {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            color: var(--terracotta);
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.55rem;
+            font-weight: 500;
+            color: var(--charcoal);
+            margin-bottom: 0.75rem;
+        }
+        .timeline-card p {
+            font-size: 0.88rem;
+            line-height: 1.75;
+            color: var(--smoke);
+        }
+
+        /* Community Impact Section */
+        .impact-section {
+            background: var(--bark);
+            color: var(--cream);
+        }
+        .impact-section .section-label {
+            color: var(--gold-accent);
+        }
+        .impact-section .section-title {
+            color: var(--cream);
+        }
+        .impact-section .section-header-center p {
+            color: var(--sand);
+        }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+        }
+        .impact-card {
+            background: var(--charcoal);
+            border: 1px solid var(--bark-light);
+            border-radius: 18px;
+            padding: 2.5rem 1.75rem;
+            text-align: center;
+            transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.4s;
+        }
+        .impact-card:hover {
+            transform: translateY(-6px);
+            border-color: var(--gold-accent);
+        }
+        .impact-number {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.8rem, 4.5vw, 4rem);
+            font-weight: 400;
+            color: var(--gold-accent);
+            line-height: 1;
+            margin-bottom: 0.75rem;
+        }
+        .impact-label {
+            font-size: 0.85rem;
+            letter-spacing: 0.14rem;
+            text-transform: uppercase;
+            color: var(--cream);
+            font-weight: 500;
+            margin-bottom: 0.6rem;
+        }
+        .impact-sub {
+            font-size: 0.84rem;
+            line-height: 1.65;
+            color: var(--stone);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(135deg, var(--forest) 0%, var(--charcoal) 100%);
+            color: var(--cream);
+            text-align: center;
+        }
+        .cta-box {
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .cta-box .section-label {
+            color: var(--gold-accent);
+        }
+        .cta-box .section-title {
+            color: var(--cream);
+            margin-bottom: 1.25rem;
+        }
+        .cta-box p {
+            font-family: 'Noto Serif', serif;
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: var(--sand);
+            margin-bottom: 2.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .intro-grid {
+                grid-template-columns: 1fr;
+                gap: 3rem;
+            }
+            .farmers-grid {
+                grid-template-columns: 1fr;
+            }
+            .day-timeline {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .day-timeline::before {
+                display: none;
+            }
+            .impact-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+        @media (max-width: 640px) {
+            .farmer-card {
+                padding: 1.75rem;
+            }
+            .farmer-top {
+                flex-direction: column;
+                text-align: center;
+            }
+            .day-timeline {
+                grid-template-columns: 1fr;
+            }
+            .impact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+
+    <!-- 1. PAGE HERO -->
+    <section class="page-hero farmers-hero">
+        <div class="page-hero-content">
+            <p class="section-label">Highland Stewards</p>
+            <h1 class="section-title">Our Farmers</h1>
+            <p class="page-hero-desc">The hands behind every piece of churpi</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Our Farmers</span>
+    </div>
+
+    <!-- 2. INTRO SECTION -->
+    <section class="intro-section">
+        <div class="section-pad">
+            <div class="intro-grid">
+                <div class="reveal-left">
+                    <p class="section-label">Direct-Trade Partnership</p>
+                    <h2 class="section-title">We work directly with 50+ herding families across the highlands of Nepal</h2>
+                    <p class="intro-lead">
+                        Above 3,000 meters, where alpine meadows meet glacial winds, pastoral families have guarded the craft of yak and chauri milk churpi for generations.
+                    </p>
+                    <p class="intro-body">
+                        Traditional supply chains often leave mountain herders at the mercy of seasonal middlemen, receiving unpredictable rates months after harvest. Chūrpi replaces that model with direct, long-term village partnerships — buying straight from family hearths at transparent, pre-agreed prices.
+                    </p>
+                    <p class="intro-body">
+                        Every batch is stamped with its valley of origin and paid for upon collection, paired with ongoing community investment in solar drying sheds, veterinary care for herds, and local school scholarships.
+                    </p>
+                </div>
+
+                <div class="pillars-stack stagger-children">
+                    <div class="pillar-box">
+                        <h3>Direct-Trade Collection</h3>
+                        <p>Zero brokers or auction intermediaries. Our field cooperatives collect cured blocks directly from mountain settlements on reliable seasonal schedules.</p>
+                    </div>
+                    <div class="pillar-box">
+                        <h3>Fair, Living Highland Wages</h3>
+                        <p>Every family receives a 30% premium above regional wholesale prices, ensuring artisanal patience is rewarded over rushed volume.</p>
+                    </div>
+                    <div class="pillar-box">
+                        <h3>Reinvested in Village Futures</h3>
+                        <p>A dedicated share of every order funds shared community smoke-houses, clean water filters, and tuition support for herding children.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. FARMER PROFILES -->
+    <section class="profiles-section">
+        <div class="section-pad">
+            <div class="section-header-center reveal">
+                <p class="section-label">Meet the Artisans</p>
+                <h2 class="section-title">Voices from the High Pastures</h2>
+                <p>Each wheel and block carries the quiet discipline of the family that churned, pressed, and smoked it over cedar and rhododendron embers.</p>
+            </div>
+
+            <div class="farmers-grid stagger-children">
+                <article class="farmer-card">
+                    <div class="farmer-top">
+                        <div class="farmer-avatar avatar-clay" aria-hidden="true">👨‍🌾</div>
+                        <div class="farmer-meta">
+                            <h3>Dawa Sherpa</h3>
+                            <p class="farmer-region">Solukhumbu · 4,100m</p>
+                            <span class="farmer-exp">28 Years of Experience</span>
+                        </div>
+                    </div>
+                    <blockquote class="farmer-quote">
+                        “My grandfather taught me to read the smoke. The cheese tells you when it is ready.”
+                    </blockquote>
+                    <p class="farmer-note">
+                        Herding a family nak and yak fold near Namche’s upper pastures, Dawa oversees slow three-month smoke-curing racks built from local stone and pine.
+                    </p>
+                </article>
+
+                <article class="farmer-card">
+                    <div class="farmer-top">
+                        <div class="farmer-avatar avatar-forest" aria-hidden="true">👩‍🌾</div>
+                        <div class="farmer-meta">
+                            <h3>Pema Tamang</h3>
+                            <p class="farmer-region">Langtang Valley · 3,850m</p>
+                            <span class="farmer-exp">19 Years of Experience</span>
+                        </div>
+                    </div>
+                    <blockquote class="farmer-quote">
+                        “Every dawn milking is a quiet promise to the pastures and to the families who share our table.”
+                    </blockquote>
+                    <p class="farmer-note">
+                        Pema leads a twelve-family women’s dairy collective in Langtang, blending morning chauri milk with centuries-old wooden churning rhythms.
+                    </p>
+                </article>
+
+                <article class="farmer-card">
+                    <div class="farmer-top">
+                        <div class="farmer-avatar avatar-sienna" aria-hidden="true">👨‍🌾</div>
+                        <div class="farmer-meta">
+                            <h3>Tenzing Gurung</h3>
+                            <p class="farmer-region">Mustang Highlands · 3,900m</p>
+                            <span class="farmer-exp">34 Years of Experience</span>
+                        </div>
+                    </div>
+                    <blockquote class="farmer-quote">
+                        “Stone-pressed patience cannot be rushed. What the mountain gives slowly, it gives with strength.”
+                    </blockquote>
+                    <p class="farmer-note">
+                        In the arid winds of Upper Mustang, Tenzing balances crisp mountain air drying with hand-carved river stones to achieve our densest hard churpi.
+                    </p>
+                </article>
+
+                <article class="farmer-card">
+                    <div class="farmer-top">
+                        <div class="farmer-avatar avatar-bark" aria-hidden="true">👩‍🌾</div>
+                        <div class="farmer-meta">
+                            <h3>Maya Rai</h3>
+                            <p class="farmer-region">Ilam &amp; Panchthar · 2,600m</p>
+                            <span class="farmer-exp">15 Years of Experience</span>
+                        </div>
+                    </div>
+                    <blockquote class="farmer-quote">
+                        “Working directly with Chūrpi means my daughters stay in school while our heritage stays alive.”
+                    </blockquote>
+                    <p class="farmer-note">
+                        Maya specializes in fresh morning curds and wrapped Lokta-paper batches, mentoring younger herders across eastern Nepal’s misty ridges.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. A DAY IN THE LIFE -->
+    <section class="timeline-section">
+        <div class="section-pad">
+            <div class="section-header-center reveal">
+                <p class="section-label">From First Light to Hearth</p>
+                <h2 class="section-title">A Day in the Life</h2>
+                <p>No clocks dictate the harvest — only temperature, mountain light, and the steady rhythm of milk, fire, and stone.</p>
+            </div>
+
+            <div class="day-timeline stagger-children">
+                <div class="timeline-step">
+                    <div class="timeline-icon" aria-hidden="true">🌅</div>
+                    <div class="timeline-card">
+                        <span class="timeline-time">05:00 AM · Dawn</span>
+                        <h3>Dawn Milking</h3>
+                        <p>Before sunrise breaks over the ridges, herders gather fresh, mineral-rich yak and chauri milk while the alpine air is crisp and cool.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="timeline-icon" aria-hidden="true">🔥</div>
+                    <div class="timeline-card">
+                        <span class="timeline-time">08:30 AM · Morning</span>
+                        <h3>Morning Boiling</h3>
+                        <p>Skimmed milk is churned in tall wooden vessels, then gently heated over hearth fires until tender curds separate cleanly from golden whey.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="timeline-icon" aria-hidden="true">🪨</div>
+                    <div class="timeline-card">
+                        <span class="timeline-time">01:00 PM · Afternoon</span>
+                        <h3>Afternoon Pressing</h3>
+                        <p>Warm curds are bundled in breathable cotton cloth and weighted beneath heavy mountain stones to expel every last drop of moisture.</p>
+                    </div>
+                </div>
+
+                <div class="timeline-step">
+                    <div class="timeline-icon" aria-hidden="true">💨</div>
+                    <div class="timeline-card">
+                        <span class="timeline-time">06:30 PM · Evening</span>
+                        <h3>Evening Smoke-Tending</h3>
+                        <p>Cut blocks are strung above slow-smoldering embers and rotated by hand each evening, building their amber crust and deep smoky aroma.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. COMMUNITY IMPACT -->
+    <section class="impact-section">
+        <div class="section-pad">
+            <div class="section-header-center reveal">
+                <p class="section-label">Measurable Commitment</p>
+                <h2 class="section-title">Community Impact</h2>
+                <p>When traditional craft is valued honestly, highland villages thrive without leaving their ancestral pastures.</p>
+            </div>
+
+            <div class="impact-grid stagger-children">
+                <div class="impact-card">
+                    <div class="impact-number" data-target="50" data-suffix="+">50+</div>
+                    <div class="impact-label">Families Supported</div>
+                    <p class="impact-sub">Direct seasonal contracts with independent herding households across Nepal’s high valleys.</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-number" data-target="15">15</div>
+                    <div class="impact-label">Villages Connected</div>
+                    <p class="impact-sub">Remote mountain settlements linked to fair-trade collection routes from Solukhumbu to Mustang.</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-number" data-target="30" data-suffix="%">30%</div>
+                    <div class="impact-label">Premium Above Market Rate</div>
+                    <p class="impact-sub">Guaranteed harvest pricing paid promptly on delivery, shielding families from market swings.</p>
+                </div>
+
+                <div class="impact-card">
+                    <div class="impact-number" data-target="100" data-suffix="%">100%</div>
+                    <div class="impact-label">Children in School</div>
+                    <p class="impact-sub">Every partner family receives annual education stipends for books, uniforms, and village schooling.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. CTA -->
+    <section class="cta-section">
+        <div class="section-pad">
+            <div class="cta-box reveal">
+                <p class="section-label">From Their Hearths to Yours</p>
+                <h2 class="section-title">Taste Their Craft</h2>
+                <p>
+                    Every piece of Chūrpi is shaped by mountain air, patient hands, and centuries of Himalayan stewardship. Explore our small-batch harvest and support the families who keep this tradition alive.
+                </p>
+                <a href="products.html" class="btn btn-gold">Explore Our Products &rarr;</a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+<script>
+    if (typeof initTilt === 'function') {
+        initTilt('.farmer-card');
+    }
+    if (typeof initCounters === 'function') {
+        initCounters('.impact-number');
+    }
+</script>
+</body>
+</html>

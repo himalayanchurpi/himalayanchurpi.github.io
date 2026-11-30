@@ -1,0 +1,397 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shipping — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* ===== SHIPPING PAGE STYLES (Earth Tone Variables Only) ===== */
+        .shipping-hero {
+            background:
+                radial-gradient(circle at 20% 25%, color-mix(in srgb, var(--gold-accent) 18%, transparent) 0%, transparent 55%),
+                radial-gradient(circle at 80% 75%, color-mix(in srgb, var(--terracotta) 22%, transparent) 0%, transparent 55%),
+                linear-gradient(135deg, var(--charcoal) 0%, var(--bark) 52%, var(--sienna) 100%);
+            padding-top: 5rem;
+        }
+        .shipping-hero::after {
+            background: linear-gradient(
+                to bottom,
+                color-mix(in srgb, var(--charcoal) 25%, transparent),
+                color-mix(in srgb, var(--charcoal) 72%, transparent)
+            );
+        }
+
+        .shipping-intro {
+            max-width: 680px;
+            color: var(--smoke);
+            font-size: 1.05rem;
+            line-height: 1.85;
+            margin-bottom: 3rem;
+        }
+
+        /* Zones Table */
+        .shipping-zones-section {
+            background: var(--warm-white);
+        }
+        .zones-card {
+            background: var(--parchment);
+            border: 1px solid color-mix(in srgb, var(--clay) 18%, transparent);
+            border-radius: 16px;
+            overflow: hidden;
+        }
+        .zones-card:hover {
+            transform: none;
+            box-shadow: 0 20px 50px color-mix(in srgb, var(--charcoal) 8%, transparent);
+        }
+        .zones-table-wrap {
+            width: 100%;
+            overflow-x: auto;
+        }
+        .zones-table {
+            width: 100%;
+            border-collapse: collapse;
+            text-align: left;
+        }
+        .zones-table thead {
+            background: var(--bark);
+            color: var(--cream);
+        }
+        .zones-table th {
+            padding: 1.25rem 2rem;
+            font-size: 0.72rem;
+            font-weight: 500;
+            letter-spacing: 0.2rem;
+            text-transform: uppercase;
+            color: var(--sand);
+        }
+        .zones-table td {
+            padding: 1.5rem 2rem;
+            border-bottom: 1px solid color-mix(in srgb, var(--lokta) 60%, transparent);
+            color: var(--charcoal);
+            font-size: 1rem;
+        }
+        .zones-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+        .zones-table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+        .zones-table tbody tr:hover {
+            background: color-mix(in srgb, var(--sand) 35%, transparent);
+        }
+        .zone-name {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.4rem;
+            font-weight: 500;
+            color: var(--bark);
+            display: block;
+        }
+        .zone-note {
+            font-size: 0.82rem;
+            color: var(--smoke);
+            margin-top: 0.25rem;
+            display: block;
+        }
+        .zone-time {
+            color: var(--smoke);
+            font-weight: 500;
+        }
+        .zone-rate {
+            display: inline-block;
+            padding: 0.4rem 1rem;
+            border-radius: 50px;
+            background: var(--cream);
+            border: 1px solid color-mix(in srgb, var(--clay) 25%, transparent);
+            color: var(--clay-dark);
+            font-weight: 600;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+
+        /* Info Pillars (Packaging, Tracking, Returns) */
+        .shipping-info-section {
+            background: var(--cream);
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 1rem;
+        }
+        .pillar-card {
+            padding: 2.5rem 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            background: var(--warm-white);
+            border: 1px solid color-mix(in srgb, var(--clay) 14%, transparent);
+        }
+        .pillar-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            background: var(--parchment);
+            border: 1px solid color-mix(in srgb, var(--lokta) 80%, transparent);
+            color: var(--bark);
+        }
+        .pillar-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.75rem;
+            font-weight: 400;
+            color: var(--bark);
+            line-height: 1.2;
+        }
+        .pillar-lead {
+            color: var(--sienna);
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            font-size: 0.98rem;
+            line-height: 1.65;
+        }
+        .pillar-desc {
+            color: var(--smoke);
+            font-size: 0.92rem;
+            line-height: 1.75;
+        }
+
+        /* CTA Section */
+        .shipping-cta-section {
+            background: var(--warm-white);
+        }
+        .shipping-cta-box {
+            background: linear-gradient(135deg, var(--bark) 0%, var(--charcoal) 65%, var(--forest) 100%);
+            border-radius: 20px;
+            padding: 4.5rem 3rem;
+            text-align: center;
+            color: var(--cream);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid color-mix(in srgb, var(--gold-accent) 25%, transparent);
+        }
+        .shipping-cta-box .section-label {
+            color: var(--gold-accent);
+        }
+        .shipping-cta-box .section-title {
+            color: var(--cream);
+            margin-bottom: 1rem;
+        }
+        .shipping-cta-box p {
+            color: var(--sand);
+            max-width: 560px;
+            margin: 0 auto 2.25rem;
+            line-height: 1.8;
+            font-size: 1rem;
+        }
+
+        @media (max-width: 1024px) {
+            .pillars-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+        @media (max-width: 768px) {
+            .zones-table th,
+            .zones-table td {
+                padding: 1.1rem 1.25rem;
+            }
+            .shipping-cta-box {
+                padding: 3.5rem 1.75rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <!-- Page Hero -->
+    <section class="page-hero shipping-hero">
+        <div class="page-hero-content">
+            <p class="section-label">Dispatch &amp; Care</p>
+            <h1 class="section-title">Shipping &amp; Delivery</h1>
+            <p class="page-hero-desc">From the mountains to your doorstep</p>
+        </div>
+    </section>
+
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+        <a href="index.html">Home</a>
+        <span>/</span>
+        <span>Shipping &amp; Delivery</span>
+    </div>
+
+    <!-- Shipping Zones Table -->
+    <section class="shipping-zones-section">
+        <div class="section-pad">
+            <div class="reveal">
+                <p class="section-label">Delivery Rates</p>
+                <h2 class="section-title">Shipping Zones &amp; Timelines</h2>
+                <p class="shipping-intro">
+                    Every batch of CHŪRPI travels from high-altitude Himalayan kitchens with careful scheduling to preserve freshness, aroma, and texture across every mile.
+                </p>
+            </div>
+
+            <div class="card zones-card reveal">
+                <div class="zones-table-wrap">
+                    <table class="zones-table" aria-label="Shipping zones, delivery times, and rates">
+                        <thead>
+                            <tr>
+                                <th>Shipping Zone</th>
+                                <th>Estimated Delivery</th>
+                                <th>Shipping Fee</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>
+                                    <span class="zone-name">Nepal (Kathmandu Valley)</span>
+                                    <span class="zone-note">Kathmandu, Lalitpur, and Bhaktapur direct courier</span>
+                                </td>
+                                <td class="zone-time">2-3 days</td>
+                                <td><span class="zone-rate">NPR 100</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="zone-name">Nepal (Other)</span>
+                                    <span class="zone-note">Pokhara, Chitwan, Biratnagar, and regional hubs</span>
+                                </td>
+                                <td class="zone-time">5-7 days</td>
+                                <td><span class="zone-rate">NPR 200</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="zone-name">India</span>
+                                    <span class="zone-note">Cross-border tracked surface &amp; air dispatch</span>
+                                </td>
+                                <td class="zone-time">7-14 days</td>
+                                <td><span class="zone-rate">NPR 500</span></td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    <span class="zone-name">International</span>
+                                    <span class="zone-note">Worldwide express air parcel delivery</span>
+                                </td>
+                                <td class="zone-time">14-21 days</td>
+                                <td><span class="zone-rate">NPR 1,500</span></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Packaging, Tracking & Returns -->
+    <section class="shipping-info-section">
+        <div class="section-pad">
+            <div class="reveal">
+                <p class="section-label">Wrapped in Heritage</p>
+                <h2 class="section-title">Packaging, Tracking &amp; Returns</h2>
+            </div>
+
+            <div class="pillars-grid stagger-children">
+                <article class="card pillar-card">
+                    <div class="pillar-icon" aria-hidden="true">🌿</div>
+                    <h3>Lokta Paper Packaging</h3>
+                    <p class="pillar-lead">Every order is wrapped in Lokta paper and cushioned with natural materials.</p>
+                    <p class="pillar-desc">
+                        Handcrafted from Himalayan Daphne bark, our breathable Lokta wrapping keeps your cheese protected in transit while honoring plastic-free mountain craft.
+                    </p>
+                </article>
+
+                <article class="card pillar-card">
+                    <div class="pillar-icon" aria-hidden="true">✉️</div>
+                    <h3>Live Order Tracking</h3>
+                    <p class="pillar-lead">You'll receive a tracking number via email once shipped.</p>
+                    <p class="pillar-desc">
+                        As soon as your parcel leaves our dispatch studio, we send an automated tracking link so you can follow its journey from Nepal to your front door.
+                    </p>
+                </article>
+
+                <article class="card pillar-card">
+                    <div class="pillar-icon" aria-hidden="true">↩️</div>
+                    <h3>Returns Policy</h3>
+                    <p class="pillar-lead">14-day return for unopened products.</p>
+                    <p class="pillar-desc">
+                        If your plans change or an item arrives damaged, reach out within 14 days of delivery with your order number for a smooth return or replacement on unopened goods.
+                    </p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="shipping-cta-section">
+        <div class="section-pad">
+            <div class="shipping-cta-box reveal-scale">
+                <p class="section-label">Taste the Himalayas</p>
+                <h2 class="section-title">Ready to Bring Heritage Home?</h2>
+                <p>Explore our smoke-cured Hard Churpi blocks, fresh Soft Churpi, and Lokta-wrapped gift baskets crafted in small mountain batches.</p>
+                <a href="products.html" class="btn btn-gold">Start Shopping →</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>

@@ -1,0 +1,364 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Process — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .process-hero {
+            background: url('https://images.unsplash.com/photo-1571330177234-54304dac2beb?w=2400&auto=format&fit=crop') center/cover no-repeat;
+        }
+        .step-band { padding: 7rem 3rem; position: relative; overflow: hidden; }
+        .step-band.light { background: var(--warm-white); color: var(--charcoal); }
+        .step-band.cream { background: var(--cream); color: var(--charcoal); }
+        .step-band.dark { background: var(--charcoal); color: var(--cream); }
+        .step-band.bark { background: var(--bark); color: var(--cream); }
+
+        .step-inner {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 5rem;
+            align-items: center;
+        }
+        .step-band.reverse .step-inner { direction: rtl; }
+        .step-band.reverse .step-inner > * { direction: ltr; }
+
+        .step-num-big {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 6rem;
+            font-weight: 300;
+            color: var(--gold-accent);
+            opacity: 0.45;
+            line-height: 1;
+        }
+        .step-band h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(2.2rem, 4vw, 3.2rem);
+            font-weight: 400;
+            margin: 0.5rem 0 1.5rem;
+        }
+        .step-band.dark h2, .step-band.bark h2 { color: var(--sand); }
+        .step-band p {
+            line-height: 1.9;
+            font-size: 1rem;
+            margin-bottom: 1.2rem;
+            opacity: 0.85;
+        }
+
+        /* Clean Vector Icon Stage */
+        .step-art {
+            height: 320px;
+            border-radius: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+            border: 1px solid rgba(212, 168, 67, 0.25);
+        }
+        .step-band.light .step-art, .step-band.cream .step-art {
+            background: radial-gradient(circle at center, var(--parchment), var(--sand));
+        }
+        .step-band.dark .step-art, .step-band.bark .step-art {
+            background: radial-gradient(circle at center, rgba(212, 168, 67, 0.08), rgba(255, 255, 255, 0.02));
+        }
+        .icon-medallion {
+            width: 210px;
+            height: 210px;
+            border-radius: 50%;
+            border: 1px solid rgba(212, 168, 67, 0.35);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.12);
+        }
+        .icon-medallion::before {
+            content: '';
+            position: absolute;
+            inset: -12px;
+            border-radius: 50%;
+            border: 1px dashed rgba(212, 168, 67, 0.3);
+            animation: spinSlow 24s linear infinite;
+        }
+        @keyframes spinSlow { to { transform: rotate(360deg); } }
+
+        .clean-svg { width: 130px; height: 130px; overflow: visible; }
+        .anim-float { animation: cleanFloat 3.6s ease-in-out infinite; }
+        @keyframes cleanFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+
+        .anim-drop { animation: cleanDrop 2.4s ease-in infinite; }
+        @keyframes cleanDrop {
+            0% { transform: translateY(-10px); opacity: 0; }
+            30% { opacity: 1; }
+            100% { transform: translateY(22px); opacity: 0; }
+        }
+        .anim-bubble-1 { animation: cleanBubble 2.2s ease-out infinite; }
+        .anim-bubble-2 { animation: cleanBubble 2.2s 0.7s ease-out infinite; }
+        .anim-bubble-3 { animation: cleanBubble 2.2s 1.4s ease-out infinite; }
+        @keyframes cleanBubble {
+            0% { transform: translateY(8px) scale(0.6); opacity: 0; }
+            35% { opacity: 0.9; }
+            100% { transform: translateY(-28px) scale(1.15); opacity: 0; }
+        }
+        .anim-press-stone { animation: cleanPress 3s ease-in-out infinite; }
+        @keyframes cleanPress {
+            0%, 100% { transform: translateY(-8px); }
+            50% { transform: translateY(5px); }
+        }
+        .anim-smoke-1 { animation: cleanSmoke 3.2s ease-out infinite; }
+        .anim-smoke-2 { animation: cleanSmoke 3.2s 1.1s ease-out infinite; }
+        .anim-smoke-3 { animation: cleanSmoke 3.2s 2.1s ease-out infinite; }
+        @keyframes cleanSmoke {
+            0% { transform: translateY(10px) scale(0.8); opacity: 0; }
+            35% { opacity: 0.6; }
+            100% { transform: translateY(-26px) scale(1.2); opacity: 0; }
+        }
+        .anim-sparkle-1 { transform-origin: center; animation: cleanSparkle 2.4s ease-in-out infinite; }
+        .anim-sparkle-2 { transform-origin: center; animation: cleanSparkle 2.4s 0.8s ease-in-out infinite; }
+        .anim-sparkle-3 { transform-origin: center; animation: cleanSparkle 2.4s 1.6s ease-in-out infinite; }
+        @keyframes cleanSparkle {
+            0%, 100% { transform: scale(0.65); opacity: 0.35; }
+            50% { transform: scale(1.15); opacity: 1; }
+        }
+
+        @media (max-width: 900px) {
+            .step-inner { grid-template-columns: 1fr; gap: 2.5rem; }
+            .step-band.reverse .step-inner { direction: ltr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <section class="page-hero process-hero">
+        <div class="page-hero-content">
+            <p class="section-label">The Craft</p>
+            <h1 class="section-title">The Ancient Craft</h1>
+            <p class="page-hero-desc">Six steps, unchanged for centuries</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <strong>The Process</strong>
+    </div>
+
+    <section class="section-pad" style="text-align: center; padding-bottom: 4rem;">
+        <span class="section-label">Overview</span>
+        <h2 class="section-title">From Milk to Mountain Stone</h2>
+        <p style="max-width: 680px; margin: 0 auto; color: var(--smoke); line-height: 1.9;">
+            No industrial machinery touches our cheese. Every bar of CHŪRPI follows a patient, six-stage mountain ritual guided by altitude, wood smoke, and time.
+        </p>
+    </section>
+
+    <!-- Step 1 -->
+    <section class="step-band light">
+        <div class="step-inner">
+            <div class="reveal-left">
+                <div class="step-num-big">01</div>
+                <h2>High-Altitude Milking</h2>
+                <p>At dawn, herding families milk free-range yaks and chauris (yak-cow hybrids) grazing on alpine meadows above 10,000 feet.</p>
+                <p>Because the herds feed on wild medicinal herbs and drink pure glacial meltwater, the raw milk carries an extraordinary mineral depth.</p>
+            </div>
+            <div class="step-art reveal-right">
+                <div class="icon-medallion">
+                    <svg class="clean-svg anim-float" viewBox="0 0 120 120" fill="none">
+                        <path d="M12 92 L46 36 L68 70 L84 48 L108 92 Z" fill="#3E2723" stroke="#D4A843" stroke-width="2" stroke-linejoin="round"/>
+                        <path d="M36 52 L46 36 L56 52 L50 49 L46 54 L42 49 Z" fill="#F5EDE0"/>
+                        <path d="M77 59 L84 48 L91 59 L86 57 L84 61 L82 57 Z" fill="#F5EDE0"/>
+                        <circle class="anim-drop" cx="60" cy="24" r="4" fill="#D4A843"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 2 -->
+    <section class="step-band dark reverse">
+        <div class="step-inner">
+            <div class="reveal-right">
+                <div class="step-num-big">02</div>
+                <h2>Boiling &amp; Skimming</h2>
+                <p>The fresh milk is poured into heavy copper vats and brought to a gentle boil over crackling Himalayan hardwood fires.</p>
+                <p>Once cooled and churned, the rich cream is skimmed off to make traditional mountain ghee, leaving behind protein-dense buttermilk.</p>
+            </div>
+            <div class="step-art reveal-left">
+                <div class="icon-medallion">
+                    <svg class="clean-svg" viewBox="0 0 120 120" fill="none">
+                        <path d="M26 54 H94 L86 94 C85 99 80 102 75 102 H45 C40 102 35 99 34 94 Z" fill="#A0522D" stroke="#D4A843" stroke-width="2.2"/>
+                        <rect x="22" y="48" width="76" height="8" rx="4" fill="#D4A843"/>
+                        <circle class="anim-bubble-1" cx="46" cy="40" r="4" stroke="#E8D5B7" stroke-width="2"/>
+                        <circle class="anim-bubble-2" cx="62" cy="36" r="5" stroke="#E8D5B7" stroke-width="2"/>
+                        <circle class="anim-bubble-3" cx="76" cy="42" r="3.5" stroke="#E8D5B7" stroke-width="2"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 3 -->
+    <section class="step-band cream">
+        <div class="step-inner">
+            <div class="reveal-left">
+                <div class="step-num-big">03</div>
+                <h2>Natural Coagulation</h2>
+                <p>Through natural lactic fermentation and a splash of fresh citrus or aged whey from the previous batch, the warm milk separates into delicate white curds and pale-green whey.</p>
+                <p>Gathered fresh at this stage, these tender curds form our mild, creamy <strong>Soft Churpi</strong>.</p>
+            </div>
+            <div class="step-art reveal-right">
+                <div class="icon-medallion">
+                    <svg class="clean-svg" viewBox="0 0 120 120" fill="none">
+                        <path d="M22 64 H98 C98 88 81 102 60 102 C39 102 22 88 22 64 Z" fill="#2E4A3A" stroke="#8B6914" stroke-width="2.2"/>
+                        <ellipse class="anim-float" cx="45" cy="64" rx="11" ry="6" fill="#FAF4EB" stroke="#D2C4A8" stroke-width="1.5"/>
+                        <ellipse class="anim-float" cx="72" cy="64" rx="13" ry="7" fill="#FAF4EB" stroke="#D2C4A8" stroke-width="1.5"/>
+                        <path class="anim-drop" d="M60 22 C60 22 66 31 66 35 C66 38.5 63.3 41 60 41 C56.7 41 54 38.5 54 35 C54 31 60 22 60 22 Z" fill="#D4A843"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 4 -->
+    <section class="step-band bark reverse">
+        <div class="step-inner">
+            <div class="reveal-right">
+                <div class="step-num-big">04</div>
+                <h2>Heavy Stone Pressing</h2>
+                <p>To craft Hard Churpi, the warm curds are wrapped tightly in woven cotton or jute cloth and pressed beneath heavy flat river stones for days.</p>
+                <p>Every remaining drop of whey is squeezed out, compressing the curds into a dense, tight-grained slab ready for slicing.</p>
+            </div>
+            <div class="step-art reveal-left">
+                <div class="icon-medallion">
+                    <svg class="clean-svg" viewBox="0 0 120 120" fill="none">
+                        <rect x="20" y="92" width="80" height="10" rx="4" fill="#D4A843"/>
+                        <rect x="30" y="64" width="60" height="26" rx="5" fill="#F5EDE0" stroke="#D4A843" stroke-width="2"/>
+                        <g class="anim-press-stone">
+                            <rect x="24" y="34" width="72" height="22" rx="8" fill="#9E9589" stroke="#E8D5B7" stroke-width="2"/>
+                            <path d="M60 16 V28 M54 23 L60 29 L66 23" stroke="#D4A843" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 5 -->
+    <section class="step-band light">
+        <div class="step-inner">
+            <div class="reveal-left">
+                <div class="step-num-big">05</div>
+                <h2>Smoke Curing &amp; Drying</h2>
+                <p>The pressed slabs are cut into rectangular bars, strung on natural twine, and hung above the indoor <em>chulho</em> wood hearth.</p>
+                <p>Over weeks of slow warmth and fragrant smoke, the cheese cures naturally—developing its amber hue, rustic aroma, and natural preservation.</p>
+            </div>
+            <div class="step-art reveal-right">
+                <div class="icon-medallion">
+                    <svg class="clean-svg" viewBox="0 0 120 120" fill="none">
+                        <line x1="20" y1="26" x2="100" y2="26" stroke="#3E2723" stroke-width="4" stroke-linecap="round"/>
+                        <line x1="40" y1="26" x2="40" y2="38" stroke="#8B6914" stroke-width="1.5"/>
+                        <line x1="60" y1="26" x2="60" y2="38" stroke="#8B6914" stroke-width="1.5"/>
+                        <line x1="80" y1="26" x2="80" y2="38" stroke="#8B6914" stroke-width="1.5"/>
+                        <rect x="33" y="38" width="14" height="26" rx="3" fill="#C4713B" stroke="#3E2723" stroke-width="1.5"/>
+                        <rect x="53" y="38" width="14" height="26" rx="3" fill="#C4713B" stroke="#3E2723" stroke-width="1.5"/>
+                        <rect x="73" y="38" width="14" height="26" rx="3" fill="#C4713B" stroke="#3E2723" stroke-width="1.5"/>
+                        <path class="anim-smoke-1" d="M40 94 C35 84 45 78 40 68" stroke="#6D6055" stroke-width="2.5" stroke-linecap="round"/>
+                        <path class="anim-smoke-2" d="M60 94 C55 84 65 78 60 68" stroke="#6D6055" stroke-width="2.5" stroke-linecap="round"/>
+                        <path class="anim-smoke-3" d="M80 94 C75 84 85 78 80 68" stroke="#6D6055" stroke-width="2.5" stroke-linecap="round"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Step 6 -->
+    <section class="step-band dark reverse">
+        <div class="step-inner">
+            <div class="reveal-right">
+                <div class="step-num-big">06</div>
+                <h2>Final Hardening</h2>
+                <p>After months of patient curing, the moisture content drops below 10%. The cheese turns rock-solid—able to last for years without refrigeration.</p>
+                <p>Wrapped in handmade Lokta paper and nestled in an artisan tin basket, it is ready for your table or trail.</p>
+            </div>
+            <div class="step-art reveal-left">
+                <div class="icon-medallion">
+                    <svg class="clean-svg" viewBox="0 0 120 120" fill="none">
+                        <polygon points="28,54 46,40 92,40 74,54" fill="#E8D5B7" stroke="#D4A843" stroke-width="1.8"/>
+                        <rect x="28" y="54" width="46" height="34" rx="2" fill="#CC7722" stroke="#D4A843" stroke-width="1.8"/>
+                        <polygon points="74,54 92,40 92,74 74,88" fill="#8B6914" stroke="#D4A843" stroke-width="1.8"/>
+                        <path class="anim-sparkle-1" d="M24 34 L27 26 L30 34 L38 37 L30 40 L27 48 L24 40 L16 37 Z" fill="#D4A843"/>
+                        <path class="anim-sparkle-2" d="M95 28 L97 22 L99 28 L105 30 L99 32 L97 38 L95 32 L89 30 Z" fill="#D4A843"/>
+                        <path class="anim-sparkle-3" d="M88 86 L90 81 L92 86 L97 88 L92 90 L90 95 L88 90 L83 88 Z" fill="#E8D5B7"/>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad" style="text-align: center; background: var(--cream); max-width: none;">
+        <span class="section-label">Ready to Taste</span>
+        <h2 class="section-title reveal">Experience the Result</h2>
+        <p style="color: var(--smoke); max-width: 500px; margin: 0 auto 2.5rem; line-height: 1.8;">Order freshly cured Hard Churpi, Soft Churpi, or our Heritage Gift Basket.</p>
+        <a href="products.html" class="btn btn-primary reveal">Shop Collection →</a>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+<script src="main.js"></script>
+</body>
+</html>

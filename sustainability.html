@@ -1,0 +1,310 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sustainability — CHŪRPI</title>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .sustain-hero {
+            background: url('https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=2400&auto=format&fit=crop') center/cover no-repeat;
+        }
+        .pillars-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+        .pillar-card {
+            background: var(--cream);
+            padding: 3rem 2.5rem;
+            border-radius: 18px;
+            border: 1px solid rgba(139,105,20,0.12);
+            transition: all 0.4s ease;
+        }
+        .pillar-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 50px rgba(44,36,32,0.08);
+        }
+        .pillar-icon { font-size: 3rem; margin-bottom: 1.2rem; }
+        .pillar-card h3 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            color: var(--bark);
+            margin-bottom: 0.8rem;
+        }
+        .pillar-card p { color: var(--smoke); line-height: 1.8; font-size: 0.95rem; }
+
+        .impact-band {
+            background: var(--forest);
+            color: var(--cream);
+        }
+        .impact-band .section-title { color: var(--cream); }
+        .impact-band .section-label { color: var(--gold-accent); }
+        .impact-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .impact-card {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 16px;
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+        }
+        .impact-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 3.4rem;
+            color: var(--gold-accent);
+            font-weight: 500;
+            line-height: 1;
+        }
+        .impact-label {
+            margin-top: 0.8rem;
+            font-size: 0.8rem;
+            letter-spacing: 0.12rem;
+            text-transform: uppercase;
+            color: var(--sand);
+        }
+
+        .commitments-box {
+            max-width: 800px;
+            margin: 3rem auto 0;
+            background: var(--cream);
+            border-radius: 18px;
+            padding: 3rem;
+            border: 1px solid rgba(139,105,20,0.12);
+        }
+        .commitment-item {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+            padding: 1.1rem 0;
+            border-bottom: 1px solid rgba(139,105,20,0.1);
+            color: var(--charcoal);
+            font-size: 1rem;
+        }
+        .commitment-item:last-child { border-bottom: none; }
+        .check-badge {
+            width: 28px; height: 28px;
+            border-radius: 50%;
+            background: var(--forest);
+            color: var(--cream);
+            display: flex; align-items: center; justify-content: center;
+            font-size: 0.85rem;
+            flex-shrink: 0;
+        }
+
+        .stories-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        .story-quote-card {
+            background: var(--charcoal);
+            color: var(--cream);
+            padding: 2.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(212,168,67,0.2);
+        }
+        .story-quote-card p {
+            font-family: 'Noto Serif', serif;
+            font-style: italic;
+            line-height: 1.8;
+            color: var(--sand);
+            margin-bottom: 1.5rem;
+        }
+        .story-quote-card span {
+            font-size: 0.78rem;
+            letter-spacing: 0.15rem;
+            text-transform: uppercase;
+            color: var(--gold-accent);
+        }
+
+        @media (max-width: 1024px) {
+            .pillars-grid, .stories-grid { grid-template-columns: 1fr; }
+            .impact-grid { grid-template-columns: repeat(2, 1fr); }
+        }
+        @media (max-width: 600px) {
+            .impact-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+<div class="page-transition"></div>
+<div class="cursor-glow" id="cursorGlow"></div>
+<nav id="navbar" class="nav-dark">
+    <a href="index.html" class="nav-logo">CHŪRPI</a>
+    <div class="nav-hamburger" onclick="this.classList.toggle('active');document.querySelector('.nav-links').classList.toggle('active')">
+        <span></span><span></span><span></span>
+    </div>
+    <ul class="nav-links">
+        <li><a href="story.html">Story</a></li>
+        <li><a href="process.html">Process</a></li>
+        <li><a href="products.html">Products</a></li>
+        <li><a href="packaging.html">Packaging</a></li>
+        <li><a href="sustainability.html">Sustainability</a></li>
+        <li><a href="contact.html">Contact</a></li>
+        <li><a href="cart.html" class="cart-link"><svg class="cart-icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg> <span class="cart-count" data-count="0"></span></a></li>
+    </ul>
+</nav>
+
+<main class="page-enter">
+    <section class="page-hero sustain-hero">
+        <div class="page-hero-content">
+            <p class="section-label">Stewardship</p>
+            <h1 class="section-title">Rooted in Respect</h1>
+            <p class="page-hero-desc">Our commitment to the mountains and their people</p>
+        </div>
+    </section>
+
+    <div class="breadcrumb">
+        <a href="index.html">Home</a> <span>/</span> <strong>Sustainability</strong>
+    </div>
+
+    <section class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">Three Pillars</span>
+            <h2 class="section-title">How We Protect the Highlands</h2>
+        </div>
+        <div class="pillars-grid stagger-children">
+            <div class="pillar-card">
+                <div class="pillar-icon">🐃</div>
+                <h3>Free-Range Herding</h3>
+                <p>Yaks and chauris roam freely across wild alpine pastures. No factory farms, no hormones, no antibiotics—only natural seasonal migration.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">🌱</div>
+                <h3>Regenerative Sourcing</h3>
+                <p>Lokta shrubs regenerate rapidly from their roots after harvesting, incentivizing communities to protect native Himalayan forests rather than clear them.</p>
+            </div>
+            <div class="pillar-card">
+                <div class="pillar-icon">👨‍👩‍👧‍👦</div>
+                <h3>Fair-Trade Communities</h3>
+                <p>Direct-trade partnerships with 50+ herding families and women-led Lokta cooperatives ensure dignified income stays in the mountains.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="impact-band">
+        <div class="section-pad">
+            <div style="text-align: center;">
+                <span class="section-label">Measured Impact</span>
+                <h2 class="section-title">Numbers That Matter</h2>
+            </div>
+            <div class="impact-grid stagger-children">
+                <div class="impact-card">
+                    <div class="impact-num counter" data-target="50" data-suffix="+">0</div>
+                    <div class="impact-label">Herding Families Supported</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-num counter" data-target="12000" data-suffix="+">0</div>
+                    <div class="impact-label">Feet Grazing Altitude</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-num counter" data-target="0" data-suffix="%">0</div>
+                    <div class="impact-label">Plastic in Packaging</div>
+                </div>
+                <div class="impact-card">
+                    <div class="impact-num counter" data-target="100" data-suffix="%">0</div>
+                    <div class="impact-label">Renewable Materials</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-pad">
+        <div style="text-align: center;">
+            <span class="section-label">Accountability</span>
+            <h2 class="section-title">Our Commitments</h2>
+        </div>
+        <div class="commitments-box reveal">
+            <div class="commitment-item"><span class="check-badge">✓</span> 100% compostable Lokta paper &amp; reusable tin packaging (achieved)</div>
+            <div class="commitment-item"><span class="check-badge">✓</span> Direct-trade premiums 30% above regional market rate</div>
+            <div class="commitment-item"><span class="check-badge">✓</span> Annual community reinvestment fund for mountain schools</div>
+            <div class="commitment-item"><span class="check-badge">→</span> Carbon-neutral international shipping by 2027</div>
+            <div class="commitment-item"><span class="check-badge">✓</span> Alpine wildlife corridor &amp; pasture preservation</div>
+        </div>
+    </section>
+
+    <section style="background: var(--cream);">
+        <div class="section-pad">
+            <div style="text-align: center;">
+                <span class="section-label">Voices</span>
+                <h2 class="section-title">Community Stories</h2>
+            </div>
+            <div class="stories-grid stagger-children">
+                <div class="story-quote-card">
+                    <p>"Selling our smoked churpi directly lets my children stay in school while our family keeps our herd in the high pastures."</p>
+                    <span>— Pemba Sherpa, Solukhumbu</span>
+                </div>
+                <div class="story-quote-card">
+                    <p>"When we harvest Lokta bark carefully, the forest grows back thicker each monsoon. Paper craft sustains our entire village."</p>
+                    <span>— Maya Tamang, Dolakha Cooperative</span>
+                </div>
+                <div class="story-quote-card">
+                    <p>"Weaving tin baskets alongside the cheese makers gives our metalworkers steady year-round dignity."</p>
+                    <span>— Hari Bishwakarma, Artisan Guild</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section style="background: linear-gradient(135deg, var(--sand), var(--lokta)); text-align: center;">
+        <div class="section-pad">
+            <span class="section-label">Partner With Us</span>
+            <h2 class="section-title reveal">Join Our Mission</h2>
+            <p style="color: var(--smoke); max-width: 520px; margin: 0 auto 2.5rem; line-height: 1.8;">Questions about our sourcing, wholesale, or community initiatives? Reach out anytime.</p>
+            <a href="contact.html" class="btn btn-primary reveal">Contact Us →</a>
+        </div>
+    </section>
+</main>
+
+<footer>
+    <div class="footer-grid">
+        <div class="footer-brand">
+            <a href="index.html" class="nav-logo">CHŪRPI</a>
+            <p>Ancient Himalayan cheese, crafted with patience, wrapped in heritage, delivered with respect.</p>
+        </div>
+        <div class="footer-col">
+            <h4>Explore</h4>
+            <a href="story.html">Our Story</a>
+            <a href="process.html">The Process</a>
+            <a href="products.html">Products</a>
+            <a href="packaging.html">Packaging</a>
+        </div>
+        <div class="footer-col">
+            <h4>Company</h4>
+            <a href="farmers.html">Our Farmers</a>
+            <a href="sustainability.html">Sustainability</a>
+            <a href="faq.html">FAQ</a>
+            <a href="press.html">Press</a>
+        </div>
+        <div class="footer-col">
+            <h4>Support</h4>
+            <a href="contact.html">Contact</a>
+            <a href="shipping.html">Shipping</a>
+            <a href="faq.html">FAQ</a>
+            <a href="privacy.html">Privacy</a>
+        </div>
+    </div>
+    <div class="footer-bottom">
+        <span>&copy; 2026 Chūrpi. All rights reserved.</span>
+        <div class="footer-social">
+            <a href="https://instagram.com" target="_blank">Instagram</a>
+            <a href="https://facebook.com" target="_blank">Facebook</a>
+            <a href="https://twitter.com" target="_blank">Twitter</a>
+        </div>
+    </div>
+</footer>
+<script src="main.js"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        if (window.initCounters) initCounters('.counter');
+    });
+</script>
+</body>
+</html>
