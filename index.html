@@ -98,7 +98,7 @@
             width: 0%;
             height: 100%;
             background: var(--gold-accent);
-            animation: loadBar 2.5s ease-out forwards;
+            animation: loadBar 1.5s ease-out forwards;
         }
         @keyframes loadBar { to { width: 100%; } }
         @keyframes breathe { 0%,100% { opacity: 0.7; } 50% { opacity: 1; } }
@@ -163,6 +163,8 @@
         /* ===== HERO SECTION ===== */
         .hero {
             height: 100vh;
+            height: 100dvh;
+            min-height: 580px;
             position: relative;
             display: flex;
             align-items: center;
@@ -289,7 +291,7 @@
             margin-bottom: 2rem;
             opacity: 0;
             transform: translateY(30px);
-            animation: fadeUp 1s 2.8s ease-out forwards;
+            animation: fadeUp 0.9s 1.4s ease-out forwards;
         }
         .hero-title {
             font-family: 'Cormorant Garamond', serif;
@@ -301,7 +303,7 @@
             margin-bottom: 1.5rem;
             opacity: 0;
             transform: translateY(50px);
-            animation: fadeUp 1.2s 3s ease-out forwards;
+            animation: fadeUp 1s 1.6s ease-out forwards;
         }
         .hero-subtitle {
             font-family: 'Noto Serif', serif;
@@ -313,7 +315,7 @@
             margin-bottom: 3rem;
             opacity: 0;
             transform: translateY(30px);
-            animation: fadeUp 1s 3.3s ease-out forwards;
+            animation: fadeUp 0.9s 1.8s ease-out forwards;
         }
         .hero-scroll-cue {
             position: absolute;
@@ -325,7 +327,7 @@
             align-items: center;
             gap: 0.8rem;
             opacity: 0;
-            animation: fadeUp 1s 3.8s ease-out forwards;
+            animation: fadeUp 0.9s 2.1s ease-out forwards;
             z-index: 10;
         }
         .hero-scroll-cue span {
@@ -1335,7 +1337,7 @@
         .hero-actions {
             display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
             opacity: 0; transform: translateY(20px);
-            animation: fadeUp 1s 3.5s ease-out forwards;
+            animation: fadeUp 0.9s 2s ease-out forwards;
         }
         .clickable-card { cursor: pointer; }
 
@@ -1967,11 +1969,18 @@
 
 <script>
 // ===== PRELOADER =====
-window.addEventListener('load', () => {
-    setTimeout(() => {
-        document.getElementById('preloader').classList.add('hidden');
-    }, 2800);
-});
+(function () {
+    function hidePreloader() {
+        const p = document.getElementById('preloader');
+        if (p) p.classList.add('hidden');
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', () => setTimeout(hidePreloader, 1600));
+    } else {
+        setTimeout(hidePreloader, 1600);
+    }
+    setTimeout(hidePreloader, 2400);
+})();
 
 // ===== HERO BACKGROUND SLIDER =====
 (function initHeroSlider() {
